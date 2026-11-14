@@ -1,0 +1,196 @@
+=== START text_experiments
+label-leak filter removed 31 of 797 rows from 'other'/'unclear'
+total 766 | train 296 val 99 test_iid 99 test_ood(code-mixed) 272
+  tfidf_word_lr  iid acc 0.9697 | ood acc 0.9301
+  tfidf_char_lr  iid acc 0.9899 | ood acc 0.9743
+zero-shot LLM on 470 texts (470 cached)
+  llm 40/470
+  llm 80/470
+  llm 120/470
+  llm 160/470
+  llm 200/470
+  llm 240/470
+  llm 280/470
+  llm 320/470
+  llm 360/470
+  llm 400/470
+  llm 440/470
+  llm_zero_shot  iid acc 0.8687 | ood acc 0.8676
+  hybrid(tfidf_char_lr, tau=0.3) iid acc 0.9798 (LLM 4%) | ood acc 0.9669 (LLM 7%)
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\text_results.json
+=== END text_experiments rc=0 wall_s=7
+=== START finetune_text_bert
+sizes: train 296 val 99 iid 99 ood 272
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+W1114 09:48:20.689000 2764 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  xlm-roberta-base epoch 1/6 val macro-F1 0.0398
+  xlm-roberta-base epoch 2/6 val macro-F1 0.2216
+  xlm-roberta-base epoch 3/6 val macro-F1 0.3979
+  xlm-roberta-base epoch 4/6 val macro-F1 0.6693
+  xlm-roberta-base epoch 5/6 val macro-F1 0.6735
+  xlm-roberta-base epoch 6/6 val macro-F1 0.7032
+  xlm-roberta-base: iid acc 0.8081 | ood acc 0.7059 | 22s train
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/muril-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  google/muril-base-cased epoch 1/6 val macro-F1 0.0665
+  google/muril-base-cased epoch 2/6 val macro-F1 0.1801
+  google/muril-base-cased epoch 3/6 val macro-F1 0.1117
+  google/muril-base-cased epoch 4/6 val macro-F1 0.1365
+  google/muril-base-cased epoch 5/6 val macro-F1 0.1698
+  google/muril-base-cased epoch 6/6 val macro-F1 0.2085
+  google/muril-base-cased: iid acc 0.3737 | ood acc 0.2169 | 18s train
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\text_bert_results.json
+=== END finetune_text_bert rc=0 wall_s=273
+=== START resolution_experiments
+C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\resolution_experiments.py:77: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  df["dow"] = df["created"].dt.dayofweek
+39713 usable closed requests; median hours 24.4
+{
+  "meta": {
+    "data": "NYC 311 2024 (real)",
+    "n_total": 39713,
+    "n_train": 26121,
+    "n_val": 6782,
+    "n_test": 6810,
+    "split": "time: train Jan-Aug, val Sep-Oct, test Nov-Dec",
+    "sla_days": 7
+  },
+  "baseline_global_median": {
+    "mae_days": 6.695,
+    "median_abs_error_days": 0.916,
+    "r2_log_hours": -0.0056
+  },
+  "baseline_category_median": {
+    "mae_days": 6.287,
+    "median_abs_error_days": 0.634,
+    "r2_log_hours": 0.2482
+  },
+  "gbm_regressor": {
+    "mae_days": 6.121,
+    "median_abs_error_days": 0.714,
+    "r2_log_hours": 0.4015,
+    "lr": 0.05,
+    "max_leaf_nodes": 15
+  },
+  "sla_breach": {
+    "train_base_rate": 0.1282,
+    "test_rate": 0.1564,
+    "auc_gbm": 0.8524,
+    "auc_category_rate_baseline": 0.8
+  }
+}
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\resolution_results.json
+=== END resolution_experiments rc=0 wall_s=6
+=== START local_llm_images
+W1114 09:52:50.539000 9664 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1114 09:52:52.599000 9664 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\.venv\Lib\site-packages\bitsandbytes\backends\cuda\ops.py:957: UserWarning: inner dimension (3420) is not aligned for fast kernel with blocksize=64, falling back to slower implementation.
+  warn(
+  images 20/238
+  images 30/238
+  images 40/238
+  images 70/238
+  images 90/238
+  images 100/238
+  images 120/238
+  images 130/238
+  images 140/238
+  images 150/238
+  images 160/238
+  images 170/238
+  images 180/238
+  images 190/238
+  images 200/238
+  images 220/238
+  images 230/238
+  images 238/238
+done -> C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu {'seed': 42, 'backend': 'hf', 'torch': '2.11.0+cu128', 'gpu': 'NVIDIA RTX A4000', 'gpu_mem_gb': 16.0, 'image_model': 'Qwen/Qwen2.5-VL-7B-Instruct', 'image_short_side': 512, 'image_wall_s': 376.1}
+=== END local_llm_images rc=0 wall_s=401
+=== START image_experiments
+images: 785 | splits: {'train': 547, 'val': 119, 'test': 119} | groups: 538
+features extracted {'resnet18': (785, 512), 'mobilenet': (785, 576)}
+zero-shot VLM on 238 val+test images (cached: 238)
+  vlm 20/238
+  vlm 40/238
+  vlm 60/238
+  vlm 80/238
+  vlm 100/238
+  vlm 120/238
+  vlm 140/238
+  vlm 160/238
+  vlm 180/238
+  vlm 200/238
+  vlm 220/238
+
+=== T1_issue_type ===
+{'train': {'road_damage': 232, 'garbage': 280, 'no_issue': 35}, 'val': {'road_damage': 51, 'garbage': 60, 'no_issue': 8}, 'test': {'road_damage': 54, 'garbage': 60, 'no_issue': 5}}
+  resnet18_lr  test acc 1.0  macroF1 1.0
+  mobilenet_lr  test acc 0.9916  macroF1 0.9666
+  [T1_issue_type] epoch 1/8 loss 0.554 val_f1 0.797
+  [T1_issue_type] epoch 2/8 loss 0.420 val_f1 0.848
+  [T1_issue_type] epoch 3/8 loss 0.393 val_f1 0.824
+  [T1_issue_type] epoch 4/8 loss 0.381 val_f1 0.848
+  [T1_issue_type] epoch 5/8 loss 0.378 val_f1 0.888
+  [T1_issue_type] epoch 6/8 loss 0.372 val_f1 0.861
+  [T1_issue_type] epoch 7/8 loss 0.370 val_f1 0.888
+  [T1_issue_type] epoch 8/8 loss 0.367 val_f1 0.888
+  mobilenet_ft test acc 0.9664  macroF1 0.8919
+  vlm_zero_shot test acc 0.6975  macroF1 0.6117
+  hybrid(resnet18_lr, tau=0.5) test acc 1.0 macroF1 1.0 LLM calls 0%
+
+=== T2_pothole_severity ===
+{'train': {'none': 35, 'low': 99, 'medium': 86, 'severe': 47}, 'val': {'none': 8, 'low': 23, 'medium': 19, 'severe': 9}, 'test': {'none': 5, 'low': 21, 'medium': 20, 'severe': 13}}
+  resnet18_lr  test acc 0.5085  macroF1 0.615
+  mobilenet_lr  test acc 0.5085  macroF1 0.5714
+  [T2_pothole_severity] epoch 1/8 loss 1.196 val_f1 0.546
+  [T2_pothole_severity] epoch 2/8 loss 0.799 val_f1 0.599
+  [T2_pothole_severity] epoch 3/8 loss 0.741 val_f1 0.609
+  [T2_pothole_severity] epoch 4/8 loss 0.724 val_f1 0.495
+  [T2_pothole_severity] epoch 5/8 loss 0.626 val_f1 0.624
+  [T2_pothole_severity] epoch 6/8 loss 0.601 val_f1 0.609
+  [T2_pothole_severity] epoch 7/8 loss 0.572 val_f1 0.575
+  [T2_pothole_severity] epoch 8/8 loss 0.583 val_f1 0.629
+  mobilenet_ft test acc 0.4746  macroF1 0.5081
+  vlm_zero_shot test acc 0.2712  macroF1 0.1862
+  hybrid(resnet18_lr, tau=0.5) test acc 0.4407 macroF1 0.4715 LLM calls 30%
+
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\image_results.json
+=== END image_experiments rc=0 wall_s=70
+=== START make_report
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\RESULTS.md
+=== END make_report rc=0 wall_s=2
+=== ALL DONE

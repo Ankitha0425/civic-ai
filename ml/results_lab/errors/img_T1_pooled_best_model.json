@@ -1,0 +1,32 @@
+[
+ {
+  "item": "hf/Akhila-9849__Garbage_Bin_overflow_images/Garbage_Bin_overflow_00974.jpg",
+  "true": "garbage",
+  "pred": "no_issue"
+ },
+ {
+  "item": "hf/Akhila-9849__Garbage_Bin_overflow_images/Garbage_Bin_overflow_01011.jpg",
+  "true": "garbage",
+  "pred": "no_issue"
+ },
+ {
+  "item": "pune/non_garbage/0000.jpg",
+  "true": "no_issue",
+  "pred": "road_damage"
+ },
+ {
+  "item": "pune/non_garbage/0032.jpg",
+  "true": "no_issue",
+  "pred": "road_damage"
+ },
+ {
+  "item": "pune/non_garbage/0119.jpg",
+  "true": "no_issue",
+  "pred": "road_damage"
+ },
+ {
+  "item": "pune/non_garbage/0334.jpg",
+  "true": "no_issue",
+  "pred": "garbage"
+ }
+]

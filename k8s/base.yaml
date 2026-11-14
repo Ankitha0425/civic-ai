@@ -1,0 +1,41 @@
+# UNTESTED base manifests. Replace image names, create the Secret, and add Postgres (StatefulSet or managed) before use.
+apiVersion: v1
+kind: Namespace
+metadata: { name: civicmind }
+---
+apiVersion: v1
+kind: Secret
+metadata: { name: civicmind-secrets, namespace: civicmind }
+type: Opaque
+stringData:
+  DATABASE_URL: postgresql+psycopg://civic:CHANGE_ME@postgres:5432/civic
+  JWT_SECRET: CHANGE_ME
+  ANTHROPIC_API_KEY: ""
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api, namespace: civicmind }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/OWNER/civicmind-api:latest
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ secretRef: { name: civicmind-secrets } }]
+          env: [{ name: CLASSIFIER, value: claude }]
+          readinessProbe: { httpGet: { path: /health, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api, namespace: civicmind }
+spec:
+  selector: { app: api }
+  ports: [{ port: 80, targetPort: 8000 }]

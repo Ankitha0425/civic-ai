@@ -1,0 +1,23 @@
+# Install torch FIRST, matched to the machine's CUDA (see https://pytorch.org/get-started/locally/), e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# Then:  pip install -r gpu/requirements-gpu.txt
+transformers>=4.50
+accelerate>=1.0
+sentencepiece
+protobuf
+scikit-learn>=1.5
+pandas
+numpy
+pillow
+httpx
+joblib
+matplotlib
+shapely
+pydantic
+# only for small GPUs (--load-4bit); skip if the GPU has >= 20 GB
+# bitsandbytes
+
+# gpu/*_advanced.py
+sentence-transformers
+lightgbm
+catboost

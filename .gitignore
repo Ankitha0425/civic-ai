@@ -1,0 +1,44 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+DEMO_CREDENTIALS.txt
+
+# python / node
+__pycache__/
+*.pyc
+.venv/
+ml/.venv/
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# databases and uploads
+*.db
+uploads/
+test_uploads/
+
+# data (licences differ; see docs/DATA_SOURCES.md) and large artefacts
+data/raw/
+*.zip
+*.pt
+*.pth
+*.safetensors
+*.onnx
+ml/results/models/
+ml/results_lab/models/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# build output
+*.egg-info/
+
+# Claude Code files (kept locally, not published)
+CLAUDE.md
+.claude/

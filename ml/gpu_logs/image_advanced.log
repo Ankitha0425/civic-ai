@@ -1,0 +1,186 @@
+images: 785 | splits: {'train': 547, 'val': 119, 'test': 119} | groups: 538 | device cuda NVIDIA RTX A4000
+
+=== T1_issue_type {'train': {'road_damage': 232, 'garbage': 280, 'no_issue': 35}, 'val': {'road_damage': 51, 'garbage': 60, 'no_issue': 8}, 'test': {'road_damage': 54, 'garbage': 60, 'no_issue': 5}}
+== T1_issue_type / dinov2_base_lr
+W1114 10:48:46.854000 21236 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+  -> test acc 1.0±0.0 macroF1 1.0±0.0 ECE 0.0793
+== T1_issue_type / clip_vitb16_zeroshot
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  -> test acc 0.8487±0.0 macroF1 0.642±0.0 ECE 0.1022
+== T1_issue_type / clip_vitb16_linear_probe
+  -> test acc 1.0±0.0 macroF1 1.0±0.0 ECE 0.0085
+== T1_issue_type / convnext_tiny_ft
+C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\gpu\image_advanced.py:241: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  EVs = EV[sub]
+    [T1_issue_type/convnext_tiny] seed 42 epoch 1/30 train_loss 1.044 val_loss 0.693 val_f1 0.7574
+    [T1_issue_type/convnext_tiny] seed 42 epoch 2/30 train_loss 0.597 val_loss 0.188 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 42 epoch 3/30 train_loss 0.385 val_loss 0.146 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 42 epoch 4/30 train_loss 0.356 val_loss 0.136 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 42 epoch 5/30 train_loss 0.346 val_loss 0.167 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 42 epoch 6/30 train_loss 0.341 val_loss 0.129 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 42 epoch 7/30 train_loss 0.339 val_loss 0.139 val_f1 1.0000
+  seed 42: best_epoch 2 val_f1 1.0 | test acc 0.9748 f1 0.9824 | 37.1s
+    [T1_issue_type/convnext_tiny] seed 43 epoch 1/30 train_loss 1.088 val_loss 0.781 val_f1 0.7007
+    [T1_issue_type/convnext_tiny] seed 43 epoch 2/30 train_loss 0.595 val_loss 0.204 val_f1 0.9771
+    [T1_issue_type/convnext_tiny] seed 43 epoch 3/30 train_loss 0.382 val_loss 0.162 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 43 epoch 4/30 train_loss 0.351 val_loss 0.145 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 43 epoch 5/30 train_loss 0.348 val_loss 0.118 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 43 epoch 6/30 train_loss 0.340 val_loss 0.136 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 43 epoch 7/30 train_loss 0.341 val_loss 0.138 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 43 epoch 8/30 train_loss 0.341 val_loss 0.152 val_f1 1.0000
+  seed 43: best_epoch 3 val_f1 1.0 | test acc 1.0 f1 1.0 | 26.5s
+    [T1_issue_type/convnext_tiny] seed 44 epoch 1/30 train_loss 1.213 val_loss 0.989 val_f1 0.4628
+    [T1_issue_type/convnext_tiny] seed 44 epoch 2/30 train_loss 0.683 val_loss 0.260 val_f1 0.9384
+    [T1_issue_type/convnext_tiny] seed 44 epoch 3/30 train_loss 0.412 val_loss 0.216 val_f1 0.8749
+    [T1_issue_type/convnext_tiny] seed 44 epoch 4/30 train_loss 0.355 val_loss 0.134 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 44 epoch 5/30 train_loss 0.351 val_loss 0.146 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 44 epoch 6/30 train_loss 0.352 val_loss 0.127 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 44 epoch 7/30 train_loss 0.337 val_loss 0.128 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 44 epoch 8/30 train_loss 0.345 val_loss 0.150 val_f1 1.0000
+    [T1_issue_type/convnext_tiny] seed 44 epoch 9/30 train_loss 0.335 val_loss 0.132 val_f1 1.0000
+  seed 44: best_epoch 4 val_f1 1.0 | test acc 1.0 f1 1.0 | 30.0s
+  -> test acc 0.9916±0.0145 macroF1 0.9941±0.0102 ECE 0.1394
+== T1_issue_type / vit_b16_ft
+    [T1_issue_type/vit_b_16] seed 42 epoch 1/30 train_loss 0.812 val_loss 0.322 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 42 epoch 2/30 train_loss 0.397 val_loss 0.154 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 42 epoch 3/30 train_loss 0.349 val_loss 0.135 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 42 epoch 4/30 train_loss 0.345 val_loss 0.159 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 42 epoch 5/30 train_loss 0.341 val_loss 0.136 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 42 epoch 6/30 train_loss 0.337 val_loss 0.134 val_f1 1.0000
+  seed 42: best_epoch 1 val_f1 1.0 | test acc 0.9832 f1 0.9385 | 29.7s
+    [T1_issue_type/vit_b_16] seed 43 epoch 1/30 train_loss 1.034 val_loss 0.493 val_f1 0.9771
+    [T1_issue_type/vit_b_16] seed 43 epoch 2/30 train_loss 0.433 val_loss 0.142 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 43 epoch 3/30 train_loss 0.357 val_loss 0.133 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 43 epoch 4/30 train_loss 0.343 val_loss 0.169 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 43 epoch 5/30 train_loss 0.342 val_loss 0.136 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 43 epoch 6/30 train_loss 0.335 val_loss 0.136 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 43 epoch 7/30 train_loss 0.338 val_loss 0.136 val_f1 1.0000
+  seed 43: best_epoch 2 val_f1 1.0 | test acc 0.9916 f1 0.9666 | 35.5s
+    [T1_issue_type/vit_b_16] seed 44 epoch 1/30 train_loss 0.971 val_loss 0.525 val_f1 0.9083
+    [T1_issue_type/vit_b_16] seed 44 epoch 2/30 train_loss 0.431 val_loss 0.178 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 44 epoch 3/30 train_loss 0.364 val_loss 0.148 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 44 epoch 4/30 train_loss 0.341 val_loss 0.194 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 44 epoch 5/30 train_loss 0.342 val_loss 0.151 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 44 epoch 6/30 train_loss 0.346 val_loss 0.173 val_f1 1.0000
+    [T1_issue_type/vit_b_16] seed 44 epoch 7/30 train_loss 0.335 val_loss 0.130 val_f1 1.0000
+  seed 44: best_epoch 2 val_f1 1.0 | test acc 0.9832 f1 0.9385 | 36.0s
+  -> test acc 0.986±0.0048 macroF1 0.9479±0.0162 ECE 0.1779
+
+=== T2_pothole_severity {'train': {'none': 35, 'low': 99, 'medium': 86, 'severe': 47}, 'val': {'none': 8, 'low': 23, 'medium': 19, 'severe': 9}, 'test': {'none': 5, 'low': 21, 'medium': 20, 'severe': 13}}
+== T2_pothole_severity / dinov2_base_lr
+  -> test acc 0.5085±0.0 macroF1 0.6142±0.0 ECE 0.2359
+== T2_pothole_severity / clip_vitb16_zeroshot
+  -> test acc 0.4407±0.0 macroF1 0.2555±0.0 ECE 0.158
+== T2_pothole_severity / clip_vitb16_linear_probe
+  -> test acc 0.5763±0.0 macroF1 0.6676±0.0 ECE 0.1845
+== T2_pothole_severity / convnext_tiny_ft
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 1/30 train_loss 1.470 val_loss 1.357 val_f1 0.2762
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 2/30 train_loss 1.237 val_loss 1.181 val_f1 0.3993
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 3/30 train_loss 0.970 val_loss 0.855 val_f1 0.7359
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 4/30 train_loss 0.742 val_loss 0.663 val_f1 0.7651
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 5/30 train_loss 0.640 val_loss 0.606 val_f1 0.8111
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 6/30 train_loss 0.585 val_loss 0.567 val_f1 0.8182
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 7/30 train_loss 0.519 val_loss 0.557 val_f1 0.7980
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 8/30 train_loss 0.495 val_loss 0.540 val_f1 0.7846
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 9/30 train_loss 0.450 val_loss 0.567 val_f1 0.7857
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 10/30 train_loss 0.432 val_loss 0.537 val_f1 0.8141
+    [T2_pothole_severity/convnext_tiny] seed 42 epoch 11/30 train_loss 0.405 val_loss 0.539 val_f1 0.7707
+  seed 42: best_epoch 6 val_f1 0.8182 | test acc 0.6441 f1 0.7266 | 27.1s
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 1/30 train_loss 1.382 val_loss 1.304 val_f1 0.3813
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 2/30 train_loss 1.200 val_loss 1.052 val_f1 0.5858
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 3/30 train_loss 0.946 val_loss 0.835 val_f1 0.6703
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 4/30 train_loss 0.755 val_loss 0.653 val_f1 0.7916
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 5/30 train_loss 0.651 val_loss 0.590 val_f1 0.7949
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 6/30 train_loss 0.576 val_loss 0.552 val_f1 0.8087
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 7/30 train_loss 0.546 val_loss 0.565 val_f1 0.7765
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 8/30 train_loss 0.497 val_loss 0.526 val_f1 0.7854
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 9/30 train_loss 0.490 val_loss 0.528 val_f1 0.7706
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 10/30 train_loss 0.443 val_loss 0.513 val_f1 0.7997
+    [T2_pothole_severity/convnext_tiny] seed 43 epoch 11/30 train_loss 0.412 val_loss 0.524 val_f1 0.7854
+  seed 43: best_epoch 6 val_f1 0.8087 | test acc 0.5763 f1 0.6755 | 18.6s
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 1/30 train_loss 1.337 val_loss 1.204 val_f1 0.5158
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 2/30 train_loss 1.163 val_loss 1.039 val_f1 0.6601
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 3/30 train_loss 0.920 val_loss 0.815 val_f1 0.7095
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 4/30 train_loss 0.730 val_loss 0.705 val_f1 0.7369
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 5/30 train_loss 0.666 val_loss 0.651 val_f1 0.7607
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 6/30 train_loss 0.611 val_loss 0.628 val_f1 0.7595
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 7/30 train_loss 0.561 val_loss 0.640 val_f1 0.7595
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 8/30 train_loss 0.511 val_loss 0.633 val_f1 0.7575
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 9/30 train_loss 0.489 val_loss 0.614 val_f1 0.7587
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 10/30 train_loss 0.453 val_loss 0.576 val_f1 0.8051
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 11/30 train_loss 0.400 val_loss 0.611 val_f1 0.7945
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 12/30 train_loss 0.406 val_loss 0.596 val_f1 0.7945
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 13/30 train_loss 0.380 val_loss 0.606 val_f1 0.7709
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 14/30 train_loss 0.365 val_loss 0.645 val_f1 0.7489
+    [T2_pothole_severity/convnext_tiny] seed 44 epoch 15/30 train_loss 0.373 val_loss 0.668 val_f1 0.7709
+  seed 44: best_epoch 10 val_f1 0.8051 | test acc 0.6102 f1 0.7027 | 25.4s
+  -> test acc 0.6102±0.0339 macroF1 0.7016±0.0256 ECE 0.1708
+== T2_pothole_severity / vit_b16_ft
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 1/30 train_loss 1.521 val_loss 1.290 val_f1 0.4549
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 2/30 train_loss 1.132 val_loss 1.060 val_f1 0.6040
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 3/30 train_loss 0.763 val_loss 0.748 val_f1 0.7116
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 4/30 train_loss 0.607 val_loss 0.626 val_f1 0.8034
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 5/30 train_loss 0.514 val_loss 0.531 val_f1 0.7979
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 6/30 train_loss 0.468 val_loss 0.539 val_f1 0.7921
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 7/30 train_loss 0.390 val_loss 0.496 val_f1 0.8381
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 8/30 train_loss 0.370 val_loss 0.510 val_f1 0.8229
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 9/30 train_loss 0.325 val_loss 0.526 val_f1 0.8051
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 10/30 train_loss 0.285 val_loss 0.475 val_f1 0.8201
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 11/30 train_loss 0.285 val_loss 0.498 val_f1 0.8231
+    [T2_pothole_severity/vit_b_16] seed 42 epoch 12/30 train_loss 0.280 val_loss 0.526 val_f1 0.8223
+  seed 42: best_epoch 7 val_f1 0.8381 | test acc 0.4746 f1 0.5845 | 30.0s
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 1/30 train_loss 1.429 val_loss 1.287 val_f1 0.5587
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 2/30 train_loss 1.059 val_loss 0.955 val_f1 0.7128
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 3/30 train_loss 0.771 val_loss 0.680 val_f1 0.7653
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 4/30 train_loss 0.616 val_loss 0.680 val_f1 0.7270
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 5/30 train_loss 0.540 val_loss 0.559 val_f1 0.8266
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 6/30 train_loss 0.458 val_loss 0.527 val_f1 0.7808
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 7/30 train_loss 0.402 val_loss 0.565 val_f1 0.7842
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 8/30 train_loss 0.343 val_loss 0.519 val_f1 0.8201
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 9/30 train_loss 0.316 val_loss 0.580 val_f1 0.8154
+    [T2_pothole_severity/vit_b_16] seed 43 epoch 10/30 train_loss 0.304 val_loss 0.514 val_f1 0.8242
+  seed 43: best_epoch 5 val_f1 0.8266 | test acc 0.4576 f1 0.5756 | 25.1s
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 1/30 train_loss 1.472 val_loss 1.243 val_f1 0.5137
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 2/30 train_loss 1.077 val_loss 0.876 val_f1 0.7211
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 3/30 train_loss 0.739 val_loss 0.664 val_f1 0.7893
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 4/30 train_loss 0.586 val_loss 0.569 val_f1 0.7982
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 5/30 train_loss 0.498 val_loss 0.555 val_f1 0.7980
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 6/30 train_loss 0.415 val_loss 0.637 val_f1 0.7907
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 7/30 train_loss 0.401 val_loss 0.503 val_f1 0.8130
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 8/30 train_loss 0.390 val_loss 0.540 val_f1 0.8340
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 9/30 train_loss 0.306 val_loss 0.503 val_f1 0.8000
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 10/30 train_loss 0.295 val_loss 0.499 val_f1 0.8235
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 11/30 train_loss 0.307 val_loss 0.714 val_f1 0.7838
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 12/30 train_loss 0.274 val_loss 0.624 val_f1 0.7951
+    [T2_pothole_severity/vit_b_16] seed 44 epoch 13/30 train_loss 0.264 val_loss 0.551 val_f1 0.8079
+  seed 44: best_epoch 8 val_f1 0.834 | test acc 0.5932 f1 0.6745 | 33.0s
+  -> test acc 0.5085±0.0739 macroF1 0.6115±0.0547 ECE 0.2364
+
+== ordinal version of vit_b16_ft (best val macro-F1 0.8329)
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 1/30 train_loss 0.575 val_loss 0.547 val_f1 0.2118
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 2/30 train_loss 0.444 val_loss 0.505 val_f1 0.2588
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 3/30 train_loss 0.378 val_loss 0.463 val_f1 0.2259
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 4/30 train_loss 0.343 val_loss 0.441 val_f1 0.2248
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 5/30 train_loss 0.312 val_loss 0.441 val_f1 0.2312
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 6/30 train_loss 0.303 val_loss 0.431 val_f1 0.2259
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 7/30 train_loss 0.301 val_loss 0.425 val_f1 0.2248
+  seed 42: best_epoch 2 val_f1 0.2588 | test acc 0.3051 f1 0.2628 mae 0.9831
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 1/30 train_loss 0.722 val_loss 0.574 val_f1 0.1957
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 2/30 train_loss 0.529 val_loss 0.510 val_f1 0.2723
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 3/30 train_loss 0.397 val_loss 0.471 val_f1 0.2261
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 4/30 train_loss 0.358 val_loss 0.438 val_f1 0.2248
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 5/30 train_loss 0.329 val_loss 0.464 val_f1 0.2337
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 6/30 train_loss 0.323 val_loss 0.445 val_f1 0.2366
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 7/30 train_loss 0.311 val_loss 0.444 val_f1 0.2438
+  seed 43: best_epoch 2 val_f1 0.2723 | test acc 0.3051 f1 0.2817 mae 1.0169
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 1/30 train_loss 0.668 val_loss 0.540 val_f1 0.2159
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 2/30 train_loss 0.473 val_loss 0.481 val_f1 0.2438
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 3/30 train_loss 0.383 val_loss 0.465 val_f1 0.2438
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 4/30 train_loss 0.347 val_loss 0.459 val_f1 0.2341
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 5/30 train_loss 0.326 val_loss 0.452 val_f1 0.2250
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 6/30 train_loss 0.309 val_loss 0.428 val_f1 0.2290
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 7/30 train_loss 0.298 val_loss 0.425 val_f1 0.2237
+  seed 44: best_epoch 2 val_f1 0.2438 | test acc 0.3051 f1 0.2939 mae 1.0
+  -> ordinal acc 0.3051±0.0 F1 0.2795 MAE 1.0 | plain acc 0.5085 F1 0.6115 MAE 0.5028
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\image_advanced_results.json
+exit 0

@@ -1,0 +1,639 @@
+{
+  "meta": {
+    "seed": 42,
+    "epochs": 8,
+    "n_images": 785,
+    "splits": {
+      "train": 547,
+      "val": 119,
+      "test": 119
+    },
+    "vlm_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "torch": "2.11.0+cu128",
+    "device": "cpu"
+  },
+  "T1_issue_type": {
+    "resnet18_lr": {
+      "test": {
+        "n": 119,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "per_class_f1": {
+          "road_damage": 1.0,
+          "garbage": 1.0,
+          "no_issue": 1.0
+        },
+        "confusion": [
+          [
+            54,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "val_macro_f1": 1.0,
+      "C": 0.05
+    },
+    "mobilenet_lr": {
+      "test": {
+        "n": 119,
+        "accuracy": 0.9916,
+        "accuracy_ci95": [
+          0.9748,
+          1.0
+        ],
+        "macro_f1": 0.9666,
+        "per_class_f1": {
+          "road_damage": 0.9907,
+          "garbage": 1.0,
+          "no_issue": 0.9091
+        },
+        "confusion": [
+          [
+            53,
+            0,
+            1
+          ],
+          [
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "val_macro_f1": 1.0,
+      "C": 5.0
+    },
+    "mobilenet_ft": {
+      "test": {
+        "n": 119,
+        "accuracy": 0.9664,
+        "accuracy_ci95": [
+          0.9328,
+          0.9916
+        ],
+        "macro_f1": 0.8919,
+        "per_class_f1": {
+          "road_damage": 0.9615,
+          "garbage": 1.0,
+          "no_issue": 0.7143
+        },
+        "confusion": [
+          [
+            50,
+            0,
+            4
+          ],
+          [
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "val_macro_f1": 0.8883,
+      "train_seconds": 18.9,
+      "cpu_ms_per_image": 1.3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5543,
+          "val_macro_f1": 0.7967,
+          "val_acc": 0.8824
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4197,
+          "val_macro_f1": 0.8477,
+          "val_acc": 0.9244
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3926,
+          "val_macro_f1": 0.8239,
+          "val_acc": 0.9076
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3814,
+          "val_macro_f1": 0.8477,
+          "val_acc": 0.9244
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3784,
+          "val_macro_f1": 0.8883,
+          "val_acc": 0.9496
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3716,
+          "val_macro_f1": 0.8605,
+          "val_acc": 0.9328
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3703,
+          "val_macro_f1": 0.8883,
+          "val_acc": 0.9496
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.367,
+          "val_macro_f1": 0.8883,
+          "val_acc": 0.9496
+        }
+      ]
+    },
+    "vlm_zero_shot": {
+      "test": {
+        "n": 119,
+        "accuracy": 0.6975,
+        "accuracy_ci95": [
+          0.6132,
+          0.7731
+        ],
+        "macro_f1": 0.6117,
+        "per_class_f1": {
+          "road_damage": 0.7778,
+          "garbage": 0.835,
+          "no_issue": 0.2222
+        },
+        "confusion": [
+          [
+            35,
+            0,
+            19
+          ],
+          [
+            1,
+            43,
+            16
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "val_macro_f1": 0.711,
+      "api_errors_on_test": 0,
+      "mean_latency_s": 2.2
+    },
+    "hybrid": {
+      "cnn": "resnet18_lr",
+      "tau_chosen_on_val": 0.5,
+      "llm_call_rate": 0.0,
+      "test": {
+        "n": 119,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "per_class_f1": {
+          "road_damage": 1.0,
+          "garbage": 1.0,
+          "no_issue": 1.0
+        },
+        "confusion": [
+          [
+            54,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "sweep": [
+        {
+          "tau": 0.5,
+          "llm_call_rate": 0.0,
+          "accuracy": 1.0
+        },
+        {
+          "tau": 0.55,
+          "llm_call_rate": 0.0,
+          "accuracy": 1.0
+        },
+        {
+          "tau": 0.6,
+          "llm_call_rate": 0.008,
+          "accuracy": 0.9916
+        },
+        {
+          "tau": 0.65,
+          "llm_call_rate": 0.008,
+          "accuracy": 0.9916
+        },
+        {
+          "tau": 0.7,
+          "llm_call_rate": 0.008,
+          "accuracy": 0.9916
+        },
+        {
+          "tau": 0.75,
+          "llm_call_rate": 0.008,
+          "accuracy": 0.9916
+        },
+        {
+          "tau": 0.8,
+          "llm_call_rate": 0.008,
+          "accuracy": 0.9916
+        },
+        {
+          "tau": 0.85,
+          "llm_call_rate": 0.025,
+          "accuracy": 0.9832
+        },
+        {
+          "tau": 0.9,
+          "llm_call_rate": 0.025,
+          "accuracy": 0.9832
+        },
+        {
+          "tau": 0.95,
+          "llm_call_rate": 0.067,
+          "accuracy": 0.9748
+        },
+        {
+          "tau": 1.0,
+          "llm_call_rate": 1.0,
+          "accuracy": 0.6975
+        }
+      ]
+    }
+  },
+  "T2_pothole_severity": {
+    "resnet18_lr": {
+      "test": {
+        "n": 59,
+        "accuracy": 0.5085,
+        "accuracy_ci95": [
+          0.3729,
+          0.6271
+        ],
+        "macro_f1": 0.615,
+        "per_class_f1": {
+          "none": 1.0,
+          "low": 0.439,
+          "medium": 0.381,
+          "severe": 0.64
+        },
+        "confusion": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            11,
+            1
+          ],
+          [
+            0,
+            9,
+            8,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            8
+          ]
+        ]
+      },
+      "val_macro_f1": 0.749,
+      "C": 0.05
+    },
+    "mobilenet_lr": {
+      "test": {
+        "n": 59,
+        "accuracy": 0.5085,
+        "accuracy_ci95": [
+          0.3729,
+          0.6271
+        ],
+        "macro_f1": 0.5714,
+        "per_class_f1": {
+          "none": 0.8333,
+          "low": 0.5,
+          "medium": 0.2857,
+          "severe": 0.6667
+        },
+        "confusion": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            11,
+            7,
+            1
+          ],
+          [
+            0,
+            11,
+            5,
+            4
+          ],
+          [
+            0,
+            1,
+            3,
+            9
+          ]
+        ]
+      },
+      "val_macro_f1": 0.7333,
+      "C": 0.05
+    },
+    "mobilenet_ft": {
+      "test": {
+        "n": 59,
+        "accuracy": 0.4746,
+        "accuracy_ci95": [
+          0.3555,
+          0.6102
+        ],
+        "macro_f1": 0.5081,
+        "per_class_f1": {
+          "none": 1.0,
+          "low": 0.5818,
+          "medium": 0.3077,
+          "severe": 0.1429
+        },
+        "confusion": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            5,
+            0
+          ],
+          [
+            0,
+            14,
+            6,
+            0
+          ],
+          [
+            0,
+            4,
+            8,
+            1
+          ]
+        ]
+      },
+      "val_macro_f1": 0.6294,
+      "train_seconds": 9.5,
+      "cpu_ms_per_image": 1.3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.1958,
+          "val_macro_f1": 0.5459,
+          "val_acc": 0.5763
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7988,
+          "val_macro_f1": 0.5986,
+          "val_acc": 0.6441
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.7415,
+          "val_macro_f1": 0.6086,
+          "val_acc": 0.6441
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7243,
+          "val_macro_f1": 0.495,
+          "val_acc": 0.5593
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6255,
+          "val_macro_f1": 0.6244,
+          "val_acc": 0.661
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.6013,
+          "val_macro_f1": 0.6088,
+          "val_acc": 0.6441
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.5718,
+          "val_macro_f1": 0.5751,
+          "val_acc": 0.6102
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.5832,
+          "val_macro_f1": 0.6294,
+          "val_acc": 0.6441
+        }
+      ]
+    },
+    "vlm_zero_shot": {
+      "test": {
+        "n": 59,
+        "accuracy": 0.2712,
+        "accuracy_ci95": [
+          0.1525,
+          0.3898
+        ],
+        "macro_f1": 0.1862,
+        "per_class_f1": {
+          "none": 0.3448,
+          "low": 0.0,
+          "medium": 0.4,
+          "severe": 0.0
+        },
+        "confusion": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            13,
+            0
+          ],
+          [
+            9,
+            0,
+            11,
+            0
+          ],
+          [
+            2,
+            0,
+            11,
+            0
+          ]
+        ]
+      },
+      "val_macro_f1": 0.2607,
+      "api_errors_on_test": 0,
+      "mean_latency_s": 2.21
+    },
+    "hybrid": {
+      "cnn": "resnet18_lr",
+      "tau_chosen_on_val": 0.5,
+      "llm_call_rate": 0.305,
+      "test": {
+        "n": 59,
+        "accuracy": 0.4407,
+        "accuracy_ci95": [
+          0.322,
+          0.5593
+        ],
+        "macro_f1": 0.4715,
+        "per_class_f1": {
+          "none": 0.5263,
+          "low": 0.3429,
+          "medium": 0.35,
+          "severe": 0.6667
+        },
+        "confusion": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            10,
+            1
+          ],
+          [
+            4,
+            7,
+            7,
+            2
+          ],
+          [
+            1,
+            1,
+            3,
+            8
+          ]
+        ]
+      },
+      "sweep": [
+        {
+          "tau": 0.5,
+          "llm_call_rate": 0.305,
+          "accuracy": 0.4407
+        },
+        {
+          "tau": 0.55,
+          "llm_call_rate": 0.373,
+          "accuracy": 0.4237
+        },
+        {
+          "tau": 0.6,
+          "llm_call_rate": 0.508,
+          "accuracy": 0.4068
+        },
+        {
+          "tau": 0.65,
+          "llm_call_rate": 0.61,
+          "accuracy": 0.4068
+        },
+        {
+          "tau": 0.7,
+          "llm_call_rate": 0.695,
+          "accuracy": 0.3559
+        },
+        {
+          "tau": 0.75,
+          "llm_call_rate": 0.746,
+          "accuracy": 0.3559
+        },
+        {
+          "tau": 0.8,
+          "llm_call_rate": 0.814,
+          "accuracy": 0.339
+        },
+        {
+          "tau": 0.85,
+          "llm_call_rate": 0.881,
+          "accuracy": 0.322
+        },
+        {
+          "tau": 0.9,
+          "llm_call_rate": 0.932,
+          "accuracy": 0.2712
+        },
+        {
+          "tau": 0.95,
+          "llm_call_rate": 0.949,
+          "accuracy": 0.2712
+        },
+        {
+          "tau": 1.0,
+          "llm_call_rate": 1.0,
+          "accuracy": 0.2712
+        }
+      ]
+    }
+  }
+}

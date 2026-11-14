@@ -1,0 +1,178 @@
+
+================ environment ================
+W1114 11:45:26.140000 2928 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+python 3.13.13 | Windows-11-10.0.26300-SP0
+  torch         2.11.0+cu128
+  torchvision   0.26.0+cu128
+  transformers  5.23.0
+  accelerate    1.15.0
+  bitsandbytes  0.50.2
+  sklearn       1.9.1
+  pandas        2.3.3
+  numpy         2.5.4
+  PIL           13.0.0
+  httpx         0.28.1
+  joblib        1.6.0
+name, memory.total [MiB], memory.used [MiB], driver_version
+NVIDIA RTX A4000, 16376 MiB, 677 MiB, 596.71
+
+torch.cuda.is_available(): True
+  gpu0: NVIDIA RTX A4000, 16.0 GB, bf16=True
+suggestion: Qwen/Qwen2.5-VL-7B-Instruct with --load-4bit, or Qwen/Qwen2.5-VL-3B-Instruct
+disk free (GB): 365.5
+
+================ prepare real Bengaluru table ================
+already present
+
+================ text suite ================
+text suite on NVIDIA RTX A4000 | train 296 val 99 in-style test 99 code-mixed test 272
+
+== Stage A: classic ML on TF-IDF ==
+  word | logreg                          iid 0.970 | code-mixed 0.930 | F1(ood) 0.928
+  word | ridge (linear regression on one-hot) iid 0.970 | code-mixed 0.938 | F1(ood) 0.936
+  word | linear SVM                      iid 0.970 | code-mixed 0.934 | F1(ood) 0.933
+  word | complement NB                   iid 0.970 | code-mixed 0.963 | F1(ood) 0.963
+  word | SGD (log loss)                  iid 0.970 | code-mixed 0.934 | F1(ood) 0.932
+  word | random forest                   iid 0.859 | code-mixed 0.835 | F1(ood) 0.829
+  char | logreg                          iid 1.000 | code-mixed 0.978 | F1(ood) 0.977
+  char | ridge (linear regression on one-hot) iid 1.000 | code-mixed 0.985 | F1(ood) 0.985
+  char | linear SVM                      iid 1.000 | code-mixed 0.974 | F1(ood) 0.973
+  char | complement NB                   iid 1.000 | code-mixed 0.967 | F1(ood) 0.966
+  char | SGD (log loss)                  iid 0.990 | code-mixed 0.974 | F1(ood) 0.973
+  learning curves ...
+  SGD epoch curve ...
+
+== Stage C: fine-tuned transformers ==
+W1114 11:45:44.083000 33020 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1114 11:45:44.752000 33020 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/39 [00:00<?, ?it/s]Loading weights: 100%|██████████| 39/39 [00:00<00:00, 11955.70it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [bert_uncased_L-2_H-128_A-2 seed0] epoch 1/2 train 1.934 val 1.848 acc 0.263
+    [bert_uncased_L-2_H-128_A-2 seed0] epoch 2/2 train 1.759 val 1.723 acc 0.434
+  bert-tiny (smoke) (fine-tuned)         iid 0.495 | code-mixed 0.493 | F1(ood) 0.411
+
+== Stage E: zero-shot LLM (470/470 texts cached) ==
+  LLM zero-shot                          iid 0.869 | code-mixed 0.868 | F1(ood) 0.798
+  hybrid | word | complement NB             iid 0.970 (LLM 4%) | code-mixed 0.967 (LLM 11%)
+  hybrid | char | logreg                    iid 0.980 (LLM 2%) | code-mixed 0.974 (LLM 4%)
+  hybrid | char | ridge (linear regression on one-hot) iid 1.000 (LLM 0%) | code-mixed 0.982 (LLM 0%)
+  hybrid | char | linear SVM                iid 0.980 (LLM 2%) | code-mixed 0.971 (LLM 4%)
+
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle-v2\ml\results_lab\text_suite.json and 14 figures in C:\Users\Dell\Desktop\civicmind-gpu-bundle-v2\ml\results_lab\figs
+
+================ image suite ================
+image suite on NVIDIA RTX A4000 | images 89 | splits {'train': 30, 'val': 30, 'test': 29}
+
+=========== T1_issue_type ===========
+{'train': {'road_damage': 18, 'garbage': 6, 'no_issue': 6}, 'val': {'road_damage': 18, 'garbage': 6, 'no_issue': 6}, 'test': {'road_damage': 18, 'garbage': 6, 'no_issue': 5}}
+
+-- frozen features + logistic regression --
+  ResNet18 frozen + LR                       test acc 0.897 | macro-F1 0.886 | class-MAE 0.17
+  MobileNetV3-small frozen + LR              test acc 0.931 | macro-F1 0.921 | class-MAE 0.10
+
+-- fine-tuned --
+    [mobilenet_v3_small ce seed0] epoch 1/1 train 1.058 val 0.874 acc 0.800
+  MobileNetV3-small fine-tuned               test acc 0.690 | macro-F1 0.586 | class-MAE 0.45
+
+-- vision LLM (cache complete: True) --
+  Vision LLM zero-shot                       test acc 0.655 | macro-F1 0.642 | class-MAE 0.59
+  hybrid | ResNet18 frozen + LR                 acc 0.897 with 0% LLM calls
+  hybrid | MobileNetV3-small frozen + LR        acc 0.931 with 0% LLM calls
+  hybrid | MobileNetV3-small fine-tuned         acc 0.655 with 93% LLM calls
+
+=========== T2_pothole_severity ===========
+{'train': {'none': 6, 'low': 6, 'medium': 6, 'severe': 6}, 'val': {'none': 6, 'low': 6, 'medium': 6, 'severe': 6}, 'test': {'none': 5, 'low': 6, 'medium': 6, 'severe': 6}}
+
+-- frozen features + logistic regression --
+  ResNet18 frozen + LR                       test acc 0.522 | macro-F1 0.448 | class-MAE 0.52
+  MobileNetV3-small frozen + LR              test acc 0.565 | macro-F1 0.505 | class-MAE 0.48
+
+-- fine-tuned --
+    [mobilenet_v3_small ce seed0] epoch 1/1 train 1.437 val 1.434 acc 0.208
+  MobileNetV3-small fine-tuned               test acc 0.130 | macro-F1 0.118 | class-MAE 1.35
+    [convnext_tiny ordinal seed0] epoch 1/1 train 0.672 val 2.184 acc 0.125
+  ConvNeXt-tiny ordinal fine-tuned           test acc 0.565 | macro-F1 0.491 | class-MAE 0.48
+
+-- vision LLM (cache complete: True) --
+  Vision LLM zero-shot                       test acc 0.304 | macro-F1 0.206 | class-MAE 0.87
+  hybrid | MobileNetV3-small frozen + LR        acc 0.522 with 22% LLM calls
+  hybrid | ResNet18 frozen + LR                 acc 0.522 with 0% LLM calls
+  hybrid | MobileNetV3-small fine-tuned         acc 0.304 with 100% LLM calls
+
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle-v2\ml\results_lab\image_suite.json
+
+================ tabular suite (NYC, Bengaluru forecasting, rejection) ================
+
+########## A. NYC 311 resolution time ##########
+rows: train 6000 val 6782 test 6810 (time split: Jan-Aug / Sep-Oct / Nov-Dec 2024)
+  linear regression          MAE 6.165 days | R2(log) 0.378 | 0.0s
+  ridge regression           MAE 6.182 days | R2(log) 0.379 | 0.0s
+  random forest              MAE 6.196 days | R2(log) 0.382 | 0.2s
+  sklearn HistGradientBoosting MAE 6.364 days | R2(log) 0.324 | 1.0s
+  LightGBM                   MAE 6.172 days | R2(log) 0.396 | best iter 60
+  XGBoost                    MAE 6.174 days | R2(log) 0.391
+  CatBoost                   MAE 6.193 days | R2(log) 0.380
+  deadline-miss | category rate (baseline)     AUC 0.814 | PR-AUC 0.397 | Brier 0.107
+  deadline-miss | logistic regression          AUC 0.847 | PR-AUC 0.441 | Brier 0.104
+  deadline-miss | sklearn HistGradientBoosting AUC 0.844 | PR-AUC 0.487 | Brier 0.115
+  deadline-miss | LightGBM                     AUC 0.840 | PR-AUC 0.461 | Brier 0.112
+  deadline-miss | XGBoost                      AUC 0.832 | PR-AUC 0.480 | Brier 0.115
+  deadline-miss | CatBoost                     AUC 0.852 | PR-AUC 0.524 | Brier 0.104
+  survival | Cox proportional hazards                                     C-index 0.693
+  survival | XGBoost AFT                                                  C-index 0.723
+  survival | LightGBM regression, censored rows kept as events (naive)    C-index 0.717
+  survival | category median (baseline)                                   C-index 0.675
+
+########## B. Bengaluru weekly complaint forecasting (real BBMP data) ##########
+series (ward x category, >=150 complaints): 40 | weeks: 279 | 2020-02-10 to 2025-06-09
+
+-- horizon 1 week(s): train 9000 val 1080 test 920 rows --
+  last week (naive)                  MAE 8.249 | RMSE 13.630 | Poisson dev. 5.151
+  4-week average (naive)             MAE 7.447 | RMSE 11.667 | Poisson dev. 3.979
+  same week last year (seasonal naive) MAE 12.905 | RMSE 20.140 | Poisson dev. 12.810
+  linear regression                  MAE 7.184 | RMSE 11.838 | Poisson dev. 4.088
+  ridge regression                   MAE 7.184 | RMSE 11.839 | Poisson dev. 4.088
+  Poisson regression (GLM)           MAE 10.434 | RMSE 18.134 | Poisson dev. 6.889
+  sklearn HistGradientBoosting (Poisson) MAE 7.374 | RMSE 11.990 | Poisson dev. 4.161
+  LightGBM (Poisson)                 MAE 9.196 | RMSE 14.142 | Poisson dev. 6.191
+  XGBoost (Poisson)                  MAE 9.773 | RMSE 14.835 | Poisson dev. 6.860
+
+-- horizon 4 week(s): train 8880 val 1080 test 920 rows --
+  last week (naive)                  MAE 9.348 | RMSE 14.036 | Poisson dev. 6.068
+  4-week average (naive)             MAE 8.237 | RMSE 12.458 | Poisson dev. 4.668
+  same week last year (seasonal naive) MAE 12.905 | RMSE 20.140 | Poisson dev. 12.810
+  linear regression                  MAE 8.450 | RMSE 12.994 | Poisson dev. 5.152
+  ridge regression                   MAE 8.450 | RMSE 12.994 | Poisson dev. 5.152
+  Poisson regression (GLM)           MAE 9.742 | RMSE 15.693 | Poisson dev. 6.421
+  sklearn HistGradientBoosting (Poisson) MAE 8.159 | RMSE 12.645 | Poisson dev. 4.765
+  LightGBM (Poisson)                 MAE 10.300 | RMSE 15.314 | Poisson dev. 7.500
+  XGBoost (Poisson)                  MAE 10.883 | RMSE 16.010 | Poisson dev. 8.421
+
+########## C. Bengaluru: which complaints end rejected or 'non relevant'? ##########
+rows: train 30000 val 8000 test 8000 | rejected share train 3.4% test 4.2%
+  sub-category rate (baseline)   ROC-AUC 0.900 | PR-AUC 0.322 | Brier 0.0348
+  logistic regression            ROC-AUC 0.888 | PR-AUC 0.294 | Brier 0.0351
+  LightGBM                       ROC-AUC 0.859 | PR-AUC 0.214 | Brier 0.0366
+  XGBoost                        ROC-AUC 0.849 | PR-AUC 0.206 | Brier 0.0371
+wrote tabular_suite.json
+
+================ report ================
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle-v2\ml\results_lab\RESULTS_LAB.md and C:\Users\Dell\Desktop\civicmind-gpu-bundle-v2\ml\results_lab\figs\index.html (58 figures)
+
+ALL DONE. Copy ml/results_lab/ back (skip models/).

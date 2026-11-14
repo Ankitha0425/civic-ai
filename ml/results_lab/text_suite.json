@@ -1,0 +1,8297 @@
+{
+  "meta": {
+    "data": "SYNTHETIC (LLM-generated)",
+    "device": "NVIDIA RTX A4000",
+    "sizes": {
+      "Xtr": 296,
+      "Xva": 99,
+      "Xte": 99,
+      "Xood": 272
+    },
+    "seeds": 3,
+    "epochs": 20,
+    "classes": [
+      "road",
+      "streetlight",
+      "water_supply",
+      "drainage",
+      "garbage",
+      "other",
+      "unclear"
+    ],
+    "best_local_model_on_codemixed": "char | ridge (linear regression on one-hot)",
+    "llm_missing": 0
+  },
+  "results": {
+    "word | logreg": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9714,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9697,
+        "accuracy_ci95": [
+          0.9293,
+          1.0
+        ],
+        "macro_f1": 0.9671,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.88,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.8462,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9691,
+        "macro_recall": 0.9662,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0808
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9301,
+        "accuracy_ci95": [
+          0.9006,
+          0.9596
+        ],
+        "macro_f1": 0.9284,
+        "per_class_f1": {
+          "road": 0.878,
+          "streetlight": 0.95,
+          "water_supply": 0.9756,
+          "drainage": 0.881,
+          "garbage": 0.975,
+          "other": 0.8772,
+          "unclear": 0.962
+        },
+        "per_class_precision": {
+          "road": 0.8571,
+          "streetlight": 0.95,
+          "water_supply": 0.9524,
+          "drainage": 0.8409,
+          "garbage": 0.975,
+          "other": 1.0,
+          "unclear": 0.9744
+        },
+        "per_class_recall": {
+          "road": 0.9,
+          "streetlight": 0.95,
+          "water_supply": 1.0,
+          "drainage": 0.925,
+          "garbage": 0.975,
+          "other": 0.7812,
+          "unclear": 0.95
+        },
+        "macro_precision": 0.9357,
+        "macro_recall": 0.9259,
+        "confusion": [
+          [
+            36,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            38,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3,
+            1,
+            25,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            38
+          ]
+        ],
+        "mean_abs_class_error": 0.1949
+      },
+      "ms_per_text": 0.002,
+      "train_seconds": 0.3,
+      "params_m": null,
+      "ece_ood": 0.299,
+      "calibration_ood": [
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 1,
+          "conf": 0.179,
+          "acc": 0.0
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 22,
+          "conf": 0.2567,
+          "acc": 0.5455
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 18,
+          "conf": 0.3636,
+          "acc": 0.7222
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 35,
+          "conf": 0.4464,
+          "acc": 0.9429
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 31,
+          "conf": 0.5518,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 50,
+          "conf": 0.6495,
+          "acc": 0.98
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 46,
+          "conf": 0.7503,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 49,
+          "conf": 0.8436,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 20,
+          "conf": 0.9301,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 20
+    },
+    "word | ridge (linear regression on one-hot)": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9804,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9697,
+        "accuracy_ci95": [
+          0.9293,
+          1.0
+        ],
+        "macro_f1": 0.9671,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.88,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.8462,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9691,
+        "macro_recall": 0.9662,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0808
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9375,
+        "accuracy_ci95": [
+          0.9081,
+          0.9669
+        ],
+        "macro_f1": 0.9365,
+        "per_class_f1": {
+          "road": 0.875,
+          "streetlight": 0.962,
+          "water_supply": 0.9756,
+          "drainage": 0.8837,
+          "garbage": 0.9873,
+          "other": 0.8966,
+          "unclear": 0.975
+        },
+        "per_class_precision": {
+          "road": 0.875,
+          "streetlight": 0.9744,
+          "water_supply": 0.9524,
+          "drainage": 0.8261,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 0.975
+        },
+        "per_class_recall": {
+          "road": 0.875,
+          "streetlight": 0.95,
+          "water_supply": 1.0,
+          "drainage": 0.95,
+          "garbage": 0.975,
+          "other": 0.8125,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.9433,
+        "macro_recall": 0.9339,
+        "confusion": [
+          [
+            35,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            38,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3,
+            0,
+            26,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1728
+      },
+      "ms_per_text": 0.0,
+      "train_seconds": 0.0,
+      "params_m": null,
+      "ece_ood": 0.1257,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 7,
+          "conf": 0.2471,
+          "acc": 0.1429
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 10,
+          "conf": 0.3577,
+          "acc": 0.5
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 17,
+          "conf": 0.462,
+          "acc": 0.7647
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 10,
+          "conf": 0.5567,
+          "acc": 0.9
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 16,
+          "conf": 0.6566,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 25,
+          "conf": 0.7436,
+          "acc": 0.96
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 51,
+          "conf": 0.853,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 136,
+          "conf": 0.9628,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 0.3
+    },
+    "word | linear SVM": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9804,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9697,
+        "accuracy_ci95": [
+          0.9293,
+          1.0
+        ],
+        "macro_f1": 0.9671,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.88,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.8462,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9691,
+        "macro_recall": 0.9662,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0808
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9338,
+        "accuracy_ci95": [
+          0.9043,
+          0.9632
+        ],
+        "macro_f1": 0.933,
+        "per_class_f1": {
+          "road": 0.8642,
+          "streetlight": 0.962,
+          "water_supply": 0.9756,
+          "drainage": 0.8706,
+          "garbage": 0.9873,
+          "other": 0.8966,
+          "unclear": 0.975
+        },
+        "per_class_precision": {
+          "road": 0.8537,
+          "streetlight": 0.9744,
+          "water_supply": 0.9524,
+          "drainage": 0.8222,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 0.975
+        },
+        "per_class_recall": {
+          "road": 0.875,
+          "streetlight": 0.95,
+          "water_supply": 1.0,
+          "drainage": 0.925,
+          "garbage": 0.975,
+          "other": 0.8125,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.9397,
+        "macro_recall": 0.9304,
+        "confusion": [
+          [
+            35,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            38,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3,
+            0,
+            26,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1838
+      },
+      "ms_per_text": 0.0,
+      "train_seconds": 0.0,
+      "params_m": null,
+      "ece_ood": 0.1487,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 7,
+          "conf": 0.2448,
+          "acc": 0.1429
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 13,
+          "conf": 0.3548,
+          "acc": 0.6154
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 16,
+          "conf": 0.4457,
+          "acc": 0.625
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 12,
+          "conf": 0.5464,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 28,
+          "conf": 0.6491,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 25,
+          "conf": 0.7592,
+          "acc": 0.96
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 54,
+          "conf": 0.85,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 117,
+          "conf": 0.9565,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 1
+    },
+    "word | complement NB": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9908,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9697,
+        "accuracy_ci95": [
+          0.9293,
+          1.0
+        ],
+        "macro_f1": 0.9671,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.88,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.8462,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9691,
+        "macro_recall": 0.9662,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0808
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9632,
+        "accuracy_ci95": [
+          0.9412,
+          0.9816
+        ],
+        "macro_f1": 0.9628,
+        "per_class_f1": {
+          "road": 0.95,
+          "streetlight": 0.962,
+          "water_supply": 1.0,
+          "drainage": 0.907,
+          "garbage": 1.0,
+          "other": 0.9333,
+          "unclear": 0.9873
+        },
+        "per_class_precision": {
+          "road": 0.95,
+          "streetlight": 0.9744,
+          "water_supply": 1.0,
+          "drainage": 0.8478,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.95,
+          "streetlight": 0.95,
+          "water_supply": 1.0,
+          "drainage": 0.975,
+          "garbage": 1.0,
+          "other": 0.875,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.9675,
+        "macro_recall": 0.9607,
+        "confusion": [
+          [
+            38,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            38,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            28,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1066
+      },
+      "ms_per_text": 0.002,
+      "train_seconds": 0.0,
+      "params_m": null,
+      "ece_ood": 0.3569,
+      "calibration_ood": [
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 3,
+          "conf": 0.1923,
+          "acc": 0.3333
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 25,
+          "conf": 0.2524,
+          "acc": 0.68
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 20,
+          "conf": 0.3505,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 33,
+          "conf": 0.4616,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 50,
+          "conf": 0.5535,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 38,
+          "conf": 0.6534,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 48,
+          "conf": 0.746,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 42,
+          "conf": 0.8418,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 13,
+          "conf": 0.9329,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 0.1
+    },
+    "word | SGD (log loss)": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9804,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9697,
+        "accuracy_ci95": [
+          0.9293,
+          1.0
+        ],
+        "macro_f1": 0.9671,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.88,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.8462,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9691,
+        "macro_recall": 0.9662,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0808
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9338,
+        "accuracy_ci95": [
+          0.9043,
+          0.9632
+        ],
+        "macro_f1": 0.9319,
+        "per_class_f1": {
+          "road": 0.875,
+          "streetlight": 0.962,
+          "water_supply": 0.9756,
+          "drainage": 0.8837,
+          "garbage": 0.975,
+          "other": 0.8772,
+          "unclear": 0.975
+        },
+        "per_class_precision": {
+          "road": 0.875,
+          "streetlight": 0.9744,
+          "water_supply": 0.9524,
+          "drainage": 0.8261,
+          "garbage": 0.975,
+          "other": 1.0,
+          "unclear": 0.975
+        },
+        "per_class_recall": {
+          "road": 0.875,
+          "streetlight": 0.95,
+          "water_supply": 1.0,
+          "drainage": 0.95,
+          "garbage": 0.975,
+          "other": 0.7812,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.9397,
+        "macro_recall": 0.9295,
+        "confusion": [
+          [
+            35,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            38,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3,
+            1,
+            25,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1765
+      },
+      "ms_per_text": 0.0,
+      "train_seconds": 0.0,
+      "params_m": null,
+      "ece_ood": 0.2445,
+      "calibration_ood": [
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 1,
+          "conf": 0.1941,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 6,
+          "conf": 0.2567,
+          "acc": 0.1667
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 20,
+          "conf": 0.3543,
+          "acc": 0.65
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 18,
+          "conf": 0.4646,
+          "acc": 0.7222
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 26,
+          "conf": 0.5576,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 42,
+          "conf": 0.6561,
+          "acc": 0.9762
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 70,
+          "conf": 0.7539,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 72,
+          "conf": 0.846,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 17,
+          "conf": 0.9217,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 0.0001
+    },
+    "word | random forest": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9291,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.8889,
+        "accuracy_ci95": [
+          0.8182,
+          0.9396
+        ],
+        "macro_f1": 0.8713,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 0.9412,
+          "water_supply": 0.9143,
+          "drainage": 0.6316,
+          "garbage": 0.9091,
+          "other": 0.8421,
+          "unclear": 0.9231
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 0.8889,
+          "water_supply": 0.8421,
+          "drainage": 0.8571,
+          "garbage": 0.8824,
+          "other": 1.0,
+          "unclear": 0.8571
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.5,
+          "garbage": 0.9375,
+          "other": 0.7273,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.895,
+        "macro_recall": 0.8718,
+        "confusion": [
+          [
+            15,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            6,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            8,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.1818
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.8603,
+        "accuracy_ci95": [
+          0.8162,
+          0.9007
+        ],
+        "macro_f1": 0.8567,
+        "per_class_f1": {
+          "road": 0.8193,
+          "streetlight": 0.9048,
+          "water_supply": 0.9756,
+          "drainage": 0.7317,
+          "garbage": 0.962,
+          "other": 0.7541,
+          "unclear": 0.8493
+        },
+        "per_class_precision": {
+          "road": 0.7907,
+          "streetlight": 0.8636,
+          "water_supply": 0.9524,
+          "drainage": 0.7143,
+          "garbage": 0.9744,
+          "other": 0.7931,
+          "unclear": 0.9394
+        },
+        "per_class_recall": {
+          "road": 0.85,
+          "streetlight": 0.95,
+          "water_supply": 1.0,
+          "drainage": 0.75,
+          "garbage": 0.95,
+          "other": 0.7188,
+          "unclear": 0.775
+        },
+        "macro_precision": 0.8611,
+        "macro_recall": 0.8563,
+        "confusion": [
+          [
+            34,
+            0,
+            0,
+            5,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            38,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            0,
+            30,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            38,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            5,
+            0,
+            23,
+            1
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            0,
+            3,
+            31
+          ]
+        ],
+        "mean_abs_class_error": 0.3934
+      },
+      "ms_per_text": 0.2,
+      "train_seconds": 0.7,
+      "params_m": null,
+      "ece_ood": 0.4145,
+      "calibration_ood": [
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 1,
+          "conf": 0.195,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 49,
+          "conf": 0.264,
+          "acc": 0.551
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 69,
+          "conf": 0.3566,
+          "acc": 0.8841
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 66,
+          "conf": 0.4533,
+          "acc": 0.8939
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 42,
+          "conf": 0.5486,
+          "acc": 0.9762
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 31,
+          "conf": 0.6526,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 13,
+          "conf": 0.7319,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 1,
+          "conf": 0.81,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 200
+    },
+    "char | logreg": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9895,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9899,
+        "accuracy_ci95": [
+          0.9697,
+          1.0
+        ],
+        "macro_f1": 0.9875,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 0.96
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 0.9231
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.989,
+        "macro_recall": 0.987,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0101
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9743,
+        "accuracy_ci95": [
+          0.9559,
+          0.9926
+        ],
+        "macro_f1": 0.973,
+        "per_class_f1": {
+          "road": 0.9524,
+          "streetlight": 0.9639,
+          "water_supply": 1.0,
+          "drainage": 0.9873,
+          "garbage": 1.0,
+          "other": 0.9333,
+          "unclear": 0.9744
+        },
+        "per_class_precision": {
+          "road": 0.9091,
+          "streetlight": 0.9302,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.975,
+          "garbage": 1.0,
+          "other": 0.875,
+          "unclear": 0.95
+        },
+        "macro_precision": 0.977,
+        "macro_recall": 0.9714,
+        "confusion": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            28,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            38
+          ]
+        ],
+        "mean_abs_class_error": 0.1176
+      },
+      "ms_per_text": 0.0,
+      "train_seconds": 0.6,
+      "params_m": null,
+      "ece_ood": 0.399,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 20,
+          "conf": 0.247,
+          "acc": 0.7
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 29,
+          "conf": 0.3528,
+          "acc": 0.9655
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 49,
+          "conf": 0.4474,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 52,
+          "conf": 0.5475,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 47,
+          "conf": 0.6576,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 39,
+          "conf": 0.754,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 33,
+          "conf": 0.8431,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 3,
+          "conf": 0.9204,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 5
+    },
+    "char | ridge (linear regression on one-hot)": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9895,
+      "iid": {
+        "n": 99,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.989,
+        "accuracy_ci95": [
+          0.9743,
+          1.0
+        ],
+        "macro_f1": 0.9884,
+        "per_class_f1": {
+          "road": 0.9639,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9677,
+          "unclear": 0.9873
+        },
+        "per_class_precision": {
+          "road": 0.9302,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9375,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.99,
+        "macro_recall": 0.9875,
+        "confusion": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            30,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.0588
+      },
+      "ms_per_text": 0.002,
+      "train_seconds": 0.1,
+      "params_m": null,
+      "ece_ood": 0.0979,
+      "calibration_ood": [
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 8,
+          "conf": 0.3334,
+          "acc": 0.875
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 3,
+          "conf": 0.4364,
+          "acc": 0.6667
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 11,
+          "conf": 0.5556,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 9,
+          "conf": 0.6397,
+          "acc": 0.8889
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 16,
+          "conf": 0.7541,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 32,
+          "conf": 0.8493,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 193,
+          "conf": 0.9704,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 0.1
+    },
+    "char | linear SVM": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9895,
+      "iid": {
+        "n": 99,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9743,
+        "accuracy_ci95": [
+          0.9559,
+          0.9926
+        ],
+        "macro_f1": 0.973,
+        "per_class_f1": {
+          "road": 0.9524,
+          "streetlight": 0.9639,
+          "water_supply": 1.0,
+          "drainage": 0.9873,
+          "garbage": 1.0,
+          "other": 0.9333,
+          "unclear": 0.9744
+        },
+        "per_class_precision": {
+          "road": 0.9091,
+          "streetlight": 0.9302,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.975,
+          "garbage": 1.0,
+          "other": 0.875,
+          "unclear": 0.95
+        },
+        "macro_precision": 0.977,
+        "macro_recall": 0.9714,
+        "confusion": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            28,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            38
+          ]
+        ],
+        "mean_abs_class_error": 0.1176
+      },
+      "ms_per_text": 0.002,
+      "train_seconds": 0.1,
+      "params_m": null,
+      "ece_ood": 0.2254,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 12,
+          "conf": 0.2699,
+          "acc": 0.5833
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 9,
+          "conf": 0.3684,
+          "acc": 0.7778
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 15,
+          "conf": 0.4525,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 27,
+          "conf": 0.5664,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 31,
+          "conf": 0.6469,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 51,
+          "conf": 0.7573,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 48,
+          "conf": 0.8619,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 79,
+          "conf": 0.9493,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 0.3
+    },
+    "char | complement NB": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9786,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9899,
+        "accuracy_ci95": [
+          0.9697,
+          1.0
+        ],
+        "macro_f1": 0.9875,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.96,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9231,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.989,
+        "macro_recall": 0.987,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0202
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9632,
+        "accuracy_ci95": [
+          0.9375,
+          0.9853
+        ],
+        "macro_f1": 0.9605,
+        "per_class_f1": {
+          "road": 0.9524,
+          "streetlight": 0.9639,
+          "water_supply": 1.0,
+          "drainage": 0.9877,
+          "garbage": 0.9756,
+          "other": 0.8966,
+          "unclear": 0.9474
+        },
+        "per_class_precision": {
+          "road": 0.9091,
+          "streetlight": 0.9302,
+          "water_supply": 1.0,
+          "drainage": 0.9756,
+          "garbage": 0.9524,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.8125,
+          "unclear": 0.9
+        },
+        "macro_precision": 0.9668,
+        "macro_recall": 0.9589,
+        "confusion": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            1,
+            1,
+            26,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            36
+          ]
+        ],
+        "mean_abs_class_error": 0.1471
+      },
+      "ms_per_text": 0.002,
+      "train_seconds": 0.0,
+      "params_m": null,
+      "ece_ood": 0.365,
+      "calibration_ood": [
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 3,
+          "conf": 0.1831,
+          "acc": 0.0
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 19,
+          "conf": 0.2584,
+          "acc": 0.6316
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 20,
+          "conf": 0.3517,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 45,
+          "conf": 0.4515,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 46,
+          "conf": 0.5489,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 43,
+          "conf": 0.6435,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 49,
+          "conf": 0.7497,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 32,
+          "conf": 0.8507,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 15,
+          "conf": 0.9422,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 0.3
+    },
+    "char | SGD (log loss)": {
+      "family": "classic",
+      "stage": "classic",
+      "val_macro_f1": 0.9895,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9899,
+        "accuracy_ci95": [
+          0.9697,
+          1.0
+        ],
+        "macro_f1": 0.9875,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.96,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9231,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.989,
+        "macro_recall": 0.987,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0202
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9743,
+        "accuracy_ci95": [
+          0.9559,
+          0.9926
+        ],
+        "macro_f1": 0.9734,
+        "per_class_f1": {
+          "road": 0.9756,
+          "streetlight": 0.9524,
+          "water_supply": 0.9877,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9508,
+          "unclear": 0.9474
+        },
+        "per_class_precision": {
+          "road": 0.9524,
+          "streetlight": 0.9091,
+          "water_supply": 0.9756,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9062,
+          "unclear": 0.9
+        },
+        "macro_precision": 0.9767,
+        "macro_recall": 0.9723,
+        "confusion": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            29,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            36
+          ]
+        ],
+        "mean_abs_class_error": 0.1213
+      },
+      "ms_per_text": 0.003,
+      "train_seconds": 0.0,
+      "params_m": null,
+      "ece_ood": 0.0721,
+      "calibration_ood": [
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 1,
+          "conf": 0.3039,
+          "acc": 0.0
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 3,
+          "conf": 0.4714,
+          "acc": 0.6667
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 11,
+          "conf": 0.5432,
+          "acc": 0.8182
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 7,
+          "conf": 0.6574,
+          "acc": 0.7143
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 16,
+          "conf": 0.7343,
+          "acc": 0.9375
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 30,
+          "conf": 0.8557,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 204,
+          "conf": 0.9621,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 1e-05
+    },
+    "LaBSE embeddings + logreg": {
+      "family": "embedding",
+      "stage": "embedding",
+      "val_macro_f1": 0.9692,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9798,
+        "accuracy_ci95": [
+          0.9495,
+          1.0
+        ],
+        "macro_f1": 0.9821,
+        "per_class_f1": {
+          "road": 0.9697,
+          "streetlight": 0.9677,
+          "water_supply": 0.9375,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9412,
+          "streetlight": 1.0,
+          "water_supply": 0.9375,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 0.9375,
+          "water_supply": 0.9375,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9827,
+        "macro_recall": 0.9821,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0303
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.7574,
+        "accuracy_ci95": [
+          0.7096,
+          0.8051
+        ],
+        "macro_f1": 0.7503,
+        "per_class_f1": {
+          "road": 0.6598,
+          "streetlight": 0.875,
+          "water_supply": 0.8395,
+          "drainage": 0.4595,
+          "garbage": 0.881,
+          "other": 0.6038,
+          "unclear": 0.9333
+        },
+        "per_class_precision": {
+          "road": 0.5614,
+          "streetlight": 0.875,
+          "water_supply": 0.8293,
+          "drainage": 0.5,
+          "garbage": 0.8409,
+          "other": 0.7619,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.8,
+          "streetlight": 0.875,
+          "water_supply": 0.85,
+          "drainage": 0.425,
+          "garbage": 0.925,
+          "other": 0.5,
+          "unclear": 0.875
+        },
+        "macro_precision": 0.7669,
+        "macro_recall": 0.75,
+        "confusion": [
+          [
+            32,
+            1,
+            0,
+            5,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            35,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            34,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            5,
+            17,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            37,
+            2,
+            0
+          ],
+          [
+            6,
+            2,
+            1,
+            1,
+            6,
+            16,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            0,
+            1,
+            35
+          ]
+        ],
+        "mean_abs_class_error": 0.636
+      },
+      "ms_per_text": 24.136,
+      "train_seconds": 18.5,
+      "params_m": null,
+      "ece_ood": 0.1175,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 9,
+          "conf": 0.2762,
+          "acc": 0.2222
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 28,
+          "conf": 0.3476,
+          "acc": 0.6071
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 36,
+          "conf": 0.4502,
+          "acc": 0.4167
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 39,
+          "conf": 0.5537,
+          "acc": 0.6923
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 43,
+          "conf": 0.6479,
+          "acc": 0.7907
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 39,
+          "conf": 0.7596,
+          "acc": 0.8462
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 44,
+          "conf": 0.8585,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 34,
+          "conf": 0.9453,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 30,
+      "model_id": "sentence-transformers/LaBSE"
+    },
+    "multilingual-E5 embeddings + logreg": {
+      "family": "embedding",
+      "stage": "embedding",
+      "val_macro_f1": 0.9907,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9697,
+        "accuracy_ci95": [
+          0.9293,
+          1.0
+        ],
+        "macro_f1": 0.9673,
+        "per_class_f1": {
+          "road": 0.9143,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9565,
+          "garbage": 1.0,
+          "other": 0.9,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.8421,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 0.8182,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9774,
+        "macro_recall": 0.9621,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.1313
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9375,
+        "accuracy_ci95": [
+          0.9081,
+          0.9669
+        ],
+        "macro_f1": 0.9305,
+        "per_class_f1": {
+          "road": 0.907,
+          "streetlight": 0.9877,
+          "water_supply": 0.961,
+          "drainage": 0.9286,
+          "garbage": 0.9512,
+          "other": 0.7778,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.8478,
+          "streetlight": 0.9756,
+          "water_supply": 1.0,
+          "drainage": 0.8864,
+          "garbage": 0.9286,
+          "other": 0.9545,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 0.925,
+          "drainage": 0.975,
+          "garbage": 0.975,
+          "other": 0.6562,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9418,
+        "macro_recall": 0.9295,
+        "confusion": [
+          [
+            39,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            37,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            39,
+            1,
+            0
+          ],
+          [
+            5,
+            1,
+            0,
+            2,
+            3,
+            21,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            40
+          ]
+        ],
+        "mean_abs_class_error": 0.1728
+      },
+      "ms_per_text": 21.298,
+      "train_seconds": 16.3,
+      "params_m": null,
+      "ece_ood": 0.2703,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 4,
+          "conf": 0.2808,
+          "acc": 0.75
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 29,
+          "conf": 0.3636,
+          "acc": 0.6552
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 28,
+          "conf": 0.4531,
+          "acc": 0.8929
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 37,
+          "conf": 0.5544,
+          "acc": 0.9459
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 42,
+          "conf": 0.654,
+          "acc": 0.9762
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 49,
+          "conf": 0.7478,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 58,
+          "conf": 0.8497,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 25,
+          "conf": 0.9292,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 30,
+      "model_id": "intfloat/multilingual-e5-base"
+    },
+    "MiniLM-multilingual embeddings + logreg": {
+      "family": "embedding",
+      "stage": "embedding",
+      "val_macro_f1": 1.0,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9596,
+        "accuracy_ci95": [
+          0.9192,
+          0.9899
+        ],
+        "macro_f1": 0.9532,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 0.9697,
+          "water_supply": 1.0,
+          "drainage": 0.9231,
+          "garbage": 1.0,
+          "other": 0.8421,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 0.9412,
+          "water_supply": 1.0,
+          "drainage": 0.8571,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.7273,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9623,
+        "macro_recall": 0.9521,
+        "confusion": [
+          [
+            15,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.101
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9191,
+        "accuracy_ci95": [
+          0.886,
+          0.9485
+        ],
+        "macro_f1": 0.9148,
+        "per_class_f1": {
+          "road": 0.8684,
+          "streetlight": 0.9756,
+          "water_supply": 0.963,
+          "drainage": 0.8916,
+          "garbage": 0.9367,
+          "other": 0.7812,
+          "unclear": 0.9873
+        },
+        "per_class_precision": {
+          "road": 0.9167,
+          "streetlight": 0.9524,
+          "water_supply": 0.9512,
+          "drainage": 0.8605,
+          "garbage": 0.9487,
+          "other": 0.7812,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.825,
+          "streetlight": 1.0,
+          "water_supply": 0.975,
+          "drainage": 0.925,
+          "garbage": 0.925,
+          "other": 0.7812,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.9158,
+        "macro_recall": 0.9152,
+        "confusion": [
+          [
+            33,
+            1,
+            1,
+            3,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            39,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            37,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            37,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            3,
+            1,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1949
+      },
+      "ms_per_text": 11.986,
+      "train_seconds": 9.2,
+      "params_m": null,
+      "ece_ood": 0.2558,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 5,
+          "conf": 0.2608,
+          "acc": 0.2
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 22,
+          "conf": 0.349,
+          "acc": 0.6364
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 34,
+          "conf": 0.4528,
+          "acc": 0.7353
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 41,
+          "conf": 0.5468,
+          "acc": 0.9756
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 43,
+          "conf": 0.6482,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 42,
+          "conf": 0.7504,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 57,
+          "conf": 0.8559,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 28,
+          "conf": 0.9309,
+          "acc": 1.0
+        }
+      ],
+      "best_param": 3,
+      "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    },
+    "DistilBERT-multilingual (fine-tuned)": {
+      "family": "finetuned",
+      "stage": "finetuned",
+      "val_macro_f1": 0.9897,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9798,
+        "accuracy_ci95": [
+          0.9495,
+          1.0
+        ],
+        "macro_f1": 0.9821,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 0.9375,
+          "water_supply": 0.9375,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 0.9375,
+          "water_supply": 0.9375,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 0.9375,
+          "water_supply": 0.9375,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9821,
+        "macro_recall": 0.9821,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0202
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.6287,
+        "accuracy_ci95": [
+          0.5735,
+          0.6875
+        ],
+        "macro_f1": 0.6343,
+        "per_class_f1": {
+          "road": 0.7579,
+          "streetlight": 0.3762,
+          "water_supply": 0.9114,
+          "drainage": 0.52,
+          "garbage": 0.6129,
+          "other": 0.5116,
+          "unclear": 0.75
+        },
+        "per_class_precision": {
+          "road": 0.6545,
+          "streetlight": 0.3115,
+          "water_supply": 0.9231,
+          "drainage": 0.4333,
+          "garbage": 0.8636,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9,
+          "streetlight": 0.475,
+          "water_supply": 0.9,
+          "drainage": 0.65,
+          "garbage": 0.475,
+          "other": 0.3438,
+          "unclear": 0.6
+        },
+        "macro_precision": 0.7409,
+        "macro_recall": 0.6205,
+        "confusion": [
+          [
+            36,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            19,
+            0,
+            19,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            36,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            6,
+            0,
+            26,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            14,
+            1,
+            4,
+            19,
+            0,
+            0
+          ],
+          [
+            7,
+            2,
+            2,
+            8,
+            2,
+            11,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            0,
+            1,
+            0,
+            24
+          ]
+        ],
+        "mean_abs_class_error": 1.0515
+      },
+      "ms_per_text": 0.309,
+      "train_seconds": 23.0,
+      "params_m": 135.3,
+      "ece_ood": 0.0585,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 10,
+          "conf": 0.2671,
+          "acc": 0.2
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 49,
+          "conf": 0.3558,
+          "acc": 0.4286
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 37,
+          "conf": 0.4576,
+          "acc": 0.5676
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 44,
+          "conf": 0.5517,
+          "acc": 0.5682
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 61,
+          "conf": 0.6482,
+          "acc": 0.6557
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 48,
+          "conf": 0.7424,
+          "acc": 0.8125
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 22,
+          "conf": 0.8654,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 1,
+          "conf": 0.9003,
+          "acc": 1.0
+        }
+      ],
+      "model_id": "distilbert-base-multilingual-cased",
+      "trainable_params_m": 135.33,
+      "best_epoch": 4,
+      "lr": 5e-05,
+      "seeds": {
+        "iid_acc": {
+          "mean": 0.9865,
+          "std": 0.0058,
+          "n": 3
+        },
+        "ood_acc": {
+          "mean": 0.6605,
+          "std": 0.046,
+          "n": 3
+        },
+        "ood_macro_f1": {
+          "mean": 0.6558,
+          "std": 0.0343,
+          "n": 3
+        }
+      }
+    },
+    "XLM-R base (fine-tuned)": {
+      "family": "finetuned",
+      "stage": "finetuned",
+      "val_macro_f1": 0.9805,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9798,
+        "accuracy_ci95": [
+          0.9495,
+          1.0
+        ],
+        "macro_f1": 0.9805,
+        "per_class_f1": {
+          "road": 0.9677,
+          "streetlight": 0.9697,
+          "water_supply": 0.9697,
+          "drainage": 0.9565,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 0.9412,
+          "water_supply": 0.9412,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9832,
+        "macro_recall": 0.9792,
+        "confusion": [
+          [
+            15,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0202
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9779,
+        "accuracy_ci95": [
+          0.9596,
+          0.9927
+        ],
+        "macro_f1": 0.9768,
+        "per_class_f1": {
+          "road": 0.9756,
+          "streetlight": 1.0,
+          "water_supply": 0.9877,
+          "drainage": 0.9873,
+          "garbage": 1.0,
+          "other": 0.9394,
+          "unclear": 0.9474
+        },
+        "per_class_precision": {
+          "road": 0.9524,
+          "streetlight": 1.0,
+          "water_supply": 0.9756,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9118,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.975,
+          "garbage": 1.0,
+          "other": 0.9688,
+          "unclear": 0.9
+        },
+        "macro_precision": 0.9771,
+        "macro_recall": 0.9777,
+        "confusion": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            31,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            36
+          ]
+        ],
+        "mean_abs_class_error": 0.0551
+      },
+      "ms_per_text": 0.603,
+      "train_seconds": 47.6,
+      "params_m": 278.0,
+      "ece_ood": 0.0344,
+      "calibration_ood": [
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 1,
+          "conf": 0.4962,
+          "acc": 0.0
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 1,
+          "conf": 0.5042,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 2,
+          "conf": 0.6402,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 2,
+          "conf": 0.7879,
+          "acc": 0.5
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 7,
+          "conf": 0.8764,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 259,
+          "conf": 0.9606,
+          "acc": 0.9846
+        }
+      ],
+      "model_id": "xlm-roberta-base",
+      "trainable_params_m": 278.05,
+      "best_epoch": 7,
+      "lr": 3e-05,
+      "seeds": {
+        "iid_acc": {
+          "mean": 0.9832,
+          "std": 0.0058,
+          "n": 3
+        },
+        "ood_acc": {
+          "mean": 0.9608,
+          "std": 0.0185,
+          "n": 3
+        },
+        "ood_macro_f1": {
+          "mean": 0.9592,
+          "std": 0.0189,
+          "n": 3
+        }
+      }
+    },
+    "MuRIL base (fine-tuned)": {
+      "family": "finetuned",
+      "stage": "finetuned",
+      "val_macro_f1": 1.0,
+      "iid": {
+        "n": 99,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9449,
+        "accuracy_ci95": [
+          0.919,
+          0.9706
+        ],
+        "macro_f1": 0.9433,
+        "per_class_f1": {
+          "road": 0.8667,
+          "streetlight": 0.9639,
+          "water_supply": 0.9877,
+          "drainage": 0.9333,
+          "garbage": 1.0,
+          "other": 0.8772,
+          "unclear": 0.9744
+        },
+        "per_class_precision": {
+          "road": 0.78,
+          "streetlight": 0.9302,
+          "water_supply": 0.9756,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.875,
+          "garbage": 1.0,
+          "other": 0.7812,
+          "unclear": 0.95
+        },
+        "macro_precision": 0.9551,
+        "macro_recall": 0.9402,
+        "confusion": [
+          [
+            39,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            35,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            1,
+            0,
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            38
+          ]
+        ],
+        "mean_abs_class_error": 0.2169
+      },
+      "ms_per_text": 0.552,
+      "train_seconds": 42.8,
+      "params_m": 237.6,
+      "ece_ood": 0.7158,
+      "calibration_ood": [
+        {
+          "lo": 0.1,
+          "hi": 0.2,
+          "n": 44,
+          "conf": 0.1948,
+          "acc": 0.9318
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 228,
+          "conf": 0.2357,
+          "acc": 0.9474
+        }
+      ],
+      "model_id": "google/muril-base-cased",
+      "trainable_params_m": 237.56,
+      "best_epoch": 11,
+      "lr": 3e-05,
+      "seeds": {
+        "iid_acc": {
+          "mean": 0.9899,
+          "std": 0.0101,
+          "n": 3
+        },
+        "ood_acc": {
+          "mean": 0.924,
+          "std": 0.0598,
+          "n": 3
+        },
+        "ood_macro_f1": {
+          "mean": 0.9181,
+          "std": 0.069,
+          "n": 3
+        }
+      }
+    },
+    "IndicBERT v2 (fine-tuned)": {
+      "family": "finetuned",
+      "stage": "finetuned",
+      "val_macro_f1": 0.9815,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9899,
+        "accuracy_ci95": [
+          0.9697,
+          1.0
+        ],
+        "macro_f1": 0.9895,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 0.9697,
+          "drainage": 0.9565,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 0.9412,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9916,
+        "macro_recall": 0.9881,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0101
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9632,
+        "accuracy_ci95": [
+          0.9412,
+          0.9853
+        ],
+        "macro_f1": 0.9616,
+        "per_class_f1": {
+          "road": 0.9286,
+          "streetlight": 0.9756,
+          "water_supply": 0.9877,
+          "drainage": 0.9367,
+          "garbage": 1.0,
+          "other": 0.9153,
+          "unclear": 0.9873
+        },
+        "per_class_precision": {
+          "road": 0.8864,
+          "streetlight": 0.9524,
+          "water_supply": 0.9756,
+          "drainage": 0.9487,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.925,
+          "garbage": 1.0,
+          "other": 0.8438,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.9662,
+        "macro_recall": 0.9598,
+        "confusion": [
+          [
+            39,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            2,
+            0,
+            27,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1176
+      },
+      "ms_per_text": 0.53,
+      "train_seconds": 45.0,
+      "params_m": 278.0,
+      "ece_ood": 0.0349,
+      "calibration_ood": [
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 1,
+          "conf": 0.3661,
+          "acc": 0.0
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 3,
+          "conf": 0.4855,
+          "acc": 0.3333
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 4,
+          "conf": 0.5287,
+          "acc": 0.75
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 5,
+          "conf": 0.6619,
+          "acc": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 7,
+          "conf": 0.7283,
+          "acc": 0.5714
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 17,
+          "conf": 0.8524,
+          "acc": 0.8235
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 235,
+          "conf": 0.9808,
+          "acc": 1.0
+        }
+      ],
+      "model_id": "ai4bharat/IndicBERTv2-MLM-only",
+      "trainable_params_m": 278.05,
+      "best_epoch": 11,
+      "lr": 3e-05,
+      "seeds": {
+        "iid_acc": {
+          "mean": 0.9899,
+          "std": 0.0101,
+          "n": 3
+        },
+        "ood_acc": {
+          "mean": 0.9485,
+          "std": 0.0195,
+          "n": 3
+        },
+        "ood_macro_f1": {
+          "mean": 0.9469,
+          "std": 0.0203,
+          "n": 3
+        }
+      }
+    },
+    "mDeBERTa-v3 base (fine-tuned)": {
+      "family": "finetuned",
+      "stage": "finetuned",
+      "val_macro_f1": 1.0,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9798,
+        "accuracy_ci95": [
+          0.9495,
+          1.0
+        ],
+        "macro_f1": 0.9799,
+        "per_class_f1": {
+          "road": 0.9697,
+          "streetlight": 0.9677,
+          "water_supply": 0.9697,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9412,
+          "streetlight": 1.0,
+          "water_supply": 0.9412,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 0.9375,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9832,
+        "macro_recall": 0.9781,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0606
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.8566,
+        "accuracy_ci95": [
+          0.8088,
+          0.8971
+        ],
+        "macro_f1": 0.8535,
+        "per_class_f1": {
+          "road": 0.8434,
+          "streetlight": 0.8211,
+          "water_supply": 0.9286,
+          "drainage": 0.7042,
+          "garbage": 0.9367,
+          "other": 0.807,
+          "unclear": 0.9333
+        },
+        "per_class_precision": {
+          "road": 0.814,
+          "streetlight": 0.7091,
+          "water_supply": 0.8864,
+          "drainage": 0.8065,
+          "garbage": 0.9487,
+          "other": 0.92,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.875,
+          "streetlight": 0.975,
+          "water_supply": 0.975,
+          "drainage": 0.625,
+          "garbage": 0.925,
+          "other": 0.7188,
+          "unclear": 0.875
+        },
+        "macro_precision": 0.8692,
+        "macro_recall": 0.8527,
+        "confusion": [
+          [
+            35,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            39,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            39,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            8,
+            4,
+            25,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            37,
+            1,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            0,
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            35
+          ]
+        ],
+        "mean_abs_class_error": 0.3566
+      },
+      "ms_per_text": 1.105,
+      "train_seconds": 65.3,
+      "params_m": 278.8,
+      "ece_ood": 0.0708,
+      "calibration_ood": [
+        {
+          "lo": 0.2,
+          "hi": 0.30000000000000004,
+          "n": 1,
+          "conf": 0.2471,
+          "acc": 0.0
+        },
+        {
+          "lo": 0.30000000000000004,
+          "hi": 0.4,
+          "n": 7,
+          "conf": 0.3634,
+          "acc": 0.5714
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 15,
+          "conf": 0.4513,
+          "acc": 0.4667
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 24,
+          "conf": 0.5542,
+          "acc": 0.7083
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 21,
+          "conf": 0.6552,
+          "acc": 0.6667
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 23,
+          "conf": 0.7728,
+          "acc": 0.6087
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 46,
+          "conf": 0.8495,
+          "acc": 0.9348
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 135,
+          "conf": 0.9505,
+          "acc": 0.9926
+        }
+      ],
+      "model_id": "microsoft/mdeberta-v3-base",
+      "trainable_params_m": 278.81,
+      "best_epoch": 15,
+      "lr": 2e-05,
+      "seeds": {
+        "iid_acc": {
+          "mean": 0.9764,
+          "std": 0.0058,
+          "n": 3
+        },
+        "ood_acc": {
+          "mean": 0.7953,
+          "std": 0.0551,
+          "n": 3
+        },
+        "ood_macro_f1": {
+          "mean": 0.7905,
+          "std": 0.0562,
+          "n": 3
+        }
+      }
+    },
+    "LoRA Qwen2.5-1.5B-Instruct (LoRA)": {
+      "family": "finetuned",
+      "stage": "finetuned",
+      "val_macro_f1": 0.9789,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9899,
+        "accuracy_ci95": [
+          0.9697,
+          1.0
+        ],
+        "macro_f1": 0.9876,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9565,
+          "unclear": 0.9565
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9167,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 0.9167
+        },
+        "macro_precision": 0.9881,
+        "macro_recall": 0.9881,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            11
+          ]
+        ],
+        "mean_abs_class_error": 0.0101
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.8787,
+        "accuracy_ci95": [
+          0.8382,
+          0.9154
+        ],
+        "macro_f1": 0.8744,
+        "per_class_f1": {
+          "road": 0.9268,
+          "streetlight": 0.9412,
+          "water_supply": 0.9877,
+          "drainage": 0.8861,
+          "garbage": 0.8571,
+          "other": 0.8,
+          "unclear": 0.7222
+        },
+        "per_class_precision": {
+          "road": 0.9048,
+          "streetlight": 0.8889,
+          "water_supply": 0.9756,
+          "drainage": 0.8974,
+          "garbage": 1.0,
+          "other": 0.6977,
+          "unclear": 0.8125
+        },
+        "per_class_recall": {
+          "road": 0.95,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.875,
+          "garbage": 0.75,
+          "other": 0.9375,
+          "unclear": 0.65
+        },
+        "macro_precision": 0.8824,
+        "macro_recall": 0.8804,
+        "confusion": [
+          [
+            38,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            35,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            30,
+            1,
+            6
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            30,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            10,
+            26
+          ]
+        ],
+        "mean_abs_class_error": 0.2757
+      },
+      "ms_per_text": 8.365,
+      "train_seconds": 30.8,
+      "params_m": 1562.2,
+      "ece_ood": 0.0324,
+      "calibration_ood": [
+        {
+          "lo": 0.4,
+          "hi": 0.5,
+          "n": 4,
+          "conf": 0.4714,
+          "acc": 0.25
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 14,
+          "conf": 0.5611,
+          "acc": 0.3571
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 17,
+          "conf": 0.6456,
+          "acc": 0.5294
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 20,
+          "conf": 0.7519,
+          "acc": 0.8
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 27,
+          "conf": 0.8469,
+          "acc": 0.8148
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 190,
+          "conf": 0.9856,
+          "acc": 0.9789
+        }
+      ],
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "trainable_params_m": 18.48,
+      "best_epoch": 3,
+      "lr": 0.0002,
+      "seeds": {
+        "iid_acc": {
+          "mean": 0.9798,
+          "std": 0.0267,
+          "n": 3
+        },
+        "ood_acc": {
+          "mean": 0.8529,
+          "std": 0.0511,
+          "n": 3
+        },
+        "ood_macro_f1": {
+          "mean": 0.8514,
+          "std": 0.0504,
+          "n": 3
+        }
+      }
+    },
+    "LLM zero-shot": {
+      "family": "llm",
+      "stage": "llm",
+      "val_macro_f1": 0.7895,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.8687,
+        "accuracy_ci95": [
+          0.798,
+          0.9293
+        ],
+        "macro_f1": 0.7919,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 0.9697,
+          "drainage": 1.0,
+          "garbage": 0.9091,
+          "other": 0.0,
+          "unclear": 0.7273
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 0.9412,
+          "drainage": 1.0,
+          "garbage": 0.8824,
+          "other": 0.0,
+          "unclear": 0.5714
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 0.9375,
+          "other": 0.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.7618,
+        "macro_recall": 0.8393,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            15,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.2525
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.8676,
+        "accuracy_ci95": [
+          0.8272,
+          0.9081
+        ],
+        "macro_f1": 0.7978,
+        "per_class_f1": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 0.9524,
+          "drainage": 0.9877,
+          "garbage": 0.9268,
+          "other": 0.0,
+          "unclear": 0.7429
+        },
+        "per_class_precision": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 0.9091,
+          "drainage": 0.9756,
+          "garbage": 0.9048,
+          "other": 0.0,
+          "unclear": 0.6
+        },
+        "per_class_recall": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 0.95,
+          "other": 0.0,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.7664,
+        "macro_recall": 0.8429,
+        "confusion": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            38,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            4,
+            0,
+            25
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1949
+      },
+      "ms_per_text": 1902.234,
+      "train_seconds": null,
+      "params_m": null,
+      "ece_ood": 0.1324,
+      "calibration_ood": [
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 272,
+          "conf": 1.0,
+          "acc": 0.8676
+        }
+      ],
+      "note": "latency measured on the machine that filled the cache"
+    },
+    "hybrid | MiniLM-multilingual embeddings + logreg": {
+      "family": "hybrid",
+      "stage": "hybrid",
+      "val_macro_f1": null,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9596,
+        "accuracy_ci95": [
+          0.9192,
+          0.9899
+        ],
+        "macro_f1": 0.9532,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 0.9697,
+          "water_supply": 1.0,
+          "drainage": 0.9231,
+          "garbage": 1.0,
+          "other": 0.8421,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 0.9412,
+          "water_supply": 1.0,
+          "drainage": 0.8571,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.7273,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9623,
+        "macro_recall": 0.9521,
+        "confusion": [
+          [
+            15,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.101,
+        "tau_chosen_on_val": 0.3,
+        "llm_call_rate": 0.0,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9596
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9596
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 0.071,
+            "accuracy": 0.9495
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 0.091,
+            "accuracy": 0.9596
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 0.141,
+            "accuracy": 0.9293
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 0.162,
+            "accuracy": 0.9293
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 0.242,
+            "accuracy": 0.9091
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 0.323,
+            "accuracy": 0.8788
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 0.374,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 0.424,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 0.515,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 0.667,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 0.828,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 0.98,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          }
+        ]
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9338,
+        "accuracy_ci95": [
+          0.9044,
+          0.9596
+        ],
+        "macro_f1": 0.9299,
+        "per_class_f1": {
+          "road": 0.9114,
+          "streetlight": 0.9756,
+          "water_supply": 0.975,
+          "drainage": 0.8916,
+          "garbage": 0.962,
+          "other": 0.8065,
+          "unclear": 0.9873
+        },
+        "per_class_precision": {
+          "road": 0.9231,
+          "streetlight": 0.9524,
+          "water_supply": 0.975,
+          "drainage": 0.8605,
+          "garbage": 0.9744,
+          "other": 0.8333,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.9,
+          "streetlight": 1.0,
+          "water_supply": 0.975,
+          "drainage": 0.925,
+          "garbage": 0.95,
+          "other": 0.7812,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.9312,
+        "macro_recall": 0.9295,
+        "confusion": [
+          [
+            36,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            39,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            37,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            38,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            3,
+            1,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1507,
+        "tau_chosen_on_val": 0.3,
+        "llm_call_rate": 0.018,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 0.018,
+            "accuracy": 0.9338
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 0.051,
+            "accuracy": 0.9375
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 0.099,
+            "accuracy": 0.9449
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 0.158,
+            "accuracy": 0.9412
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 0.224,
+            "accuracy": 0.9375
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 0.305,
+            "accuracy": 0.9154
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 0.375,
+            "accuracy": 0.9081
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 0.456,
+            "accuracy": 0.8971
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 0.533,
+            "accuracy": 0.8934
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 0.618,
+            "accuracy": 0.8934
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 0.688,
+            "accuracy": 0.886
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 0.776,
+            "accuracy": 0.8787
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 0.897,
+            "accuracy": 0.8713
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 0.978,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          }
+        ]
+      },
+      "local": "MiniLM-multilingual embeddings + logreg",
+      "ms_per_text": 46.226
+    },
+    "hybrid | MuRIL base (fine-tuned)": {
+      "family": "hybrid",
+      "stage": "hybrid",
+      "val_macro_f1": null,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.8687,
+        "accuracy_ci95": [
+          0.798,
+          0.9293
+        ],
+        "macro_f1": 0.7919,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 0.9697,
+          "drainage": 1.0,
+          "garbage": 0.9091,
+          "other": 0.0,
+          "unclear": 0.7273
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 0.9412,
+          "drainage": 1.0,
+          "garbage": 0.8824,
+          "other": 0.0,
+          "unclear": 0.5714
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 0.9375,
+          "other": 0.0,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.7618,
+        "macro_recall": 0.8393,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            15,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.2525,
+        "tau_chosen_on_val": 0.3,
+        "llm_call_rate": 1.0,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          }
+        ]
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.8676,
+        "accuracy_ci95": [
+          0.8272,
+          0.9081
+        ],
+        "macro_f1": 0.7978,
+        "per_class_f1": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 0.9524,
+          "drainage": 0.9877,
+          "garbage": 0.9268,
+          "other": 0.0,
+          "unclear": 0.7429
+        },
+        "per_class_precision": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 0.9091,
+          "drainage": 0.9756,
+          "garbage": 0.9048,
+          "other": 0.0,
+          "unclear": 0.6
+        },
+        "per_class_recall": {
+          "road": 0.975,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 0.95,
+          "other": 0.0,
+          "unclear": 0.975
+        },
+        "macro_precision": 0.7664,
+        "macro_recall": 0.8429,
+        "confusion": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            38,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            4,
+            0,
+            25
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "mean_abs_class_error": 0.1949,
+        "tau_chosen_on_val": 0.3,
+        "llm_call_rate": 1.0,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          }
+        ]
+      },
+      "local": "MuRIL base (fine-tuned)",
+      "ms_per_text": 1902.786
+    },
+    "hybrid | mDeBERTa-v3 base (fine-tuned)": {
+      "family": "hybrid",
+      "stage": "hybrid",
+      "val_macro_f1": null,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9798,
+        "accuracy_ci95": [
+          0.9495,
+          1.0
+        ],
+        "macro_f1": 0.9799,
+        "per_class_f1": {
+          "road": 0.9697,
+          "streetlight": 0.9677,
+          "water_supply": 0.9697,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 1.0
+        },
+        "per_class_precision": {
+          "road": 0.9412,
+          "streetlight": 1.0,
+          "water_supply": 0.9412,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 0.9375,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9832,
+        "macro_recall": 0.9781,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.0606,
+        "tau_chosen_on_val": 0.3,
+        "llm_call_rate": 0.0,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 0.0,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 0.01,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 0.04,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 0.061,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 0.131,
+            "accuracy": 0.9697
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 0.141,
+            "accuracy": 0.9697
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 0.263,
+            "accuracy": 0.9394
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 0.444,
+            "accuracy": 0.8788
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          }
+        ]
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.8603,
+        "accuracy_ci95": [
+          0.8162,
+          0.9008
+        ],
+        "macro_f1": 0.8576,
+        "per_class_f1": {
+          "road": 0.8434,
+          "streetlight": 0.8211,
+          "water_supply": 0.9398,
+          "drainage": 0.7222,
+          "garbage": 0.9367,
+          "other": 0.807,
+          "unclear": 0.9333
+        },
+        "per_class_precision": {
+          "road": 0.814,
+          "streetlight": 0.7091,
+          "water_supply": 0.907,
+          "drainage": 0.8125,
+          "garbage": 0.9487,
+          "other": 0.92,
+          "unclear": 1.0
+        },
+        "per_class_recall": {
+          "road": 0.875,
+          "streetlight": 0.975,
+          "water_supply": 0.975,
+          "drainage": 0.65,
+          "garbage": 0.925,
+          "other": 0.7188,
+          "unclear": 0.875
+        },
+        "macro_precision": 0.873,
+        "macro_recall": 0.8563,
+        "confusion": [
+          [
+            35,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            39,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            39,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            8,
+            3,
+            26,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            37,
+            1,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            0,
+            2,
+            23,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            35
+          ]
+        ],
+        "mean_abs_class_error": 0.3529,
+        "tau_chosen_on_val": 0.3,
+        "llm_call_rate": 0.004,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 0.004,
+            "accuracy": 0.8603
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 0.015,
+            "accuracy": 0.864
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 0.029,
+            "accuracy": 0.8713
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 0.059,
+            "accuracy": 0.8897
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 0.085,
+            "accuracy": 0.8971
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 0.121,
+            "accuracy": 0.9044
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 0.173,
+            "accuracy": 0.9118
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 0.21,
+            "accuracy": 0.9191
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 0.25,
+            "accuracy": 0.9118
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 0.265,
+            "accuracy": 0.9044
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 0.335,
+            "accuracy": 0.9154
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 0.426,
+            "accuracy": 0.9154
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 0.504,
+            "accuracy": 0.9007
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 0.702,
+            "accuracy": 0.8713
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          }
+        ]
+      },
+      "local": "mDeBERTa-v3 base (fine-tuned)",
+      "ms_per_text": 8.714
+    },
+    "hybrid | word | complement NB": {
+      "family": "hybrid",
+      "stage": "hybrid",
+      "val_macro_f1": null,
+      "iid": {
+        "n": 99,
+        "accuracy": 0.9697,
+        "accuracy_ci95": [
+          0.9293,
+          1.0
+        ],
+        "macro_f1": 0.9671,
+        "per_class_f1": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9565,
+          "garbage": 1.0,
+          "other": 0.9524,
+          "unclear": 0.9231
+        },
+        "per_class_precision": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 1.0,
+          "unclear": 0.8571
+        },
+        "per_class_recall": {
+          "road": 0.9375,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 0.9167,
+          "garbage": 1.0,
+          "other": 0.9091,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9707,
+        "macro_recall": 0.9662,
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "mean_abs_class_error": 0.101,
+        "tau_chosen_on_val": 0.325,
+        "llm_call_rate": 0.04,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 0.04,
+            "accuracy": 0.9697
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 0.071,
+            "accuracy": 0.9798
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 0.101,
+            "accuracy": 0.9697
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 0.172,
+            "accuracy": 0.9596
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 0.263,
+            "accuracy": 0.9495
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 0.313,
+            "accuracy": 0.9394
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 0.333,
+            "accuracy": 0.9394
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 0.384,
+            "accuracy": 0.9293
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 0.465,
+            "accuracy": 0.9192
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 0.535,
+            "accuracy": 0.8889
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 0.596,
+            "accuracy": 0.8889
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 0.677,
+            "accuracy": 0.8889
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 0.768,
+            "accuracy": 0.8889
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 0.848,
+            "accuracy": 0.8788
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8687
+          }
+        ]
+      },
+      "ood": {
+        "n": 272,
+        "accuracy": 0.9669,
+        "accuracy_ci95": [
+          0.9449,
+          0.9854
+        ],
+        "macro_f1": 0.9614,
+        "per_class_f1": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 0.9756,
+          "drainage": 1.0,
+          "garbage": 0.9877,
+          "other": 0.8364,
+          "unclear": 0.9302
+        },
+        "per_class_precision": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 0.9524,
+          "drainage": 1.0,
+          "garbage": 0.9756,
+          "other": 1.0,
+          "unclear": 0.8696
+        },
+        "per_class_recall": {
+          "road": 1.0,
+          "streetlight": 1.0,
+          "water_supply": 1.0,
+          "drainage": 1.0,
+          "garbage": 1.0,
+          "other": 0.7188,
+          "unclear": 1.0
+        },
+        "macro_precision": 0.9711,
+        "macro_recall": 0.9598,
+        "confusion": [
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            23,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            40
+          ]
+        ],
+        "mean_abs_class_error": 0.0478,
+        "tau_chosen_on_val": 0.325,
+        "llm_call_rate": 0.107,
+        "sweep": [
+          {
+            "tau": 0.3,
+            "llm_call_rate": 0.103,
+            "accuracy": 0.9706
+          },
+          {
+            "tau": 0.35,
+            "llm_call_rate": 0.151,
+            "accuracy": 0.9522
+          },
+          {
+            "tau": 0.4,
+            "llm_call_rate": 0.176,
+            "accuracy": 0.9485
+          },
+          {
+            "tau": 0.45,
+            "llm_call_rate": 0.224,
+            "accuracy": 0.9412
+          },
+          {
+            "tau": 0.5,
+            "llm_call_rate": 0.298,
+            "accuracy": 0.9301
+          },
+          {
+            "tau": 0.55,
+            "llm_call_rate": 0.39,
+            "accuracy": 0.9118
+          },
+          {
+            "tau": 0.6,
+            "llm_call_rate": 0.482,
+            "accuracy": 0.9007
+          },
+          {
+            "tau": 0.65,
+            "llm_call_rate": 0.555,
+            "accuracy": 0.8971
+          },
+          {
+            "tau": 0.7,
+            "llm_call_rate": 0.621,
+            "accuracy": 0.8897
+          },
+          {
+            "tau": 0.75,
+            "llm_call_rate": 0.717,
+            "accuracy": 0.886
+          },
+          {
+            "tau": 0.8,
+            "llm_call_rate": 0.798,
+            "accuracy": 0.886
+          },
+          {
+            "tau": 0.85,
+            "llm_call_rate": 0.893,
+            "accuracy": 0.875
+          },
+          {
+            "tau": 0.9,
+            "llm_call_rate": 0.952,
+            "accuracy": 0.8713
+          },
+          {
+            "tau": 0.95,
+            "llm_call_rate": 0.993,
+            "accuracy": 0.8676
+          },
+          {
+            "tau": 1.0,
+            "llm_call_rate": 1.0,
+            "accuracy": 0.8676
+          }
+        ]
+      },
+      "local": "word | complement NB",
+      "ms_per_text": 203.541
+    }
+  },
+  "histories": {
+    "SGD logistic (char TF-IDF)": {
+      "train_loss": [
+        1.867857543704318,
+        1.7803054677583838,
+        1.6928299632101373,
+        1.6086309228245523,
+        1.5289517312144314,
+        1.4540734491750742,
+        1.3840270620235897,
+        1.3187256224351744,
+        1.2581131387218456,
+        1.2016250485204114,
+        1.1492137080940086,
+        1.100458614936112,
+        1.0549662484688003,
+        1.012695473869744,
+        0.9733470556731421,
+        0.9366358656539949,
+        0.9021920873403638,
+        0.8700386647637146,
+        0.839983340323506,
+        0.8117147416534801,
+        0.785086359048407,
+        0.7601953852633283,
+        0.7366329782448431,
+        0.7143822309714031,
+        0.6933932298739369,
+        0.6735387696247739,
+        0.6546670745893792,
+        0.6368168813105923,
+        0.6198860409318737,
+        0.6037380140865137,
+        0.5883072562013189,
+        0.5737170682014554,
+        0.5597013863319383,
+        0.5463765782980008,
+        0.5336795915414452,
+        0.5214694235189844,
+        0.5097928786775525,
+        0.49859933708439697,
+        0.4878550490005648,
+        0.47758816259902814
+      ],
+      "val_loss": [
+        1.8879900186388276,
+        1.8231760627925928,
+        1.7580558558774293,
+        1.695094632404583,
+        1.6352845569890004,
+        1.5785483265052622,
+        1.525090434348945,
+        1.4746858592361023,
+        1.427326996875373,
+        1.382696072268853,
+        1.3407594617176986,
+        1.301287634118532,
+        1.263977648686596,
+        1.2288474370779237,
+        1.195735854341345,
+        1.1644255340974863,
+        1.1347006759998104,
+        1.106536060499432,
+        1.0799406476354048,
+        1.0546659640509182,
+        1.0305461445625816,
+        1.0077117904229158,
+        0.9859169775804117,
+        0.9651057120431903,
+        0.9452497601737784,
+        0.92631647332364,
+        0.9081559615354133,
+        0.8907999673171308,
+        0.8741410694233196,
+        0.8581475481410239,
+        0.8427881672392002,
+        0.8280810932902645,
+        0.8138907247269045,
+        0.8002732048814785,
+        0.7871859381644416,
+        0.7745304237548817,
+        0.7623335852847587,
+        0.7505844829672622,
+        0.7392212599624681,
+        0.7282627904240396
+      ],
+      "val_acc": [
+        0.8080808080808081,
+        0.8585858585858586,
+        0.8787878787878788,
+        0.9292929292929293,
+        0.9292929292929293,
+        0.9292929292929293,
+        0.9292929292929293,
+        0.9393939393939394,
+        0.9494949494949495,
+        0.9494949494949495,
+        0.9494949494949495,
+        0.9494949494949495,
+        0.9494949494949495,
+        0.9494949494949495,
+        0.9494949494949495,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798
+      ]
+    },
+    "DistilBERT-multilingual": {
+      "train_loss": [
+        1.9462626689189189,
+        1.7812104096283783,
+        1.2532068201013513,
+        0.6009686444256757,
+        0.21533862964527026,
+        0.08661466031461149,
+        0.031039057551203546,
+        0.015857284133498732,
+        0.011235211346600507,
+        0.009253991616738809,
+        0.00741020408836571,
+        0.0064924085462415545,
+        0.0059304108490815036,
+        0.005342818595267631,
+        0.004791130890717378,
+        0.0045553671347128375,
+        0.004401026545344172,
+        0.004321639602248733,
+        0.004228798118797508,
+        0.004115594399941934
+      ],
+      "val_loss": [
+        1.8979843854904175,
+        1.5344434976577759,
+        0.8959211707115173,
+        0.321032851934433,
+        0.14003653824329376,
+        0.06603813171386719,
+        0.0339072123169899,
+        0.031400006264448166,
+        0.0284503735601902,
+        0.02924211509525776,
+        0.027155283838510513,
+        0.026640621945261955,
+        0.024875663220882416,
+        0.024135082960128784,
+        0.023542188107967377,
+        0.02451384626328945,
+        0.025948887690901756,
+        0.02631961740553379,
+        0.026030119508504868,
+        0.025990555062890053
+      ],
+      "val_acc": [
+        0.30303030303030304,
+        0.5959595959595959,
+        0.8686868686868687,
+        0.98989898989899,
+        0.9696969696969697,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899,
+        0.98989898989899
+      ],
+      "val_f1": [
+        0.25029749007793206,
+        0.5744344780471683,
+        0.871514174272795,
+        0.9896774193548387,
+        0.9712250384024578,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387,
+        0.9896774193548387
+      ],
+      "epoch_seconds": [
+        1.2275314331054688,
+        1.1041812896728516,
+        1.1218132972717285,
+        1.1108958721160889,
+        1.1241531372070312,
+        1.0980892181396484,
+        1.0968971252441406,
+        1.0979199409484863,
+        1.0993444919586182,
+        1.0968008041381836,
+        1.0909550189971924,
+        1.0978822708129883,
+        1.101607322692871,
+        1.1038258075714111,
+        1.0997207164764404,
+        1.1026203632354736,
+        1.09674072265625,
+        1.1022980213165283,
+        1.091017484664917,
+        1.1077756881713867
+      ]
+    },
+    "XLM-R base": {
+      "train_loss": [
+        1.9560810810810811,
+        1.9249366554054055,
+        1.6289722339527026,
+        1.0467958192567568,
+        0.49605498442778717,
+        0.3065342258762669,
+        0.16314491065772804,
+        0.06451457255595439,
+        0.031837154079127954,
+        0.035346160063872464,
+        0.010256380648226352,
+        0.008769421964078336,
+        0.006586590328732053,
+        0.005689105472049197,
+        0.005487132716823269,
+        0.0049894178235853045,
+        0.004376823837692673,
+        0.004486187084301098,
+        0.004552016387114654,
+        0.012581155106828019
+      ],
+      "val_loss": [
+        1.945608139038086,
+        1.7617286443710327,
+        1.0951379537582397,
+        0.5630913376808167,
+        0.27885618805885315,
+        0.14825233817100525,
+        0.10042747110128403,
+        0.09179510176181793,
+        0.040163975208997726,
+        0.07279632985591888,
+        0.0973101332783699,
+        0.10160685330629349,
+        0.10280179232358932,
+        0.10996230691671371,
+        0.10228735953569412,
+        0.09973179548978806,
+        0.09867037087678909,
+        0.09995611757040024,
+        0.10121240466833115,
+        0.10257019847631454
+      ],
+      "val_acc": [
+        0.16161616161616163,
+        0.40404040404040403,
+        0.7272727272727273,
+        0.8686868686868687,
+        0.9595959595959596,
+        0.9696969696969697,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9696969696969697,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798
+      ],
+      "val_f1": [
+        0.040100250626566414,
+        0.3529993815708101,
+        0.6287809249573956,
+        0.8560281792967971,
+        0.9572492431558061,
+        0.9685545882520925,
+        0.9804593501568543,
+        0.9804593501568543,
+        0.9804593501568543,
+        0.9701367695116929,
+        0.9701367695116929,
+        0.9701367695116929,
+        0.9701367695116929,
+        0.9701367695116929,
+        0.9804593501568543,
+        0.9804593501568543,
+        0.9804593501568543,
+        0.9804593501568543,
+        0.9804593501568543,
+        0.9804593501568543
+      ],
+      "epoch_seconds": [
+        2.265676736831665,
+        2.224661111831665,
+        2.287219524383545,
+        2.259117364883423,
+        2.272533416748047,
+        2.2852373123168945,
+        2.2688069343566895,
+        2.284379005432129,
+        2.2538034915924072,
+        2.272785186767578,
+        2.247257709503174,
+        2.28287935256958,
+        2.2784221172332764,
+        2.301095485687256,
+        2.2914645671844482,
+        2.316065549850464,
+        2.2703301906585693,
+        2.295921802520752,
+        2.2923026084899902,
+        2.307685613632202
+      ]
+    },
+    "MuRIL base": {
+      "train_loss": [
+        1.945259712837838,
+        1.9440983952702702,
+        1.9285261824324325,
+        1.8848711993243243,
+        1.823902027027027,
+        1.7649123733108107,
+        1.7079814189189189,
+        1.6508393158783783,
+        1.601219383445946,
+        1.5522328969594594,
+        1.5054370777027026,
+        1.465213260135135,
+        1.4289484797297298,
+        1.393185177364865,
+        1.367820945945946,
+        1.3446209881756757,
+        1.3253272804054055,
+        1.312552787162162,
+        1.3027607685810811,
+        1.2993559966216217
+      ],
+      "val_loss": [
+        1.945446252822876,
+        1.9404598474502563,
+        1.9059839248657227,
+        1.8455309867858887,
+        1.7842423915863037,
+        1.7221169471740723,
+        1.6651448011398315,
+        1.6106923818588257,
+        1.5615593194961548,
+        1.511920690536499,
+        1.466573715209961,
+        1.4262827634811401,
+        1.3912104368209839,
+        1.360427975654602,
+        1.336397409439087,
+        1.3150743246078491,
+        1.2989633083343506,
+        1.2881410121917725,
+        1.281442403793335,
+        1.2792307138442993
+      ],
+      "val_acc": [
+        0.16161616161616163,
+        0.3838383838383838,
+        0.6666666666666666,
+        0.7474747474747475,
+        0.8585858585858586,
+        0.9292929292929293,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9696969696969697,
+        0.98989898989899,
+        1.0,
+        1.0,
+        0.98989898989899,
+        0.98989898989899,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.98989898989899
+      ],
+      "val_f1": [
+        0.03975155279503106,
+        0.29965986394557825,
+        0.5320682256676335,
+        0.637707016278445,
+        0.7945993373820919,
+        0.9246486147801937,
+        0.9815476190476191,
+        0.9802432256850209,
+        0.9693930358066981,
+        0.9907834101382489,
+        1.0,
+        1.0,
+        0.9894598155467721,
+        0.9894598155467721,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9894598155467721
+      ],
+      "epoch_seconds": [
+        2.258481025695801,
+        2.027498483657837,
+        2.049797534942627,
+        2.0470800399780273,
+        2.09464693069458,
+        2.078474760055542,
+        2.089327096939087,
+        2.0794434547424316,
+        2.0336825847625732,
+        2.060380697250366,
+        2.0512936115264893,
+        2.072756052017212,
+        2.014996290206909,
+        2.052666425704956,
+        2.0222814083099365,
+        2.0515894889831543,
+        2.055070161819458,
+        2.048314094543457,
+        2.0349879264831543,
+        2.0619678497314453
+      ]
+    },
+    "IndicBERT v2": {
+      "train_loss": [
+        1.9656091638513513,
+        1.9172033361486487,
+        1.5352222339527026,
+        0.8349543391047297,
+        0.38839474239864863,
+        0.15854789115287163,
+        0.055504670014252536,
+        0.03366748706714527,
+        0.015070837897223395,
+        0.011456979287637246,
+        0.009044131717166386,
+        0.007882247100005279,
+        0.007068685583166174,
+        0.006417661099820523,
+        0.005951700983820735,
+        0.00567833152977196,
+        0.005255415632918074,
+        0.005319956186655405,
+        0.005021275700749578,
+        0.0048639452135240705
+      ],
+      "val_loss": [
+        1.938180685043335,
+        1.8295214176177979,
+        1.067277193069458,
+        0.521013081073761,
+        0.24224163591861725,
+        0.13608132302761078,
+        0.0716685801744461,
+        0.04816377907991409,
+        0.05716768279671669,
+        0.042810335755348206,
+        0.03773637115955353,
+        0.038821421563625336,
+        0.04774292930960655,
+        0.048459846526384354,
+        0.04673972725868225,
+        0.0428055040538311,
+        0.046194616705179214,
+        0.04631427675485611,
+        0.04516517370939255,
+        0.046835459768772125
+      ],
+      "val_acc": [
+        0.12121212121212122,
+        0.42424242424242425,
+        0.7777777777777778,
+        0.9595959595959596,
+        0.9595959595959596,
+        0.9797979797979798,
+        0.9696969696969697,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9696969696969697,
+        0.9797979797979798,
+        0.9696969696969697,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798,
+        0.9797979797979798
+      ],
+      "val_f1": [
+        0.03088803088803089,
+        0.36699653546029926,
+        0.7069634753505721,
+        0.9587878787878789,
+        0.9611357586512865,
+        0.9813925570228091,
+        0.9722346618898344,
+        0.9813925570228091,
+        0.9813925570228091,
+        0.9722346618898344,
+        0.9815476190476191,
+        0.9722346618898344,
+        0.9813925570228091,
+        0.9813925570228091,
+        0.9813925570228091,
+        0.9813925570228091,
+        0.9813925570228091,
+        0.9813925570228091,
+        0.9813925570228091,
+        0.9813925570228091
+      ],
+      "epoch_seconds": [
+        2.4570863246917725,
+        2.144257068634033,
+        2.2078537940979004,
+        2.1733527183532715,
+        2.198561668395996,
+        2.169642448425293,
+        2.1768500804901123,
+        2.151372194290161,
+        2.1621174812316895,
+        2.1975276470184326,
+        2.1524829864501953,
+        2.190422773361206,
+        2.1585445404052734,
+        2.1642160415649414,
+        2.1484580039978027,
+        2.16534161567688,
+        2.1453065872192383,
+        2.1699118614196777,
+        2.155371904373169,
+        2.1990020275115967
+      ]
+    },
+    "mDeBERTa-v3 base": {
+      "train_loss": [
+        1.9457181079967603,
+        1.9229219990807611,
+        1.8825298064463847,
+        1.7662964898186762,
+        1.5868621194684827,
+        1.3992544187081826,
+        1.16357789490674,
+        0.953822509662525,
+        0.7588353511449453,
+        0.5856571519697035,
+        0.4401187800072335,
+        0.328475907847688,
+        0.22808242810739054,
+        0.1598219092230539,
+        0.1105292787825739,
+        0.08577043220803544,
+        0.06659492306612633,
+        0.056737489796973566,
+        0.05015184317488928,
+        0.05000003326583553
+      ],
+      "val_loss": [
+        1.9467637538909912,
+        1.8924980163574219,
+        1.8096574544906616,
+        1.6697471141815186,
+        1.4896692037582397,
+        1.2582927942276,
+        1.053542971611023,
+        0.8475726246833801,
+        0.6461846232414246,
+        0.4708026647567749,
+        0.3777584433555603,
+        0.28462111949920654,
+        0.17353123426437378,
+        0.12175638228654861,
+        0.08364393562078476,
+        0.0614810436964035,
+        0.05586971342563629,
+        0.050612613558769226,
+        0.04285162687301636,
+        0.044141724705696106
+      ],
+      "val_acc": [
+        0.09090909090909091,
+        0.20202020202020202,
+        0.3434343434343434,
+        0.5959595959595959,
+        0.6464646464646465,
+        0.7676767676767676,
+        0.8181818181818182,
+        0.8484848484848485,
+        0.8888888888888888,
+        0.9595959595959596,
+        0.9595959595959596,
+        0.9696969696969697,
+        0.98989898989899,
+        0.98989898989899,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "val_f1": [
+        0.025714285714285714,
+        0.1088394294916034,
+        0.25171753683158243,
+        0.5635234606663179,
+        0.6424349049964814,
+        0.7501291325781557,
+        0.7661568473543264,
+        0.8135204081632653,
+        0.8501229619242041,
+        0.9557940765238903,
+        0.9541125541125541,
+        0.9675442311311876,
+        0.9894598155467721,
+        0.9894598155467721,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "epoch_seconds": [
+        3.4424452781677246,
+        3.0705878734588623,
+        3.1123175621032715,
+        3.0691654682159424,
+        3.135286569595337,
+        3.130891799926758,
+        3.0870652198791504,
+        3.1241836547851562,
+        3.091952323913574,
+        3.1405184268951416,
+        3.123680591583252,
+        3.143372058868408,
+        3.1334853172302246,
+        3.171504497528076,
+        3.13710618019104,
+        3.1438651084899902,
+        3.101181745529175,
+        3.1258695125579834,
+        3.089907646179199,
+        3.1577961444854736
+      ]
+    },
+    "LoRA Qwen2.5-1.5B-Instruct": {
+      "train_loss": [
+        3.0483870635161527,
+        0.13551046356961532,
+        0.019987301649274054
+      ],
+      "val_loss": [
+        0.7968224287033081,
+        0.10795523226261139,
+        0.05253336951136589
+      ],
+      "val_acc": [
+        0.7676767676767676,
+        0.9696969696969697,
+        0.9797979797979798
+      ],
+      "val_f1": [
+        0.7621650943675568,
+        0.967429372871168,
+        0.9788786482334869
+      ],
+      "epoch_seconds": [
+        10.153196573257446,
+        10.258819580078125,
+        10.414094924926758
+      ]
+    }
+  },
+  "learning_curves": {
+    "acc": {
+      "word logreg": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          0.3112745098039216,
+          0.3137254901960784,
+          0.676470588235294,
+          0.7757352941176471,
+          0.8541666666666666,
+          0.9191176470588235,
+          0.9301470588235294
+        ],
+        "std": [
+          0.08576680493589556,
+          0.024448452626544114,
+          0.02956455412209514,
+          0.025647609726049448,
+          0.04141359129587205,
+          0.013084654720626613,
+          0.0
+        ]
+      },
+      "word ridge": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          0.36151960784313725,
+          0.37745098039215685,
+          0.715686274509804,
+          0.8088235294117646,
+          0.8884803921568628,
+          0.9325980392156863,
+          0.9375
+        ],
+        "std": [
+          0.08987113782989756,
+          0.02171574160131048,
+          0.013864838846795053,
+          0.013756093333727728,
+          0.029615308758810226,
+          0.011364728548401558,
+          0.0
+        ]
+      },
+      "char logreg": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          0.3639705882352941,
+          0.3799019607843137,
+          0.7193627450980392,
+          0.8566176470588235,
+          0.8835784313725489,
+          0.9632352941176471,
+          0.9742647058823529
+        ],
+        "std": [
+          0.09198526472938826,
+          0.021084130556477017,
+          0.015108857850414194,
+          0.01671345796199246,
+          0.04394711048294387,
+          0.00794208418922529,
+          0.0
+        ]
+      },
+      "char ridge": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          0.5147058823529411,
+          0.5232843137254902,
+          0.8174019607843137,
+          0.9056372549019608,
+          0.9252450980392157,
+          0.9693627450980392,
+          0.988970588235294
+        ],
+        "std": [
+          0.05233861888250643,
+          0.013535981638709874,
+          0.01706910328086292,
+          0.01929903890689171,
+          0.0358128411671629,
+          0.004585364444575892,
+          1.1102230246251565e-16
+        ]
+      }
+    },
+    "loss": {
+      "word train log-loss": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          0.1540936398860601,
+          0.14236688492834504,
+          0.14287846115317396,
+          0.12850272269741922,
+          0.11981680013819662,
+          0.10687083261766976,
+          0.09624809265800945
+        ],
+        "std": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "char train log-loss": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          0.4726494517843596,
+          0.42562283664028633,
+          0.41951166800149076,
+          0.35833945242491233,
+          0.3165186275485256,
+          0.2712555528871149,
+          0.23768552053261796
+        ],
+        "std": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "word validation log-loss": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          1.8099031958371965,
+          1.877773264176794,
+          1.3705952182334127,
+          1.0963821403180214,
+          0.89217131554582,
+          0.6259139329930655,
+          0.48647313301027273
+        ],
+        "std": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "char validation log-loss": {
+        "frac": [
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "mean": [
+          1.7751684782333725,
+          1.8062660786073328,
+          1.3672044313631815,
+          1.1214893037002562,
+          0.9098720165217156,
+          0.6982803425261009,
+          0.5574223854277607
+        ],
+        "std": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "figures": [
+    "text_accuracy_iid.png",
+    "text_accuracy_ood.png",
+    "text_gain_vs_baseline_ood.png",
+    "text_gain_vs_baseline_iid.png",
+    "text_iid_vs_ood.png",
+    "text_loss_transformers.png",
+    "text_loss_classic_sgd.png",
+    "text_learning_curve_accuracy.png",
+    "text_learning_curve_loss.png",
+    "text_confusion_best.png",
+    "text_calibration.png",
+    "text_cost_vs_accuracy.png",
+    "text_hybrid_iid.png",
+    "text_hybrid_ood.png"
+  ]
+}

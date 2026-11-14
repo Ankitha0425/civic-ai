@@ -1,0 +1,12 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "SAMPLE ONLY: three fake rectangles around central Bengaluru. Replace with the real ward boundary GeoJSON.",
+  "features": [
+    {"type": "Feature", "properties": {"ward_id": "S1", "ward_name": "Sample Ward West"},
+     "geometry": {"type": "Polygon", "coordinates": [[[77.50, 12.90], [77.58, 12.90], [77.58, 13.00], [77.50, 13.00], [77.50, 12.90]]]}},
+    {"type": "Feature", "properties": {"ward_id": "S2", "ward_name": "Sample Ward Central"},
+     "geometry": {"type": "Polygon", "coordinates": [[[77.58, 12.90], [77.64, 12.90], [77.64, 13.00], [77.58, 13.00], [77.58, 12.90]]]}},
+    {"type": "Feature", "properties": {"ward_id": "S3", "ward_name": "Sample Ward East"},
+     "geometry": {"type": "Polygon", "coordinates": [[[77.64, 12.90], [77.72, 12.90], [77.72, 13.00], [77.64, 13.00], [77.64, 12.90]]]}}
+  ]
+}

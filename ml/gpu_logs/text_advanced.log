@@ -1,0 +1,404 @@
+sizes {'train': 296, 'val': 99, 'test_iid': 99, 'test_ood': 272} | device cuda NVIDIA RTX A4000
+== xlm-roberta-base
+W1114 10:35:22.469000 22784 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 42 epoch 1/20 train_loss 1.949 val_loss 1.942 val_f1 0.0398
+    seed 42 epoch 2/20 train_loss 1.940 val_loss 1.908 val_f1 0.0398
+    seed 42 epoch 3/20 train_loss 1.713 val_loss 1.222 val_f1 0.6590
+    seed 42 epoch 4/20 train_loss 1.026 val_loss 0.592 val_f1 0.8122
+    seed 42 epoch 5/20 train_loss 0.566 val_loss 0.311 val_f1 0.9068
+    seed 42 epoch 6/20 train_loss 0.264 val_loss 0.106 val_f1 0.9786
+    seed 42 epoch 7/20 train_loss 0.129 val_loss 0.053 val_f1 0.9881
+    seed 42 epoch 8/20 train_loss 0.050 val_loss 0.024 val_f1 1.0000
+    seed 42 epoch 9/20 train_loss 0.025 val_loss 0.069 val_f1 0.9767
+    seed 42 epoch 10/20 train_loss 0.027 val_loss 0.018 val_f1 1.0000
+    seed 42 epoch 11/20 train_loss 0.009 val_loss 0.012 val_f1 1.0000
+    seed 42 epoch 12/20 train_loss 0.007 val_loss 0.009 val_f1 1.0000
+  seed 42: best_epoch 8 val_f1 1.0 | iid acc 0.9899 ood acc 0.9632 | 33.8s
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 43 epoch 1/20 train_loss 1.938 val_loss 1.935 val_f1 0.0398
+    seed 43 epoch 2/20 train_loss 1.944 val_loss 1.837 val_f1 0.2323
+    seed 43 epoch 3/20 train_loss 1.747 val_loss 1.324 val_f1 0.6195
+    seed 43 epoch 4/20 train_loss 1.185 val_loss 0.712 val_f1 0.6637
+    seed 43 epoch 5/20 train_loss 0.627 val_loss 0.333 val_f1 0.8854
+    seed 43 epoch 6/20 train_loss 0.275 val_loss 0.153 val_f1 0.9814
+    seed 43 epoch 7/20 train_loss 0.103 val_loss 0.103 val_f1 0.9709
+    seed 43 epoch 8/20 train_loss 0.045 val_loss 0.095 val_f1 0.9814
+    seed 43 epoch 9/20 train_loss 0.017 val_loss 0.076 val_f1 0.9814
+    seed 43 epoch 10/20 train_loss 0.008 val_loss 0.073 val_f1 0.9814
+  seed 43: best_epoch 6 val_f1 0.9814 | iid acc 0.9697 ood acc 0.9338 | 27.8s
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 44 epoch 1/20 train_loss 1.949 val_loss 1.938 val_f1 0.0398
+    seed 44 epoch 2/20 train_loss 1.916 val_loss 1.781 val_f1 0.5088
+    seed 44 epoch 3/20 train_loss 1.586 val_loss 1.105 val_f1 0.6700
+    seed 44 epoch 4/20 train_loss 0.846 val_loss 0.381 val_f1 0.9789
+    seed 44 epoch 5/20 train_loss 0.405 val_loss 0.173 val_f1 0.9760
+    seed 44 epoch 6/20 train_loss 0.191 val_loss 0.108 val_f1 0.9802
+    seed 44 epoch 7/20 train_loss 0.081 val_loss 0.071 val_f1 0.9907
+    seed 44 epoch 8/20 train_loss 0.037 val_loss 0.012 val_f1 1.0000
+    seed 44 epoch 9/20 train_loss 0.014 val_loss 0.110 val_f1 0.9695
+    seed 44 epoch 10/20 train_loss 0.008 val_loss 0.086 val_f1 0.9805
+    seed 44 epoch 11/20 train_loss 0.006 val_loss 0.073 val_f1 0.9805
+    seed 44 epoch 12/20 train_loss 0.005 val_loss 0.076 val_f1 0.9805
+  seed 44: best_epoch 8 val_f1 1.0 | iid acc 0.9899 ood acc 0.9485 | 33.5s
+== google/muril-base-cased
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/muril-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 42 epoch 1/20 train_loss 1.947 val_loss 1.946 val_f1 0.0309
+    seed 42 epoch 2/20 train_loss 1.945 val_loss 1.941 val_f1 0.3259
+    seed 42 epoch 3/20 train_loss 1.928 val_loss 1.902 val_f1 0.5667
+    seed 42 epoch 4/20 train_loss 1.878 val_loss 1.834 val_f1 0.7894
+    seed 42 epoch 5/20 train_loss 1.811 val_loss 1.764 val_f1 0.8967
+    seed 42 epoch 6/20 train_loss 1.743 val_loss 1.695 val_f1 0.9802
+    seed 42 epoch 7/20 train_loss 1.679 val_loss 1.630 val_f1 0.9719
+    seed 42 epoch 8/20 train_loss 1.616 val_loss 1.566 val_f1 0.9802
+    seed 42 epoch 9/20 train_loss 1.555 val_loss 1.506 val_f1 1.0000
+    seed 42 epoch 10/20 train_loss 1.499 val_loss 1.454 val_f1 0.9802
+    seed 42 epoch 11/20 train_loss 1.448 val_loss 1.406 val_f1 0.9907
+    seed 42 epoch 12/20 train_loss 1.403 val_loss 1.366 val_f1 0.9907
+    seed 42 epoch 13/20 train_loss 1.368 val_loss 1.334 val_f1 1.0000
+  seed 42: best_epoch 9 val_f1 1.0 | iid acc 1.0 ood acc 0.9044 | 33.5s
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/muril-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 43 epoch 1/20 train_loss 1.946 val_loss 1.945 val_f1 0.0569
+    seed 43 epoch 2/20 train_loss 1.945 val_loss 1.941 val_f1 0.0672
+    seed 43 epoch 3/20 train_loss 1.932 val_loss 1.911 val_f1 0.3576
+    seed 43 epoch 4/20 train_loss 1.893 val_loss 1.858 val_f1 0.4525
+    seed 43 epoch 5/20 train_loss 1.834 val_loss 1.790 val_f1 0.9141
+    seed 43 epoch 6/20 train_loss 1.765 val_loss 1.718 val_f1 0.9201
+    seed 43 epoch 7/20 train_loss 1.697 val_loss 1.647 val_f1 0.9789
+    seed 43 epoch 8/20 train_loss 1.633 val_loss 1.585 val_f1 0.9710
+    seed 43 epoch 9/20 train_loss 1.572 val_loss 1.523 val_f1 0.9789
+    seed 43 epoch 10/20 train_loss 1.516 val_loss 1.471 val_f1 0.9802
+    seed 43 epoch 11/20 train_loss 1.464 val_loss 1.422 val_f1 0.9895
+    seed 43 epoch 12/20 train_loss 1.422 val_loss 1.384 val_f1 0.9802
+    seed 43 epoch 13/20 train_loss 1.384 val_loss 1.352 val_f1 0.9895
+    seed 43 epoch 14/20 train_loss 1.359 val_loss 1.327 val_f1 0.9895
+    seed 43 epoch 15/20 train_loss 1.338 val_loss 1.309 val_f1 0.9895
+  seed 43: best_epoch 11 val_f1 0.9895 | iid acc 0.9899 ood acc 0.8272 | 38.7s
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/muril-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 44 epoch 1/20 train_loss 1.946 val_loss 1.946 val_f1 0.0746
+    seed 44 epoch 2/20 train_loss 1.945 val_loss 1.940 val_f1 0.1871
+    seed 44 epoch 3/20 train_loss 1.929 val_loss 1.909 val_f1 0.4665
+    seed 44 epoch 4/20 train_loss 1.888 val_loss 1.847 val_f1 0.7248
+    seed 44 epoch 5/20 train_loss 1.824 val_loss 1.775 val_f1 0.9602
+    seed 44 epoch 6/20 train_loss 1.754 val_loss 1.703 val_f1 0.9710
+    seed 44 epoch 7/20 train_loss 1.688 val_loss 1.637 val_f1 0.9719
+    seed 44 epoch 8/20 train_loss 1.623 val_loss 1.574 val_f1 0.9815
+    seed 44 epoch 9/20 train_loss 1.562 val_loss 1.514 val_f1 0.9815
+    seed 44 epoch 10/20 train_loss 1.507 val_loss 1.459 val_f1 1.0000
+    seed 44 epoch 11/20 train_loss 1.455 val_loss 1.412 val_f1 0.9907
+    seed 44 epoch 12/20 train_loss 1.411 val_loss 1.372 val_f1 0.9907
+    seed 44 epoch 13/20 train_loss 1.376 val_loss 1.341 val_f1 0.9907
+    seed 44 epoch 14/20 train_loss 1.349 val_loss 1.315 val_f1 1.0000
+  seed 44: best_epoch 10 val_f1 1.0 | iid acc 0.9899 ood acc 0.9301 | 36.8s
+== microsoft/mdeberta-v3-base
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight        | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED | 
+lm_predictions.lm_head.bias                | UNEXPECTED | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED | 
+mask_predictions.classifier.weight         | UNEXPECTED | 
+mask_predictions.dense.weight              | UNEXPECTED | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED | 
+mask_predictions.dense.bias                | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED | 
+mask_predictions.classifier.bias           | UNEXPECTED | 
+pooler.dense.weight                        | MISSING    | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 42 epoch 1/20 train_loss 1.970 val_loss 1.959 val_f1 0.0398
+    seed 42 epoch 2/20 train_loss 1.934 val_loss 1.860 val_f1 0.2076
+    seed 42 epoch 3/20 train_loss 1.777 val_loss 1.781 val_f1 0.2060
+    seed 42 epoch 4/20 train_loss 1.565 val_loss 1.377 val_f1 0.5006
+    seed 42 epoch 5/20 train_loss 1.213 val_loss 0.957 val_f1 0.7267
+    seed 42 epoch 6/20 train_loss 0.775 val_loss 0.540 val_f1 0.8333
+    seed 42 epoch 7/20 train_loss 0.402 val_loss 0.243 val_f1 0.9681
+    seed 42 epoch 8/20 train_loss 0.181 val_loss 0.102 val_f1 0.9895
+    seed 42 epoch 9/20 train_loss 0.089 val_loss 0.054 val_f1 0.9907
+    seed 42 epoch 10/20 train_loss 0.040 val_loss 0.028 val_f1 1.0000
+    seed 42 epoch 11/20 train_loss 0.022 val_loss 0.043 val_f1 0.9788
+    seed 42 epoch 12/20 train_loss 0.016 val_loss 0.017 val_f1 1.0000
+    seed 42 epoch 13/20 train_loss 0.012 val_loss 0.018 val_f1 1.0000
+    seed 42 epoch 14/20 train_loss 0.011 val_loss 0.014 val_f1 1.0000
+  seed 42: best_epoch 10 val_f1 1.0 | iid acc 0.9899 ood acc 0.8603 | 56.6s
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight        | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED | 
+lm_predictions.lm_head.bias                | UNEXPECTED | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED | 
+mask_predictions.classifier.weight         | UNEXPECTED | 
+mask_predictions.dense.weight              | UNEXPECTED | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED | 
+mask_predictions.dense.bias                | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED | 
+mask_predictions.classifier.bias           | UNEXPECTED | 
+pooler.dense.weight                        | MISSING    | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 43 epoch 1/20 train_loss 1.949 val_loss 1.940 val_f1 0.0398
+    seed 43 epoch 2/20 train_loss 1.918 val_loss 1.853 val_f1 0.1821
+    seed 43 epoch 3/20 train_loss 1.775 val_loss 1.675 val_f1 0.4801
+    seed 43 epoch 4/20 train_loss 1.496 val_loss 1.321 val_f1 0.5586
+    seed 43 epoch 5/20 train_loss 1.139 val_loss 0.877 val_f1 0.8829
+    seed 43 epoch 6/20 train_loss 0.784 val_loss 0.471 val_f1 0.9482
+    seed 43 epoch 7/20 train_loss 0.382 val_loss 0.186 val_f1 1.0000
+    seed 43 epoch 8/20 train_loss 0.150 val_loss 0.056 val_f1 1.0000
+    seed 43 epoch 9/20 train_loss 0.052 val_loss 0.020 val_f1 1.0000
+    seed 43 epoch 10/20 train_loss 0.025 val_loss 0.011 val_f1 1.0000
+    seed 43 epoch 11/20 train_loss 0.016 val_loss 0.008 val_f1 1.0000
+  seed 43: best_epoch 7 val_f1 1.0 | iid acc 0.9697 ood acc 0.7978 | 43.2s
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight        | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED | 
+lm_predictions.lm_head.bias                | UNEXPECTED | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED | 
+mask_predictions.classifier.weight         | UNEXPECTED | 
+mask_predictions.dense.weight              | UNEXPECTED | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED | 
+mask_predictions.dense.bias                | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED | 
+mask_predictions.classifier.bias           | UNEXPECTED | 
+pooler.dense.weight                        | MISSING    | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 44 epoch 1/20 train_loss 1.957 val_loss 1.950 val_f1 0.0398
+    seed 44 epoch 2/20 train_loss 1.922 val_loss 1.878 val_f1 0.1581
+    seed 44 epoch 3/20 train_loss 1.805 val_loss 1.674 val_f1 0.3510
+    seed 44 epoch 4/20 train_loss 1.492 val_loss 1.266 val_f1 0.7042
+    seed 44 epoch 5/20 train_loss 1.139 val_loss 0.982 val_f1 0.7347
+    seed 44 epoch 6/20 train_loss 0.778 val_loss 0.567 val_f1 0.8484
+    seed 44 epoch 7/20 train_loss 0.449 val_loss 0.357 val_f1 0.8936
+    seed 44 epoch 8/20 train_loss 0.234 val_loss 0.138 val_f1 0.9895
+    seed 44 epoch 9/20 train_loss 0.116 val_loss 0.064 val_f1 0.9895
+    seed 44 epoch 10/20 train_loss 0.048 val_loss 0.048 val_f1 0.9895
+    seed 44 epoch 11/20 train_loss 0.025 val_loss 0.055 val_f1 0.9895
+    seed 44 epoch 12/20 train_loss 0.018 val_loss 0.047 val_f1 0.9895
+  seed 44: best_epoch 8 val_f1 0.9895 | iid acc 0.9697 ood acc 0.8824 | 47.0s
+== ai4bharat/IndicBERTv2-MLM-only
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 42 epoch 1/20 train_loss 1.952 val_loss 1.933 val_f1 0.0398
+    seed 42 epoch 2/20 train_loss 1.886 val_loss 1.711 val_f1 0.3882
+    seed 42 epoch 3/20 train_loss 1.411 val_loss 0.916 val_f1 0.8702
+    seed 42 epoch 4/20 train_loss 0.660 val_loss 0.345 val_f1 0.9516
+    seed 42 epoch 5/20 train_loss 0.247 val_loss 0.155 val_f1 0.9908
+    seed 42 epoch 6/20 train_loss 0.099 val_loss 0.060 val_f1 0.9908
+    seed 42 epoch 7/20 train_loss 0.038 val_loss 0.077 val_f1 0.9814
+    seed 42 epoch 8/20 train_loss 0.017 val_loss 0.036 val_f1 0.9907
+    seed 42 epoch 9/20 train_loss 0.011 val_loss 0.031 val_f1 0.9907
+  seed 42: best_epoch 5 val_f1 0.9908 | iid acc 0.9899 ood acc 0.9154 | 24.1s
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 43 epoch 1/20 train_loss 1.943 val_loss 1.924 val_f1 0.0398
+    seed 43 epoch 2/20 train_loss 1.882 val_loss 1.724 val_f1 0.5328
+    seed 43 epoch 3/20 train_loss 1.476 val_loss 1.081 val_f1 0.8692
+    seed 43 epoch 4/20 train_loss 0.795 val_loss 0.402 val_f1 0.9617
+    seed 43 epoch 5/20 train_loss 0.353 val_loss 0.185 val_f1 0.9710
+    seed 43 epoch 6/20 train_loss 0.137 val_loss 0.153 val_f1 0.9621
+    seed 43 epoch 7/20 train_loss 0.073 val_loss 0.118 val_f1 0.9621
+    seed 43 epoch 8/20 train_loss 0.027 val_loss 0.037 val_f1 0.9908
+    seed 43 epoch 9/20 train_loss 0.027 val_loss 0.075 val_f1 0.9814
+    seed 43 epoch 10/20 train_loss 0.012 val_loss 0.015 val_f1 1.0000
+    seed 43 epoch 11/20 train_loss 0.009 val_loss 0.014 val_f1 1.0000
+    seed 43 epoch 12/20 train_loss 0.008 val_loss 0.014 val_f1 1.0000
+    seed 43 epoch 13/20 train_loss 0.007 val_loss 0.013 val_f1 1.0000
+    seed 43 epoch 14/20 train_loss 0.006 val_loss 0.013 val_f1 1.0000
+  seed 43: best_epoch 10 val_f1 1.0 | iid acc 1.0 ood acc 0.9559 | 37.0s
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    seed 44 epoch 1/20 train_loss 1.935 val_loss 1.918 val_f1 0.0383
+    seed 44 epoch 2/20 train_loss 1.890 val_loss 1.707 val_f1 0.3472
+    seed 44 epoch 3/20 train_loss 1.438 val_loss 0.982 val_f1 0.8276
+    seed 44 epoch 4/20 train_loss 0.698 val_loss 0.387 val_f1 0.9499
+    seed 44 epoch 5/20 train_loss 0.284 val_loss 0.156 val_f1 0.9815
+    seed 44 epoch 6/20 train_loss 0.115 val_loss 0.087 val_f1 0.9815
+    seed 44 epoch 7/20 train_loss 0.050 val_loss 0.075 val_f1 0.9814
+    seed 44 epoch 8/20 train_loss 0.021 val_loss 0.041 val_f1 0.9907
+    seed 44 epoch 9/20 train_loss 0.013 val_loss 0.050 val_f1 0.9907
+    seed 44 epoch 10/20 train_loss 0.010 val_loss 0.041 val_f1 0.9907
+    seed 44 epoch 11/20 train_loss 0.008 val_loss 0.035 val_f1 0.9907
+    seed 44 epoch 12/20 train_loss 0.007 val_loss 0.036 val_f1 0.9907
+  seed 44: best_epoch 8 val_f1 0.9907 | iid acc 0.9798 ood acc 0.9779 | 31.8s
+== sentence-transformers/LaBSE
+  C=100 val_f1 0.9895 | iid acc 0.9899 ood acc 0.7537
+== intfloat/multilingual-e5-base
+  C=300 val_f1 1.0 | iid acc 0.9798 ood acc 0.9412
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\text_advanced_results.json
+exit 0

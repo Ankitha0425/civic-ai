@@ -1,0 +1,36 @@
+images: 785 | splits: {'train': 547, 'val': 119, 'test': 119} | groups: 538 | device cuda NVIDIA RTX A4000
+
+=== T1_issue_type {'train': {'road_damage': 232, 'garbage': 280, 'no_issue': 35}, 'val': {'road_damage': 51, 'garbage': 60, 'no_issue': 8}, 'test': {'road_damage': 54, 'garbage': 60, 'no_issue': 5}}
+
+=== T2_pothole_severity {'train': {'none': 35, 'low': 99, 'medium': 86, 'severe': 47}, 'val': {'none': 8, 'low': 23, 'medium': 19, 'severe': 9}, 'test': {'none': 5, 'low': 21, 'medium': 20, 'severe': 13}}
+
+== ordinal version of vit_b16_ft (best val macro-F1 0.8329)
+C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\gpu\image_advanced.py:241: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  EVs = EV[sub]
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 1/30 train_loss 0.575 val_loss 0.547 val_f1 0.4516
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 2/30 train_loss 0.444 val_loss 0.505 val_f1 0.3734
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 3/30 train_loss 0.378 val_loss 0.463 val_f1 0.3264
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 4/30 train_loss 0.343 val_loss 0.441 val_f1 0.4293
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 5/30 train_loss 0.312 val_loss 0.441 val_f1 0.4002
+    [T2_pothole_severity/vit_b_16/coral] seed 42 epoch 6/30 train_loss 0.303 val_loss 0.431 val_f1 0.4012
+  seed 42: best_epoch 1 val_f1 0.4516 | test acc 0.4237 f1 0.4441 mae 0.678
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 1/30 train_loss 0.722 val_loss 0.574 val_f1 0.5053
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 2/30 train_loss 0.529 val_loss 0.510 val_f1 0.3907
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 3/30 train_loss 0.397 val_loss 0.471 val_f1 0.3546
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 4/30 train_loss 0.358 val_loss 0.438 val_f1 0.3324
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 5/30 train_loss 0.329 val_loss 0.464 val_f1 0.3203
+    [T2_pothole_severity/vit_b_16/coral] seed 43 epoch 6/30 train_loss 0.323 val_loss 0.445 val_f1 0.3936
+  seed 43: best_epoch 1 val_f1 0.5053 | test acc 0.4576 f1 0.4782 mae 0.6949
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 1/30 train_loss 0.668 val_loss 0.540 val_f1 0.3915
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 2/30 train_loss 0.473 val_loss 0.481 val_f1 0.4661
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 3/30 train_loss 0.383 val_loss 0.465 val_f1 0.3363
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 4/30 train_loss 0.347 val_loss 0.459 val_f1 0.4002
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 5/30 train_loss 0.326 val_loss 0.452 val_f1 0.4757
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 6/30 train_loss 0.309 val_loss 0.428 val_f1 0.3624
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 7/30 train_loss 0.298 val_loss 0.425 val_f1 0.3963
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 8/30 train_loss 0.289 val_loss 0.436 val_f1 0.3650
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 9/30 train_loss 0.305 val_loss 0.428 val_f1 0.4589
+    [T2_pothole_severity/vit_b_16/coral] seed 44 epoch 10/30 train_loss 0.282 val_loss 0.414 val_f1 0.4183
+  seed 44: best_epoch 5 val_f1 0.4757 | test acc 0.4915 f1 0.4653 mae 0.6271
+  -> ordinal acc 0.4576±0.0339 F1 0.4625 MAE 0.6667 | plain acc 0.5085 F1 0.6115 MAE 0.5028
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\image_advanced_results.json

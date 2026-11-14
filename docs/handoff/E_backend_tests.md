@@ -1,0 +1,55 @@
+# Appendix E — Backend tests (51 collected, 51 passed on 14 Nov 2026; `ruff check app tests scripts`: all checks passed)
+
+Run: `cd backend ; .venv\Scripts\python -m pytest -q`
+
+- tests/test_api.py::test_register_validates_fields
+- tests/test_api.py::test_register_never_creates_officers
+- tests/test_api.py::test_login
+- tests/test_api.py::test_endpoints_need_login_and_right_role
+- tests/test_api.py::test_text_only_issue_is_classified_routed_and_acknowledged
+- tests/test_api.py::test_needs_text_or_photo_and_validates_photo
+- tests/test_api.py::test_my_issues_and_privacy
+- tests/test_api.py::test_issue_next_to_school_or_hospital_ranks_higher
+- tests/test_api.py::test_outside_city_has_no_ward
+- tests/test_api.py::test_department_scoping
+- tests/test_api.py::test_full_lifecycle_updates_citizen_progress_and_notifies
+- tests/test_api.py::test_reject_needs_reason
+- tests/test_api.py::test_duplicates_merge_raise_priority_and_follow_status
+- tests/test_api.py::test_far_apart_not_merged
+- tests/test_api.py::test_filters_categories_and_search
+- tests/test_api.py::test_only_commissioner_can_recategorise
+- tests/test_copilot.py::test_counts_are_scoped_to_the_officers_department
+- tests/test_copilot.py::test_officer_cannot_ask_about_another_department
+- tests/test_copilot.py::test_issue_lookup_respects_department
+- tests/test_copilot.py::test_out_of_scope_questions_are_refused[What is the weather in Koramangala?]
+- tests/test_copilot.py::test_out_of_scope_questions_are_refused[who is the best officer]
+- tests/test_copilot.py::test_out_of_scope_questions_are_refused[tell me a joke]
+- tests/test_copilot.py::test_out_of_scope_questions_are_refused[hmm]
+- tests/test_copilot.py::test_forecast_abstains_until_loaded_then_answers
+- tests/test_copilot.py::test_rule_router_picks_the_right_tool
+- tests/test_copilot.py::test_llm_never_sees_citizen_text_and_numbers_are_checked
+- tests/test_copilot.py::test_clean_args_clamps_and_drops_unknown
+- tests/test_copilot.py::test_escalation_proposal_needs_approval_and_is_scoped
+- tests/test_copilot.py::test_reroute_proposal_is_commissioner_only
+- tests/test_copilot.py::test_rejected_proposal_changes_nothing
+- tests/test_copilot.py::test_briefing_is_generated_once_per_day
+- tests/test_copilot.py::test_citizens_cannot_use_the_copilot
+- tests/test_copilot.py::test_photo_is_stored_in_the_database_and_served
+- tests/test_copilot.py::test_client_ip_behind_a_proxy
+- tests/test_copilot.py::test_database_url_is_normalised_for_railway
+- tests/test_copilot.py::test_production_refuses_to_start_unsafe
+- tests/test_copilot.py::test_ready_endpoint_checks_the_database
+- tests/test_hybrid.py::test_llm_outage_falls_back_to_local_model_for_text
+- tests/test_hybrid.py::test_outage_with_photo_cannot_use_text_model
+- tests/test_hybrid.py::test_healthy_llm_is_used_in_fallback_mode
+- tests/test_hybrid.py::test_local_first_skips_llm_when_confident
+- tests/test_hybrid.py::test_local_first_defers_when_unsure_or_unclear_or_photo
+- tests/test_pois.py::test_proximity_scales_with_distance
+- tests/test_pois.py::test_empty_index_is_zero
+- tests/test_pois.py::test_real_poi_file_loaded_and_sane
+- tests/test_priority.py::test_score_is_bounded_and_explained
+- tests/test_priority.py::test_more_severe_scores_higher
+- tests/test_priority.py::test_more_reports_and_age_raise_score
+- tests/test_priority.py::test_fix_immediately_needs_real_severity
+- tests/test_priority.py::test_levels
+- tests/test_priority.py::test_parse_classification_tolerant_and_safe

@@ -1,0 +1,112 @@
+[
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0960.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0963.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0964.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0965.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0975.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/val/low/IMG_0976.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0983.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/val/low/IMG_0996.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_1013.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_1121.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/val/low/IMG_1122.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/val/low/IMG_1141.jpeg",
+  "true": "low",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_0863.jpeg",
+  "true": "medium",
+  "pred": "low"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/val/medium/IMG_0986.jpeg",
+  "true": "medium",
+  "pred": "low"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_0987.jpeg",
+  "true": "medium",
+  "pred": "low"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_1067.jpeg",
+  "true": "medium",
+  "pred": "low"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_1068.jpeg",
+  "true": "medium",
+  "pred": "low"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/severe/IMG_0945.jpeg",
+  "true": "severe",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/val/severe/IMG_0947.jpeg",
+  "true": "severe",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/train/severe/IMG_1034.jpeg",
+  "true": "severe",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/test/severe/IMG_1211.jpeg",
+  "true": "severe",
+  "pred": "medium"
+ },
+ {
+  "item": "hf/Arpitraj01__Pothole_classification/datasets/test/severe/IMG_1213.jpeg",
+  "true": "severe",
+  "pred": "medium"
+ }
+]

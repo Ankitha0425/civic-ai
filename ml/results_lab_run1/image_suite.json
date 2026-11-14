@@ -1,0 +1,4933 @@
+{
+  "meta": {
+    "device": "NVIDIA RTX A4000",
+    "seeds": 3,
+    "epochs": 20,
+    "n_images": 785,
+    "splits": {
+      "train": 547,
+      "val": 119,
+      "test": 119
+    },
+    "data": "Hugging Face pothole (MIT) + garbage-bin (CC-BY-4.0) photos; place not verified as Bengaluru"
+  },
+  "tasks": {
+    "T1_issue_type": {
+      "classes": [
+        "road_damage",
+        "garbage",
+        "no_issue"
+      ],
+      "results": {
+        "ResNet18 frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.16,
+          "train_seconds": null,
+          "ece": 0.0206,
+          "calibration": [
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 1,
+              "conf": 0.6534,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 1,
+              "conf": 0.7582,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 4,
+              "conf": 0.8686,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 113,
+              "conf": 0.9882,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 512
+        },
+        "MobileNetV3-small frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 0.9916,
+            "accuracy_ci95": [
+              0.9748,
+              1.0
+            ],
+            "macro_f1": 0.9666,
+            "per_class_f1": {
+              "road_damage": 0.9907,
+              "garbage": 1.0,
+              "no_issue": 0.9091
+            },
+            "confusion": [
+              [
+                53,
+                0,
+                1
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0168
+          },
+          "ms_per_image": 1.94,
+          "train_seconds": null,
+          "ece": 0.0048,
+          "calibration": [
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 1,
+              "conf": 0.7665,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 1,
+              "conf": 0.8606,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 117,
+              "conf": 0.9931,
+              "acc": 0.9915
+            }
+          ],
+          "C": 1.0,
+          "dim": 576
+        },
+        "EfficientNetV2-S frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 3.07,
+          "train_seconds": null,
+          "ece": 0.028,
+          "calibration": [
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 1,
+              "conf": 0.5199,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 8,
+              "conf": 0.8678,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 110,
+              "conf": 0.9837,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 1280
+        },
+        "ConvNeXt-tiny frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 5.9,
+          "train_seconds": null,
+          "ece": 0.0159,
+          "calibration": [
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 1,
+              "conf": 0.6311,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 2,
+              "conf": 0.8491,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 116,
+              "conf": 0.9895,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 768
+        },
+        "DINOv2-small frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.61,
+          "train_seconds": null,
+          "ece": 0.0045,
+          "calibration": [
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 1,
+              "conf": 0.7135,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 118,
+              "conf": 0.9979,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 384
+        },
+        "DINOv2-base frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 7.11,
+          "train_seconds": null,
+          "ece": 0.0057,
+          "calibration": [
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 1,
+              "conf": 0.5764,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 118,
+              "conf": 0.9979,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 768
+        },
+        "CLIP ViT-B/32 frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.55,
+          "train_seconds": null,
+          "ece": 0.0124,
+          "calibration": [
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 2,
+              "conf": 0.8646,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 117,
+              "conf": 0.9897,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.2,
+          "dim": 512
+        },
+        "SigLIP-base frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 6.53,
+          "train_seconds": null,
+          "ece": 0.0257,
+          "calibration": [
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 2,
+              "conf": 0.73,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 3,
+              "conf": 0.8714,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 114,
+              "conf": 0.9813,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 768
+        },
+        "CLIP ViT-B/32 zero-shot": {
+          "family": "zeroshot",
+          "val_macro_f1": 0.6201,
+          "test": {
+            "n": 119,
+            "accuracy": 0.8824,
+            "accuracy_ci95": [
+              0.8233,
+              0.9328
+            ],
+            "macro_f1": 0.6063,
+            "per_class_f1": {
+              "road_damage": 0.9,
+              "garbage": 0.9189,
+              "no_issue": 0.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                7,
+                51,
+                2
+              ],
+              [
+                5,
+                0,
+                0
+              ]
+            ],
+            "mean_abs_class_error": 0.1597
+          },
+          "ms_per_image": 28.51,
+          "train_seconds": null,
+          "ece": 0.0639,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 1,
+              "conf": 0.4344,
+              "acc": 0.0
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 2,
+              "conf": 0.5876,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 7,
+              "conf": 0.6545,
+              "acc": 0.7143
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 5,
+              "conf": 0.7322,
+              "acc": 0.2
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 7,
+              "conf": 0.879,
+              "acc": 0.8571
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 97,
+              "conf": 0.9872,
+              "acc": 0.9485
+            }
+          ]
+        },
+        "SigLIP-base zero-shot": {
+          "family": "zeroshot",
+          "val_macro_f1": 0.5999,
+          "test": {
+            "n": 119,
+            "accuracy": 0.7983,
+            "accuracy_ci95": [
+              0.7227,
+              0.8655
+            ],
+            "macro_f1": 0.5783,
+            "per_class_f1": {
+              "road_damage": 0.9231,
+              "garbage": 0.8119,
+              "no_issue": 0.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                4,
+                41,
+                15
+              ],
+              [
+                5,
+                0,
+                0
+              ]
+            ],
+            "mean_abs_class_error": 0.2437
+          },
+          "ms_per_image": 39.02,
+          "train_seconds": null,
+          "ece": 0.1579,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 1,
+              "conf": 0.3789,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 3,
+              "conf": 0.4441,
+              "acc": 0.3333
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 1,
+              "conf": 0.5389,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 1,
+              "conf": 0.6668,
+              "acc": 0.0
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 5,
+              "conf": 0.7587,
+              "acc": 0.4
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 10,
+              "conf": 0.8596,
+              "acc": 0.4
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 98,
+              "conf": 0.9829,
+              "acc": 0.8776
+            }
+          ]
+        },
+        "MobileNetV3-small fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 0.9916,
+            "accuracy_ci95": [
+              0.9748,
+              1.0
+            ],
+            "macro_f1": 0.9941,
+            "per_class_f1": {
+              "road_damage": 0.9908,
+              "garbage": 0.9916,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                1,
+                59,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0084
+          },
+          "ms_per_image": 1.82,
+          "train_seconds": 57.7,
+          "ece": 0.0619,
+          "calibration": [
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 2,
+              "conf": 0.5847,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 5,
+              "conf": 0.6465,
+              "acc": 0.8
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 4,
+              "conf": 0.7538,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 11,
+              "conf": 0.8496,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 97,
+              "conf": 0.9677,
+              "acc": 1.0
+            }
+          ],
+          "lr": 0.0003,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.9916,
+              "std": 0.0084,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.985,
+              "std": 0.0212,
+              "n": 3
+            }
+          }
+        },
+        "ResNet18 fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.02,
+          "train_seconds": 54.2,
+          "ece": 0.0728,
+          "calibration": [
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 3,
+              "conf": 0.6457,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 3,
+              "conf": 0.7607,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 21,
+              "conf": 0.8533,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 92,
+              "conf": 0.9586,
+              "acc": 1.0
+            }
+          ],
+          "lr": 0.0002,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "EfficientNetV2-S fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.49,
+          "train_seconds": 89.7,
+          "ece": 0.0369,
+          "calibration": [
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 1,
+              "conf": 0.6606,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 3,
+              "conf": 0.8425,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 115,
+              "conf": 0.9689,
+              "acc": 1.0
+            }
+          ],
+          "lr": 0.0002,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "ConvNeXt-tiny fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.27,
+          "train_seconds": 84.2,
+          "ece": 0.0258,
+          "calibration": [
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 8,
+              "conf": 0.8789,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 111,
+              "conf": 0.9811,
+              "acc": 1.0
+            }
+          ],
+          "lr": 0.0001,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "ViT-B/16 fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.94,
+          "train_seconds": 101.6,
+          "ece": 0.0383,
+          "calibration": [
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 3,
+              "conf": 0.8781,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 116,
+              "conf": 0.9639,
+              "acc": 1.0
+            }
+          ],
+          "lr": 5e-05,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "Swin-T fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 1.0,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0
+          },
+          "ms_per_image": 2.59,
+          "train_seconds": 81.4,
+          "ece": 0.0276,
+          "calibration": [
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 119,
+              "conf": 0.9724,
+              "acc": 1.0
+            }
+          ],
+          "lr": 0.0001,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "Vision LLM zero-shot": {
+          "family": "llm",
+          "val_macro_f1": 0.711,
+          "test": {
+            "n": 119,
+            "accuracy": 0.6975,
+            "accuracy_ci95": [
+              0.6132,
+              0.7731
+            ],
+            "macro_f1": 0.6117,
+            "per_class_f1": {
+              "road_damage": 0.7778,
+              "garbage": 0.835,
+              "no_issue": 0.2222
+            },
+            "confusion": [
+              [
+                35,
+                0,
+                19
+              ],
+              [
+                1,
+                43,
+                16
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.4622
+          },
+          "ms_per_image": 2201.6,
+          "train_seconds": null,
+          "ece": 0.3025,
+          "calibration": [
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 119,
+              "conf": 1.0,
+              "acc": 0.6975
+            }
+          ]
+        },
+        "hybrid | ResNet18 frozen + LR": {
+          "family": "hybrid",
+          "val_macro_f1": null,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0,
+            "tau_chosen_on_val": 0.3,
+            "llm_call_rate": 0.0,
+            "sweep": [
+              {
+                "tau": 0.3,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.35,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.4,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.45,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.5,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.55,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.6,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.65,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.7,
+                "llm_call_rate": 0.008,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.75,
+                "llm_call_rate": 0.008,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.8,
+                "llm_call_rate": 0.017,
+                "accuracy": 0.9832
+              },
+              {
+                "tau": 0.85,
+                "llm_call_rate": 0.025,
+                "accuracy": 0.9832
+              },
+              {
+                "tau": 0.9,
+                "llm_call_rate": 0.05,
+                "accuracy": 0.9748
+              },
+              {
+                "tau": 0.95,
+                "llm_call_rate": 0.092,
+                "accuracy": 0.958
+              },
+              {
+                "tau": 1.0,
+                "llm_call_rate": 1.0,
+                "accuracy": 0.6975
+              }
+            ]
+          },
+          "local": "ResNet18 frozen + LR",
+          "ms_per_image": 2.16
+        },
+        "hybrid | MobileNetV3-small frozen + LR": {
+          "family": "hybrid",
+          "val_macro_f1": null,
+          "test": {
+            "n": 119,
+            "accuracy": 0.9916,
+            "accuracy_ci95": [
+              0.9748,
+              1.0
+            ],
+            "macro_f1": 0.9666,
+            "per_class_f1": {
+              "road_damage": 0.9907,
+              "garbage": 1.0,
+              "no_issue": 0.9091
+            },
+            "confusion": [
+              [
+                53,
+                0,
+                1
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0168,
+            "tau_chosen_on_val": 0.3,
+            "llm_call_rate": 0.0,
+            "sweep": [
+              {
+                "tau": 0.3,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.35,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.4,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.45,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.5,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.55,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.6,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.65,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.7,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.75,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.8,
+                "llm_call_rate": 0.008,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.85,
+                "llm_call_rate": 0.008,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.9,
+                "llm_call_rate": 0.017,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.95,
+                "llm_call_rate": 0.067,
+                "accuracy": 0.9748
+              },
+              {
+                "tau": 1.0,
+                "llm_call_rate": 1.0,
+                "accuracy": 0.6975
+              }
+            ]
+          },
+          "local": "MobileNetV3-small frozen + LR",
+          "ms_per_image": 1.94
+        },
+        "hybrid | EfficientNetV2-S frozen + LR": {
+          "family": "hybrid",
+          "val_macro_f1": null,
+          "test": {
+            "n": 119,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": 1.0,
+            "per_class_f1": {
+              "road_damage": 1.0,
+              "garbage": 1.0,
+              "no_issue": 1.0
+            },
+            "confusion": [
+              [
+                54,
+                0,
+                0
+              ],
+              [
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                0,
+                5
+              ]
+            ],
+            "mean_abs_class_error": 0.0,
+            "tau_chosen_on_val": 0.3,
+            "llm_call_rate": 0.0,
+            "sweep": [
+              {
+                "tau": 0.3,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.35,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.4,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.45,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.5,
+                "llm_call_rate": 0.0,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.55,
+                "llm_call_rate": 0.008,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.6,
+                "llm_call_rate": 0.008,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.65,
+                "llm_call_rate": 0.008,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.7,
+                "llm_call_rate": 0.008,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.75,
+                "llm_call_rate": 0.008,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.8,
+                "llm_call_rate": 0.008,
+                "accuracy": 1.0
+              },
+              {
+                "tau": 0.85,
+                "llm_call_rate": 0.025,
+                "accuracy": 0.9916
+              },
+              {
+                "tau": 0.9,
+                "llm_call_rate": 0.076,
+                "accuracy": 0.958
+              },
+              {
+                "tau": 0.95,
+                "llm_call_rate": 0.151,
+                "accuracy": 0.9076
+              },
+              {
+                "tau": 1.0,
+                "llm_call_rate": 1.0,
+                "accuracy": 0.6975
+              }
+            ]
+          },
+          "local": "EfficientNetV2-S frozen + LR",
+          "ms_per_image": 3.07
+        }
+      },
+      "histories": {
+        "MobileNetV3-small": {
+          "train_loss": [
+            0.4086095815493812,
+            0.2385210034180385,
+            0.22110615455472274,
+            0.20517200591141388,
+            0.20489660845269234,
+            0.21507499575396996,
+            0.20686364359132114,
+            0.19717314343565778,
+            0.20169529923573273,
+            0.19996343059993096,
+            0.18505003105787735,
+            0.187714531935983,
+            0.19241334816655467,
+            0.18702099495439686,
+            0.18876350857657967,
+            0.18488361238343623,
+            0.18170810298793277,
+            0.1828821102051674,
+            0.18010042471576215,
+            0.18422333130670857
+          ],
+          "val_loss": [
+            0.24473905563354492,
+            0.17708677053451538,
+            0.08670472353696823,
+            0.17615723609924316,
+            0.10269999504089355,
+            0.0733126848936081,
+            0.04232902452349663,
+            0.06995698809623718,
+            0.047921404242515564,
+            0.054530490189790726,
+            0.08186139911413193,
+            0.0533132404088974,
+            0.05978912487626076,
+            0.07216513901948929,
+            0.06283140927553177,
+            0.07191558182239532,
+            0.06403607875108719,
+            0.058875907212495804,
+            0.05802223086357117,
+            0.055616892874240875
+          ],
+          "val_acc": [
+            0.9243697478991597,
+            0.9831932773109243,
+            1.0,
+            0.9327731092436975,
+            0.9915966386554622,
+            0.9915966386554622,
+            1.0,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            0.9831932773109243,
+            1.0,
+            1.0,
+            0.9915966386554622,
+            1.0,
+            0.9831932773109243,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "val_f1": [
+            0.847741935483871,
+            0.9562962962962963,
+            1.0,
+            0.8605200945626477,
+            0.9770918268297418,
+            0.9770918268297418,
+            1.0,
+            0.9770918268297418,
+            1.0,
+            1.0,
+            0.9562962962962963,
+            1.0,
+            1.0,
+            0.9770918268297418,
+            1.0,
+            0.9562962962962963,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "ResNet18": {
+          "train_loss": [
+            0.36567981118911796,
+            0.23602775202372828,
+            0.27817754924188365,
+            0.22040786037061508,
+            0.22723294091725915,
+            0.23314305742218464,
+            0.2258856071251184,
+            0.20707193828805928,
+            0.2182443656258871,
+            0.20804341916519284,
+            0.19952016665687072,
+            0.1906332993910561,
+            0.19736915685141107,
+            0.19603113663915742,
+            0.19435147317279627,
+            0.19151794158562446,
+            0.18486189147563042,
+            0.18338700110123407,
+            0.1827088854321614,
+            0.18599058374408395
+          ],
+          "val_loss": [
+            0.15581662952899933,
+            0.04212738573551178,
+            0.07692957669496536,
+            0.05601092427968979,
+            0.047692637890577316,
+            0.08258330821990967,
+            0.027585158124566078,
+            0.0396757498383522,
+            0.03592623025178909,
+            0.03911028057336807,
+            0.04632239043712616,
+            0.07059016823768616,
+            0.047788672149181366,
+            0.048906534910202026,
+            0.038644157350063324,
+            0.036422669887542725,
+            0.038027696311473846,
+            0.03986021876335144,
+            0.04348992928862572,
+            0.035052306950092316
+          ],
+          "val_acc": [
+            0.957983193277311,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            0.9831932773109243,
+            0.9831932773109243,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "val_f1": [
+            0.902094945380184,
+            0.9770918268297418,
+            1.0,
+            1.0,
+            0.9562962962962963,
+            0.9562962962962963,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9939626335971282,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "EfficientNetV2-S": {
+          "train_loss": [
+            0.4490978841208453,
+            0.21886304658335348,
+            0.2019777752908536,
+            0.19545858390152562,
+            0.19477895991893748,
+            0.2059719660600317,
+            0.19806678903713087,
+            0.20675588613018475,
+            0.20027948668059745,
+            0.18570542193853876,
+            0.18955127641531405,
+            0.18063749500994708,
+            0.1972790515183095,
+            0.1875155188919639,
+            0.18205441488208457,
+            0.18779648036799876,
+            0.18378662417423136,
+            0.1821478118190382,
+            0.17991106844144503,
+            0.18276926782492964
+          ],
+          "val_loss": [
+            0.14313289523124695,
+            0.12523071467876434,
+            0.0615631639957428,
+            0.18670424818992615,
+            0.04529920220375061,
+            0.05298341065645218,
+            0.04851977154612541,
+            0.08539837598800659,
+            0.038894712924957275,
+            0.03622345253825188,
+            0.03795543685555458,
+            0.03998704254627228,
+            0.06658396869897842,
+            0.05369735136628151,
+            0.03428475558757782,
+            0.034343868494033813,
+            0.0380486436188221,
+            0.0440523661673069,
+            0.04210371524095535,
+            0.043449755758047104
+          ],
+          "val_acc": [
+            0.9243697478991597,
+            0.957983193277311,
+            0.9915966386554622,
+            0.9327731092436975,
+            1.0,
+            1.0,
+            1.0,
+            0.9747899159663865,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "val_f1": [
+            0.847741935483871,
+            0.9034527900507282,
+            0.9939448490303576,
+            0.8605200945626477,
+            1.0,
+            1.0,
+            1.0,
+            0.9372674109516215,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9770918268297418,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "ConvNeXt-tiny": {
+          "train_loss": [
+            0.378999108996862,
+            0.19033591890574808,
+            0.17860210710077443,
+            0.1870542927840946,
+            0.17397096211012364,
+            0.17105370160648548,
+            0.1706774561398644,
+            0.17027073602789716,
+            0.17038049454880808,
+            0.1702126124005431,
+            0.17013109335079926,
+            0.1700726142476638,
+            0.1700066792790589,
+            0.17016346338571098,
+            0.1698449456168703,
+            0.16991630436297528,
+            0.17135839295016783,
+            0.17006300433353272,
+            0.17002031934435669,
+            0.1700722589898153
+          ],
+          "val_loss": [
+            0.032619111239910126,
+            0.027889519929885864,
+            0.06281832605600357,
+            0.07231079787015915,
+            0.03542383015155792,
+            0.03623861446976662,
+            0.0343431793153286,
+            0.03439084067940712,
+            0.0334385447204113,
+            0.034789975732564926,
+            0.03435911983251572,
+            0.03422635421156883,
+            0.034177061170339584,
+            0.03464425355195999,
+            0.03394493833184242,
+            0.0341673418879509,
+            0.034645237028598785,
+            0.03514062240719795,
+            0.03507114574313164,
+            0.035081472247838974
+          ],
+          "val_acc": [
+            1.0,
+            1.0,
+            0.9915966386554622,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "val_f1": [
+            1.0,
+            1.0,
+            0.9770918268297418,
+            0.9770918268297418,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "ViT-B/16": {
+          "train_loss": [
+            0.29636831246520745,
+            0.1951005880804341,
+            0.1759568278216357,
+            0.17255839206945744,
+            0.17059857078182633,
+            0.17877846196212105,
+            0.18760100301266588,
+            0.17988707648225852,
+            0.171560647664166,
+            0.17011605884191977,
+            0.16993315425280897,
+            0.1699624937947097,
+            0.16970133359188136,
+            0.1698612978024718,
+            0.1697885390010133,
+            0.16966120383857156,
+            0.17002312691926522,
+            0.16962464428906904,
+            0.16964661102517214,
+            0.1696455936327277
+          ],
+          "val_loss": [
+            0.1500491350889206,
+            0.05997530370950699,
+            0.044116485863924026,
+            0.03692440688610077,
+            0.0353434719145298,
+            0.1411556899547577,
+            0.05943649262189865,
+            0.03643733263015747,
+            0.03939518705010414,
+            0.03631918132305145,
+            0.037644486874341965,
+            0.03719909116625786,
+            0.036631375551223755,
+            0.036514028906822205,
+            0.03641601279377937,
+            0.036860495805740356,
+            0.036594465374946594,
+            0.036717817187309265,
+            0.036729272454977036,
+            0.03666882589459419
+          ],
+          "val_acc": [
+            0.9411764705882353,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0,
+            0.957983193277311,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "val_f1": [
+            0.8739893211289091,
+            0.9770918268297418,
+            1.0,
+            1.0,
+            1.0,
+            0.8329085244973095,
+            0.9770918268297418,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Swin-T": {
+          "train_loss": [
+            0.37871798799395345,
+            0.1899654120751665,
+            0.17555358899685758,
+            0.17761231819933904,
+            0.18391610188937493,
+            0.17508188532954813,
+            0.17300617771131246,
+            0.1725942123633634,
+            0.17153062561094434,
+            0.17142393196195746,
+            0.1716237822224061,
+            0.179150278814532,
+            0.17257684796122355,
+            0.17584903478295538,
+            0.1716180925940247,
+            0.17085199899821657,
+            0.17119192668463237,
+            0.17211263963247783,
+            0.17125632247497657,
+            0.17094735011213222
+          ],
+          "val_loss": [
+            0.08203332871198654,
+            0.02885139361023903,
+            0.02648870460689068,
+            0.04135550558567047,
+            0.03696240857243538,
+            0.04367266222834587,
+            0.0312467273324728,
+            0.030682720243930817,
+            0.03563906252384186,
+            0.03453756496310234,
+            0.030237099155783653,
+            0.03286032751202583,
+            0.030029192566871643,
+            0.037128299474716187,
+            0.0352068692445755,
+            0.031000720337033272,
+            0.0305671114474535,
+            0.030285464599728584,
+            0.03043368086218834,
+            0.030475109815597534
+          ],
+          "val_acc": [
+            0.9831932773109243,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9915966386554622,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "val_f1": [
+            0.9562962962962963,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9745415318230851,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "ablations": {},
+      "figures": [
+        "img_t1_accuracy.png",
+        "img_t1_gain.png",
+        "img_t1_acc_vs_f1.png",
+        "img_t1_loss_curves.png",
+        "img_t1_confusion.png",
+        "img_t1_per_class_f1.png",
+        "img_t1_calibration.png",
+        "img_t1_cost_vs_accuracy.png",
+        "img_t1_hybrid.png"
+      ],
+      "best_local_model": "ResNet18 frozen + LR"
+    },
+    "T2_pothole_severity": {
+      "classes": [
+        "none",
+        "low",
+        "medium",
+        "severe"
+      ],
+      "results": {
+        "ResNet18 frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.8091,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5085,
+            "accuracy_ci95": [
+              0.3898,
+              0.6271
+            ],
+            "macro_f1": 0.6238,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.4286,
+              "medium": 0.4,
+              "severe": 0.6667
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                11,
+                1
+              ],
+              [
+                0,
+                11,
+                9,
+                0
+              ],
+              [
+                0,
+                1,
+                5,
+                7
+              ]
+            ],
+            "mean_abs_class_error": 0.5254
+          },
+          "ms_per_image": 3.05,
+          "train_seconds": null,
+          "ece": 0.1513,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 3,
+              "conf": 0.381,
+              "acc": 0.6667
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 15,
+              "conf": 0.4626,
+              "acc": 0.2
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 16,
+              "conf": 0.5555,
+              "acc": 0.5625
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 10,
+              "conf": 0.6399,
+              "acc": 0.3
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 8,
+              "conf": 0.7485,
+              "acc": 0.75
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 3,
+              "conf": 0.8513,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 4,
+              "conf": 0.9604,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 512
+        },
+        "MobileNetV3-small frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.7633,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5424,
+            "accuracy_ci95": [
+              0.4068,
+              0.661
+            ],
+            "macro_f1": 0.5901,
+            "per_class_f1": {
+              "none": 0.7692,
+              "low": 0.4878,
+              "medium": 0.3889,
+              "severe": 0.7143
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                10,
+                6,
+                2
+              ],
+              [
+                0,
+                10,
+                7,
+                3
+              ],
+              [
+                0,
+                0,
+                3,
+                10
+              ]
+            ],
+            "mean_abs_class_error": 0.4915
+          },
+          "ms_per_image": 2.2,
+          "train_seconds": null,
+          "ece": 0.0797,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 6,
+              "conf": 0.3637,
+              "acc": 0.1667
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 17,
+              "conf": 0.4518,
+              "acc": 0.4706
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 14,
+              "conf": 0.5403,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 7,
+              "conf": 0.6397,
+              "acc": 0.4286
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 7,
+              "conf": 0.7427,
+              "acc": 0.8571
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 5,
+              "conf": 0.8321,
+              "acc": 0.8
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 3,
+              "conf": 0.9342,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 576
+        },
+        "EfficientNetV2-S frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.7708,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5593,
+            "accuracy_ci95": [
+              0.4237,
+              0.678
+            ],
+            "macro_f1": 0.6421,
+            "per_class_f1": {
+              "none": 0.9091,
+              "low": 0.4615,
+              "medium": 0.4286,
+              "severe": 0.7692
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                9,
+                10,
+                1
+              ],
+              [
+                0,
+                9,
+                9,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                10
+              ]
+            ],
+            "mean_abs_class_error": 0.4576
+          },
+          "ms_per_image": 3.98,
+          "train_seconds": null,
+          "ece": 0.1391,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 5,
+              "conf": 0.3453,
+              "acc": 0.6
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 5,
+              "conf": 0.4608,
+              "acc": 0.2
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 12,
+              "conf": 0.5546,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 17,
+              "conf": 0.6463,
+              "acc": 0.5882
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 8,
+              "conf": 0.7531,
+              "acc": 0.375
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 8,
+              "conf": 0.8536,
+              "acc": 0.75
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 4,
+              "conf": 0.9669,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 1280
+        },
+        "ConvNeXt-tiny frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.8155,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5763,
+            "accuracy_ci95": [
+              0.4407,
+              0.6949
+            ],
+            "macro_f1": 0.6761,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.5455,
+              "medium": 0.359,
+              "severe": 0.8
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                12,
+                9,
+                0
+              ],
+              [
+                0,
+                11,
+                7,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                10
+              ]
+            ],
+            "mean_abs_class_error": 0.4237
+          },
+          "ms_per_image": 6.32,
+          "train_seconds": null,
+          "ece": 0.1547,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 7,
+              "conf": 0.445,
+              "acc": 0.1429
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 19,
+              "conf": 0.5619,
+              "acc": 0.6316
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 11,
+              "conf": 0.6414,
+              "acc": 0.4545
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 8,
+              "conf": 0.7446,
+              "acc": 0.625
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 5,
+              "conf": 0.864,
+              "acc": 0.4
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 9,
+              "conf": 0.9599,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 768
+        },
+        "DINOv2-small frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.7994,
+          "test": {
+            "n": 59,
+            "accuracy": 0.4576,
+            "accuracy_ci95": [
+              0.322,
+              0.5763
+            ],
+            "macro_f1": 0.5723,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.3784,
+              "medium": 0.3182,
+              "severe": 0.5926
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                12,
+                2
+              ],
+              [
+                0,
+                9,
+                7,
+                4
+              ],
+              [
+                0,
+                0,
+                5,
+                8
+              ]
+            ],
+            "mean_abs_class_error": 0.5763
+          },
+          "ms_per_image": 3.02,
+          "train_seconds": null,
+          "ece": 0.3457,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 3,
+              "conf": 0.4679,
+              "acc": 0.3333
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 7,
+              "conf": 0.5454,
+              "acc": 0.2857
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 7,
+              "conf": 0.6376,
+              "acc": 0.1429
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 12,
+              "conf": 0.7574,
+              "acc": 0.25
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 8,
+              "conf": 0.8669,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 22,
+              "conf": 0.9857,
+              "acc": 0.7273
+            }
+          ],
+          "C": 0.2,
+          "dim": 384
+        },
+        "DINOv2-base frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.8503,
+          "test": {
+            "n": 59,
+            "accuracy": 0.4915,
+            "accuracy_ci95": [
+              0.3729,
+              0.6271
+            ],
+            "macro_f1": 0.5973,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.4737,
+              "medium": 0.3556,
+              "severe": 0.56
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                11,
+                1
+              ],
+              [
+                0,
+                8,
+                8,
+                4
+              ],
+              [
+                0,
+                0,
+                6,
+                7
+              ]
+            ],
+            "mean_abs_class_error": 0.5254
+          },
+          "ms_per_image": 8.15,
+          "train_seconds": null,
+          "ece": 0.3192,
+          "calibration": [
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 9,
+              "conf": 0.5331,
+              "acc": 0.5556
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 7,
+              "conf": 0.6599,
+              "acc": 0.0
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 9,
+              "conf": 0.7392,
+              "acc": 0.4444
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 11,
+              "conf": 0.8496,
+              "acc": 0.3636
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 23,
+              "conf": 0.957,
+              "acc": 0.6957
+            }
+          ],
+          "C": 0.05,
+          "dim": 768
+        },
+        "CLIP ViT-B/32 frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.7298,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5593,
+            "accuracy_ci95": [
+              0.4237,
+              0.6949
+            ],
+            "macro_f1": 0.6583,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.4737,
+              "medium": 0.4186,
+              "severe": 0.7407
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                11,
+                1
+              ],
+              [
+                0,
+                8,
+                9,
+                3
+              ],
+              [
+                0,
+                0,
+                3,
+                10
+              ]
+            ],
+            "mean_abs_class_error": 0.4576
+          },
+          "ms_per_image": 3.08,
+          "train_seconds": null,
+          "ece": 0.1576,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 6,
+              "conf": 0.3686,
+              "acc": 0.3333
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 18,
+              "conf": 0.4561,
+              "acc": 0.6111
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 15,
+              "conf": 0.5579,
+              "acc": 0.3333
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 10,
+              "conf": 0.637,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 4,
+              "conf": 0.7439,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 3,
+              "conf": 0.877,
+              "acc": 1.0
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 3,
+              "conf": 0.9459,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.05,
+          "dim": 512
+        },
+        "SigLIP-base frozen + LR": {
+          "family": "frozen",
+          "val_macro_f1": 0.7674,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5085,
+            "accuracy_ci95": [
+              0.3898,
+              0.6441
+            ],
+            "macro_f1": 0.6266,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.35,
+              "medium": 0.3415,
+              "severe": 0.8148
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                13,
+                1
+              ],
+              [
+                0,
+                11,
+                7,
+                2
+              ],
+              [
+                0,
+                1,
+                1,
+                11
+              ]
+            ],
+            "mean_abs_class_error": 0.5254
+          },
+          "ms_per_image": 7.53,
+          "train_seconds": null,
+          "ece": 0.1804,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 3,
+              "conf": 0.3721,
+              "acc": 0.3333
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 4,
+              "conf": 0.4659,
+              "acc": 0.0
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 17,
+              "conf": 0.545,
+              "acc": 0.4118
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 9,
+              "conf": 0.6656,
+              "acc": 0.5556
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 9,
+              "conf": 0.7325,
+              "acc": 0.4444
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 10,
+              "conf": 0.8501,
+              "acc": 0.6
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 7,
+              "conf": 0.9552,
+              "acc": 1.0
+            }
+          ],
+          "C": 0.2,
+          "dim": 768
+        },
+        "CLIP ViT-B/32 zero-shot": {
+          "family": "zeroshot",
+          "val_macro_f1": 0.2039,
+          "test": {
+            "n": 59,
+            "accuracy": 0.3898,
+            "accuracy_ci95": [
+              0.2712,
+              0.5254
+            ],
+            "macro_f1": 0.2641,
+            "per_class_f1": {
+              "none": 0.2857,
+              "low": 0.5205,
+              "medium": 0.25,
+              "severe": 0.0
+            },
+            "confusion": [
+              [
+                1,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                19,
+                1,
+                1
+              ],
+              [
+                1,
+                16,
+                3,
+                0
+              ],
+              [
+                0,
+                13,
+                0,
+                0
+              ]
+            ],
+            "mean_abs_class_error": 0.8644
+          },
+          "ms_per_image": 35.9,
+          "train_seconds": null,
+          "ece": 0.1627,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 7,
+              "conf": 0.3799,
+              "acc": 0.5714
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 22,
+              "conf": 0.4578,
+              "acc": 0.3182
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 23,
+              "conf": 0.5494,
+              "acc": 0.3913
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 7,
+              "conf": 0.6498,
+              "acc": 0.4286
+            }
+          ]
+        },
+        "SigLIP-base zero-shot": {
+          "family": "zeroshot",
+          "val_macro_f1": 0.3331,
+          "test": {
+            "n": 59,
+            "accuracy": 0.4068,
+            "accuracy_ci95": [
+              0.2881,
+              0.5424
+            ],
+            "macro_f1": 0.3796,
+            "per_class_f1": {
+              "none": 0.5,
+              "low": 0.4364,
+              "medium": 0.439,
+              "severe": 0.1429
+            },
+            "confusion": [
+              [
+                2,
+                0,
+                3,
+                0
+              ],
+              [
+                1,
+                12,
+                8,
+                0
+              ],
+              [
+                0,
+                11,
+                9,
+                0
+              ],
+              [
+                0,
+                11,
+                1,
+                1
+              ]
+            ],
+            "mean_abs_class_error": 0.8305
+          },
+          "ms_per_image": 39.43,
+          "train_seconds": null,
+          "ece": 0.0789,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 8,
+              "conf": 0.3837,
+              "acc": 0.25
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 34,
+              "conf": 0.4502,
+              "acc": 0.4118
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 13,
+              "conf": 0.5313,
+              "acc": 0.3846
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 3,
+              "conf": 0.6331,
+              "acc": 0.6667
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 1,
+              "conf": 0.7307,
+              "acc": 1.0
+            }
+          ]
+        },
+        "MobileNetV3-small fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 0.701,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5593,
+            "accuracy_ci95": [
+              0.4407,
+              0.678
+            ],
+            "macro_f1": 0.6416,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.5818,
+              "medium": 0.3529,
+              "severe": 0.6316
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                16,
+                5,
+                0
+              ],
+              [
+                0,
+                14,
+                6,
+                0
+              ],
+              [
+                0,
+                4,
+                3,
+                6
+              ]
+            ],
+            "mean_abs_class_error": 0.5085
+          },
+          "ms_per_image": 1.95,
+          "train_seconds": 29.5,
+          "ece": 0.1868,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 6,
+              "conf": 0.4587,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 13,
+              "conf": 0.544,
+              "acc": 0.3846
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 13,
+              "conf": 0.6461,
+              "acc": 0.5385
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 8,
+              "conf": 0.7434,
+              "acc": 0.875
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 9,
+              "conf": 0.8564,
+              "acc": 0.5556
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 10,
+              "conf": 0.9541,
+              "acc": 0.6
+            }
+          ],
+          "lr": 0.0003,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.5819,
+              "std": 0.0259,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.6672,
+              "std": 0.0287,
+              "n": 3
+            }
+          }
+        },
+        "ResNet18 fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 0.8036,
+          "test": {
+            "n": 59,
+            "accuracy": 0.4915,
+            "accuracy_ci95": [
+              0.3559,
+              0.6102
+            ],
+            "macro_f1": 0.5963,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.3684,
+              "medium": 0.35,
+              "severe": 0.6667
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                12,
+                2
+              ],
+              [
+                0,
+                8,
+                7,
+                5
+              ],
+              [
+                0,
+                2,
+                1,
+                10
+              ]
+            ],
+            "mean_abs_class_error": 0.5763
+          },
+          "ms_per_image": 2.18,
+          "train_seconds": 27.9,
+          "ece": 0.2472,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 3,
+              "conf": 0.3817,
+              "acc": 0.0
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 7,
+              "conf": 0.4555,
+              "acc": 0.4286
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 7,
+              "conf": 0.548,
+              "acc": 0.2857
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 8,
+              "conf": 0.6556,
+              "acc": 0.375
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 5,
+              "conf": 0.7572,
+              "acc": 0.6
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 13,
+              "conf": 0.8431,
+              "acc": 0.4615
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 16,
+              "conf": 0.9641,
+              "acc": 0.75
+            }
+          ],
+          "lr": 0.0002,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.5311,
+              "std": 0.0353,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.6331,
+              "std": 0.0337,
+              "n": 3
+            }
+          }
+        },
+        "EfficientNetV2-S fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 0.7915,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5932,
+            "accuracy_ci95": [
+              0.4576,
+              0.7119
+            ],
+            "macro_f1": 0.6804,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.5714,
+              "medium": 0.4,
+              "severe": 0.75
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                7,
+                0
+              ],
+              [
+                0,
+                11,
+                7,
+                2
+              ],
+              [
+                0,
+                3,
+                1,
+                9
+              ]
+            ],
+            "mean_abs_class_error": 0.4576
+          },
+          "ms_per_image": 2.79,
+          "train_seconds": 45.0,
+          "ece": 0.1652,
+          "calibration": [
+            {
+              "lo": 0.30000000000000004,
+              "hi": 0.4,
+              "n": 2,
+              "conf": 0.3758,
+              "acc": 0.0
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 9,
+              "conf": 0.4603,
+              "acc": 0.6667
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 11,
+              "conf": 0.5503,
+              "acc": 0.4545
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 10,
+              "conf": 0.6553,
+              "acc": 0.4
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 8,
+              "conf": 0.728,
+              "acc": 0.75
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 8,
+              "conf": 0.8522,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 11,
+              "conf": 0.9581,
+              "acc": 0.9091
+            }
+          ],
+          "lr": 0.0002,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.548,
+              "std": 0.0427,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.6458,
+              "std": 0.0355,
+              "n": 3
+            }
+          }
+        },
+        "ConvNeXt-tiny fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 0.8362,
+          "test": {
+            "n": 59,
+            "accuracy": 0.6271,
+            "accuracy_ci95": [
+              0.5081,
+              0.7458
+            ],
+            "macro_f1": 0.7133,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.5143,
+              "medium": 0.5769,
+              "severe": 0.7619
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                12,
+                0
+              ],
+              [
+                0,
+                5,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                8
+              ]
+            ],
+            "mean_abs_class_error": 0.3729
+          },
+          "ms_per_image": 2.54,
+          "train_seconds": 43.1,
+          "ece": 0.2462,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 7,
+              "conf": 0.4672,
+              "acc": 0.7143
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 8,
+              "conf": 0.5638,
+              "acc": 0.75
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 8,
+              "conf": 0.6619,
+              "acc": 0.75
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 13,
+              "conf": 0.7545,
+              "acc": 0.3846
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 12,
+              "conf": 0.8633,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 11,
+              "conf": 0.9486,
+              "acc": 0.8182
+            }
+          ],
+          "lr": 0.0001,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.6441,
+              "std": 0.0294,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.7293,
+              "std": 0.0292,
+              "n": 3
+            }
+          }
+        },
+        "ViT-B/16 fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 0.8856,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5763,
+            "accuracy_ci95": [
+              0.4576,
+              0.6949
+            ],
+            "macro_f1": 0.676,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.5581,
+              "medium": 0.4186,
+              "severe": 0.7273
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                12,
+                9,
+                0
+              ],
+              [
+                0,
+                10,
+                9,
+                1
+              ],
+              [
+                0,
+                0,
+                5,
+                8
+              ]
+            ],
+            "mean_abs_class_error": 0.4237
+          },
+          "ms_per_image": 3.07,
+          "train_seconds": 50.5,
+          "ece": 0.2426,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 3,
+              "conf": 0.4709,
+              "acc": 0.3333
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 4,
+              "conf": 0.5629,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 5,
+              "conf": 0.6468,
+              "acc": 0.4
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 8,
+              "conf": 0.7419,
+              "acc": 0.375
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 16,
+              "conf": 0.8528,
+              "acc": 0.75
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 23,
+              "conf": 0.9494,
+              "acc": 0.6087
+            }
+          ],
+          "lr": 5e-05,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.5311,
+              "std": 0.0391,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.6387,
+              "std": 0.0328,
+              "n": 3
+            }
+          }
+        },
+        "Swin-T fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 0.887,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5763,
+            "accuracy_ci95": [
+              0.4407,
+              0.6949
+            ],
+            "macro_f1": 0.6712,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.4865,
+              "medium": 0.4783,
+              "severe": 0.72
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                11,
+                1
+              ],
+              [
+                0,
+                7,
+                11,
+                2
+              ],
+              [
+                0,
+                0,
+                4,
+                9
+              ]
+            ],
+            "mean_abs_class_error": 0.4407
+          },
+          "ms_per_image": 2.79,
+          "train_seconds": 40.5,
+          "ece": 0.1453,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 6,
+              "conf": 0.4709,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 10,
+              "conf": 0.5394,
+              "acc": 0.4
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 16,
+              "conf": 0.6483,
+              "acc": 0.5
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 7,
+              "conf": 0.7433,
+              "acc": 0.7143
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 11,
+              "conf": 0.8354,
+              "acc": 0.4545
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 9,
+              "conf": 0.9734,
+              "acc": 1.0
+            }
+          ],
+          "lr": 0.0001,
+          "epochs": 20,
+          "loss": "ce",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.5424,
+              "std": 0.0587,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.6371,
+              "std": 0.0494,
+              "n": 3
+            }
+          }
+        },
+        "ConvNeXt-tiny ordinal fine-tuned": {
+          "family": "finetuned",
+          "val_macro_f1": 0.8646,
+          "test": {
+            "n": 59,
+            "accuracy": 0.6102,
+            "accuracy_ci95": [
+              0.4746,
+              0.7288
+            ],
+            "macro_f1": 0.7061,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.4571,
+              "medium": 0.549,
+              "severe": 0.8182
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                13,
+                0
+              ],
+              [
+                0,
+                6,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                9
+              ]
+            ],
+            "mean_abs_class_error": 0.3898
+          },
+          "ms_per_image": 2.56,
+          "train_seconds": 35.3,
+          "ece": 0.1539,
+          "calibration": [
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "n": 2,
+              "conf": 0.4627,
+              "acc": 0.0
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6000000000000001,
+              "n": 12,
+              "conf": 0.5573,
+              "acc": 0.6667
+            },
+            {
+              "lo": 0.6000000000000001,
+              "hi": 0.7000000000000001,
+              "n": 10,
+              "conf": 0.643,
+              "acc": 0.6
+            },
+            {
+              "lo": 0.7000000000000001,
+              "hi": 0.8,
+              "n": 23,
+              "conf": 0.7531,
+              "acc": 0.5217
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "n": 7,
+              "conf": 0.8495,
+              "acc": 0.7143
+            },
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 5,
+              "conf": 0.9715,
+              "acc": 1.0
+            }
+          ],
+          "lr": 0.0001,
+          "epochs": 20,
+          "loss": "ordinal",
+          "seeds": {
+            "test_acc": {
+              "mean": 0.6102,
+              "std": 0.0169,
+              "n": 3
+            },
+            "test_macro_f1": {
+              "mean": 0.7026,
+              "std": 0.0071,
+              "n": 3
+            }
+          }
+        },
+        "Vision LLM zero-shot": {
+          "family": "llm",
+          "val_macro_f1": 0.2607,
+          "test": {
+            "n": 59,
+            "accuracy": 0.2712,
+            "accuracy_ci95": [
+              0.1525,
+              0.3898
+            ],
+            "macro_f1": 0.1862,
+            "per_class_f1": {
+              "none": 0.3448,
+              "low": 0.0,
+              "medium": 0.4,
+              "severe": 0.0
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                0,
+                13,
+                0
+              ],
+              [
+                9,
+                0,
+                11,
+                0
+              ],
+              [
+                2,
+                0,
+                11,
+                0
+              ]
+            ],
+            "mean_abs_class_error": 0.9492
+          },
+          "ms_per_image": 2208.47,
+          "train_seconds": null,
+          "ece": 0.7288,
+          "calibration": [
+            {
+              "lo": 0.9,
+              "hi": 1.0,
+              "n": 59,
+              "conf": 1.0,
+              "acc": 0.2712
+            }
+          ]
+        },
+        "hybrid | Swin-T fine-tuned": {
+          "family": "hybrid",
+          "val_macro_f1": null,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5763,
+            "accuracy_ci95": [
+              0.4407,
+              0.6949
+            ],
+            "macro_f1": 0.6712,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.4865,
+              "medium": 0.4783,
+              "severe": 0.72
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                11,
+                1
+              ],
+              [
+                0,
+                7,
+                11,
+                2
+              ],
+              [
+                0,
+                0,
+                4,
+                9
+              ]
+            ],
+            "mean_abs_class_error": 0.4407,
+            "tau_chosen_on_val": 0.3,
+            "llm_call_rate": 0.0,
+            "sweep": [
+              {
+                "tau": 0.3,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.35,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.4,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.45,
+                "llm_call_rate": 0.017,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.5,
+                "llm_call_rate": 0.102,
+                "accuracy": 0.5593
+              },
+              {
+                "tau": 0.55,
+                "llm_call_rate": 0.203,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.6,
+                "llm_call_rate": 0.271,
+                "accuracy": 0.5254
+              },
+              {
+                "tau": 0.65,
+                "llm_call_rate": 0.39,
+                "accuracy": 0.4576
+              },
+              {
+                "tau": 0.7,
+                "llm_call_rate": 0.542,
+                "accuracy": 0.4407
+              },
+              {
+                "tau": 0.75,
+                "llm_call_rate": 0.61,
+                "accuracy": 0.4068
+              },
+              {
+                "tau": 0.8,
+                "llm_call_rate": 0.661,
+                "accuracy": 0.3898
+              },
+              {
+                "tau": 0.85,
+                "llm_call_rate": 0.797,
+                "accuracy": 0.3559
+              },
+              {
+                "tau": 0.9,
+                "llm_call_rate": 0.847,
+                "accuracy": 0.339
+              },
+              {
+                "tau": 0.95,
+                "llm_call_rate": 0.864,
+                "accuracy": 0.322
+              },
+              {
+                "tau": 1.0,
+                "llm_call_rate": 1.0,
+                "accuracy": 0.2712
+              }
+            ]
+          },
+          "local": "Swin-T fine-tuned",
+          "ms_per_image": 2.79
+        },
+        "hybrid | ViT-B/16 fine-tuned": {
+          "family": "hybrid",
+          "val_macro_f1": null,
+          "test": {
+            "n": 59,
+            "accuracy": 0.5763,
+            "accuracy_ci95": [
+              0.4576,
+              0.6949
+            ],
+            "macro_f1": 0.6566,
+            "per_class_f1": {
+              "none": 0.9091,
+              "low": 0.5714,
+              "medium": 0.4186,
+              "severe": 0.7273
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                12,
+                9,
+                0
+              ],
+              [
+                1,
+                9,
+                9,
+                1
+              ],
+              [
+                0,
+                0,
+                5,
+                8
+              ]
+            ],
+            "mean_abs_class_error": 0.4407,
+            "tau_chosen_on_val": 0.5,
+            "llm_call_rate": 0.051,
+            "sweep": [
+              {
+                "tau": 0.3,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.35,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.4,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.45,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.5,
+                "llm_call_rate": 0.051,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.55,
+                "llm_call_rate": 0.068,
+                "accuracy": 0.5593
+              },
+              {
+                "tau": 0.6,
+                "llm_call_rate": 0.119,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.65,
+                "llm_call_rate": 0.169,
+                "accuracy": 0.5763
+              },
+              {
+                "tau": 0.7,
+                "llm_call_rate": 0.203,
+                "accuracy": 0.5593
+              },
+              {
+                "tau": 0.75,
+                "llm_call_rate": 0.288,
+                "accuracy": 0.5424
+              },
+              {
+                "tau": 0.8,
+                "llm_call_rate": 0.339,
+                "accuracy": 0.5424
+              },
+              {
+                "tau": 0.85,
+                "llm_call_rate": 0.458,
+                "accuracy": 0.4576
+              },
+              {
+                "tau": 0.9,
+                "llm_call_rate": 0.61,
+                "accuracy": 0.3559
+              },
+              {
+                "tau": 0.95,
+                "llm_call_rate": 0.763,
+                "accuracy": 0.339
+              },
+              {
+                "tau": 1.0,
+                "llm_call_rate": 1.0,
+                "accuracy": 0.2712
+              }
+            ]
+          },
+          "local": "ViT-B/16 fine-tuned",
+          "ms_per_image": 115.7
+        },
+        "hybrid | ConvNeXt-tiny ordinal fine-tuned": {
+          "family": "hybrid",
+          "val_macro_f1": null,
+          "test": {
+            "n": 59,
+            "accuracy": 0.6102,
+            "accuracy_ci95": [
+              0.4746,
+              0.7288
+            ],
+            "macro_f1": 0.7061,
+            "per_class_f1": {
+              "none": 1.0,
+              "low": 0.4571,
+              "medium": 0.549,
+              "severe": 0.8182
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                13,
+                0
+              ],
+              [
+                0,
+                6,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                9
+              ]
+            ],
+            "mean_abs_class_error": 0.3898,
+            "tau_chosen_on_val": 0.3,
+            "llm_call_rate": 0.0,
+            "sweep": [
+              {
+                "tau": 0.3,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.6102
+              },
+              {
+                "tau": 0.35,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.6102
+              },
+              {
+                "tau": 0.4,
+                "llm_call_rate": 0.0,
+                "accuracy": 0.6102
+              },
+              {
+                "tau": 0.45,
+                "llm_call_rate": 0.017,
+                "accuracy": 0.6102
+              },
+              {
+                "tau": 0.5,
+                "llm_call_rate": 0.034,
+                "accuracy": 0.6102
+              },
+              {
+                "tau": 0.55,
+                "llm_call_rate": 0.102,
+                "accuracy": 0.6102
+              },
+              {
+                "tau": 0.6,
+                "llm_call_rate": 0.237,
+                "accuracy": 0.5424
+              },
+              {
+                "tau": 0.65,
+                "llm_call_rate": 0.339,
+                "accuracy": 0.5254
+              },
+              {
+                "tau": 0.7,
+                "llm_call_rate": 0.407,
+                "accuracy": 0.4746
+              },
+              {
+                "tau": 0.75,
+                "llm_call_rate": 0.576,
+                "accuracy": 0.4407
+              },
+              {
+                "tau": 0.8,
+                "llm_call_rate": 0.797,
+                "accuracy": 0.3051
+              },
+              {
+                "tau": 0.85,
+                "llm_call_rate": 0.881,
+                "accuracy": 0.2881
+              },
+              {
+                "tau": 0.9,
+                "llm_call_rate": 0.915,
+                "accuracy": 0.2712
+              },
+              {
+                "tau": 0.95,
+                "llm_call_rate": 0.915,
+                "accuracy": 0.2712
+              },
+              {
+                "tau": 1.0,
+                "llm_call_rate": 1.0,
+                "accuracy": 0.2712
+              }
+            ]
+          },
+          "local": "ConvNeXt-tiny ordinal fine-tuned",
+          "ms_per_image": 2.56
+        }
+      },
+      "histories": {
+        "MobileNetV3-small": {
+          "train_loss": [
+            1.2172370983866716,
+            0.8904620511701491,
+            0.6603996776016464,
+            0.5916137385011165,
+            0.5399346244469118,
+            0.5426528451594521,
+            0.4595551863591769,
+            0.43223224061258725,
+            0.4262564311759749,
+            0.3557099145226711,
+            0.3490776852722025,
+            0.3399722830633099,
+            0.31887428010447644,
+            0.34105386403616,
+            0.3133888048179141,
+            0.3107815399375301,
+            0.30381425154789554,
+            0.32534783297263725,
+            0.2966433252288161,
+            0.29823168152280516
+          ],
+          "val_loss": [
+            1.332029104232788,
+            1.295916199684143,
+            1.2947765588760376,
+            1.4769985675811768,
+            1.218422770500183,
+            1.0833728313446045,
+            1.0563349723815918,
+            1.186112880706787,
+            1.0286567211151123,
+            1.2037839889526367,
+            1.118039846420288,
+            0.9872737526893616,
+            0.9681870937347412,
+            0.9660413265228271,
+            0.9385691285133362,
+            0.9255716800689697,
+            0.8783857226371765,
+            0.8660833835601807,
+            0.8463791012763977,
+            0.8412153124809265
+          ],
+          "val_acc": [
+            0.4067796610169492,
+            0.4745762711864407,
+            0.4915254237288136,
+            0.4745762711864407,
+            0.5254237288135594,
+            0.6101694915254238,
+            0.6271186440677966,
+            0.5932203389830508,
+            0.6271186440677966,
+            0.6101694915254238,
+            0.6440677966101694,
+            0.6440677966101694,
+            0.6779661016949152,
+            0.6779661016949152,
+            0.6440677966101694,
+            0.6610169491525424,
+            0.6610169491525424,
+            0.6271186440677966,
+            0.6271186440677966,
+            0.6271186440677966
+          ],
+          "val_f1": [
+            0.3208333333333333,
+            0.393662020664309,
+            0.40171568627450976,
+            0.3517156862745098,
+            0.4668019480519481,
+            0.5935001378549765,
+            0.6118203691733104,
+            0.5776556776556777,
+            0.634375,
+            0.6048319327731093,
+            0.6629197706825479,
+            0.6536131996658312,
+            0.7009714076246334,
+            0.6852832705586943,
+            0.653368531045482,
+            0.6697855750487329,
+            0.6697855750487329,
+            0.6513087606837606,
+            0.6513087606837606,
+            0.6513087606837606
+          ]
+        },
+        "ResNet18": {
+          "train_loss": [
+            1.0881648679797569,
+            0.7099014833178859,
+            0.5544528494613448,
+            0.43601993050021626,
+            0.3810654907637321,
+            0.365665275505866,
+            0.3178428222847342,
+            0.3131872857554575,
+            0.30197273501742644,
+            0.27799123704210205,
+            0.28697504778479815,
+            0.2806472047214651,
+            0.26392941640110945,
+            0.2610761205132088,
+            0.2616947350207339,
+            0.24806736939855284,
+            0.2468893959950865,
+            0.2418320779496811,
+            0.24323941114243497,
+            0.24766355027420245
+          ],
+          "val_loss": [
+            0.9266214966773987,
+            1.0334961414337158,
+            0.8667595386505127,
+            0.611068069934845,
+            0.8199055194854736,
+            0.7057855129241943,
+            0.8713325262069702,
+            0.6153151392936707,
+            0.6821637749671936,
+            0.6881349086761475,
+            0.6738138794898987,
+            0.651279866695404,
+            0.7220225930213928,
+            0.762873113155365,
+            0.7518641352653503,
+            0.7715424299240112,
+            0.7725014686584473,
+            0.7755166292190552,
+            0.7104975581169128,
+            0.7227254509925842
+          ],
+          "val_acc": [
+            0.576271186440678,
+            0.6101694915254238,
+            0.6949152542372882,
+            0.6949152542372882,
+            0.7966101694915254,
+            0.7457627118644068,
+            0.6440677966101694,
+            0.7966101694915254,
+            0.7457627118644068,
+            0.7457627118644068,
+            0.7288135593220338,
+            0.7288135593220338,
+            0.7627118644067796,
+            0.7288135593220338,
+            0.7288135593220338,
+            0.6949152542372882,
+            0.711864406779661,
+            0.6949152542372882,
+            0.7457627118644068,
+            0.7457627118644068
+          ],
+          "val_f1": [
+            0.6144242410132241,
+            0.6620193531958238,
+            0.7296218487394956,
+            0.7197037628798748,
+            0.7867155223293331,
+            0.7620019039847682,
+            0.6768240950226244,
+            0.8036283891547049,
+            0.7731631805482142,
+            0.7524964148112903,
+            0.7480392156862745,
+            0.7251679241810821,
+            0.7659089321880019,
+            0.7352401273453906,
+            0.7383759194734805,
+            0.7107655502392345,
+            0.7227745227745228,
+            0.7107655502392345,
+            0.754720133667502,
+            0.7462906296749626
+          ]
+        },
+        "EfficientNetV2-S": {
+          "train_loss": [
+            1.2232522209931849,
+            0.9029471878701828,
+            0.666662491662672,
+            0.5516247483674953,
+            0.4307999626527565,
+            0.3950587131557393,
+            0.3324037887407153,
+            0.32354910320110536,
+            0.3000868266441402,
+            0.2765867624166753,
+            0.26914808946602353,
+            0.2574343862716625,
+            0.25762011473544977,
+            0.2854011498586962,
+            0.26445769973461997,
+            0.2645651963766148,
+            0.24081354094355295,
+            0.24921271506320225,
+            0.2529408195045557,
+            0.2529272841715188
+          ],
+          "val_loss": [
+            1.1105467081069946,
+            0.8309199213981628,
+            0.5796849131584167,
+            0.8536424040794373,
+            0.6781514883041382,
+            0.7678590416908264,
+            0.8055346012115479,
+            0.6486708521842957,
+            0.6761698126792908,
+            0.7173869609832764,
+            0.7310802936553955,
+            0.9460897445678711,
+            1.2251898050308228,
+            1.2036101818084717,
+            1.215977668762207,
+            1.2308324575424194,
+            1.2220041751861572,
+            1.2364246845245361,
+            1.2334895133972168,
+            0.9823117852210999
+          ],
+          "val_acc": [
+            0.5932203389830508,
+            0.6440677966101694,
+            0.7966101694915254,
+            0.6440677966101694,
+            0.7457627118644068,
+            0.6440677966101694,
+            0.6779661016949152,
+            0.7627118644067796,
+            0.7288135593220338,
+            0.711864406779661,
+            0.711864406779661,
+            0.711864406779661,
+            0.711864406779661,
+            0.6949152542372882,
+            0.6779661016949152,
+            0.6779661016949152,
+            0.6949152542372882,
+            0.6949152542372882,
+            0.6779661016949152,
+            0.6779661016949152
+          ],
+          "val_f1": [
+            0.5473882955085961,
+            0.6794830659536542,
+            0.7915425355842436,
+            0.6214962269060629,
+            0.7456293706293706,
+            0.6758670948054017,
+            0.692428640541848,
+            0.7622924169667867,
+            0.7488235294117648,
+            0.7307263920267015,
+            0.7323179271708683,
+            0.7102941176470589,
+            0.7184838290976399,
+            0.6965203214544496,
+            0.686102367368352,
+            0.6828557063851182,
+            0.7078087375300997,
+            0.7027053783569731,
+            0.6828557063851182,
+            0.6866830065359477
+          ]
+        },
+        "ConvNeXt-tiny": {
+          "train_loss": [
+            1.1399406185757355,
+            0.7770551887344331,
+            0.6165186603194319,
+            0.5023301691374975,
+            0.42199547214900957,
+            0.3446993249632446,
+            0.3173166488886772,
+            0.2772832883431224,
+            0.2704529755570915,
+            0.24101510275615734,
+            0.2400087895018331,
+            0.23606500023982946,
+            0.22562675819861308,
+            0.2262349720862921,
+            0.23340738310796044,
+            0.23105307174532602,
+            0.21842010961043254,
+            0.22693460504437207,
+            0.22504400793979232,
+            0.235510905248842
+          ],
+          "val_loss": [
+            0.8312734365463257,
+            0.6547988653182983,
+            0.4999604821205139,
+            0.5414490103721619,
+            0.4613032341003418,
+            0.47305044531822205,
+            0.4578612744808197,
+            0.5343656539916992,
+            0.5337011814117432,
+            0.5099429488182068,
+            0.5192035436630249,
+            0.5311596989631653,
+            0.5180500149726868,
+            0.536723256111145,
+            0.5907853245735168,
+            0.5490323305130005,
+            0.538736879825592,
+            0.5389158129692078,
+            0.5389322638511658,
+            0.5396078824996948
+          ],
+          "val_acc": [
+            0.6271186440677966,
+            0.6779661016949152,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.8305084745762712,
+            0.7966101694915254,
+            0.8305084745762712,
+            0.7966101694915254,
+            0.7966101694915254,
+            0.7966101694915254,
+            0.7966101694915254,
+            0.7966101694915254,
+            0.8135593220338984,
+            0.8135593220338984,
+            0.7627118644067796,
+            0.8135593220338984,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.7796610169491526
+          ],
+          "val_f1": [
+            0.6117167919799499,
+            0.6533762441146671,
+            0.7902439024390243,
+            0.804041248606466,
+            0.8361928104575164,
+            0.8143443423881181,
+            0.8315159397092171,
+            0.803921568627451,
+            0.8075757575757575,
+            0.803921568627451,
+            0.8125816993464052,
+            0.8075757575757575,
+            0.8125850340136055,
+            0.8183760683760684,
+            0.7857142857142857,
+            0.8183760683760684,
+            0.7915947862756373,
+            0.7915947862756373,
+            0.7915947862756373,
+            0.7915947862756373
+          ]
+        },
+        "ViT-B/16": {
+          "train_loss": [
+            1.1809406483664495,
+            0.736815400337905,
+            0.5652904008211714,
+            0.43696977918067675,
+            0.3363706956195474,
+            0.2865095899792646,
+            0.2784468071737539,
+            0.30740358566077014,
+            0.2696758120247487,
+            0.2563278161072999,
+            0.24169776301258958,
+            0.22932417913992306,
+            0.22540298461467587,
+            0.22267234905828698,
+            0.2192474916186672,
+            0.22879747086473173,
+            0.2196089495880327,
+            0.22060086720445182,
+            0.21709926286886694,
+            0.2116830333899916
+          ],
+          "val_loss": [
+            0.6563042998313904,
+            0.6639187335968018,
+            0.509846568107605,
+            0.4578019380569458,
+            0.4602891206741333,
+            0.4930037260055542,
+            0.4370676279067993,
+            0.45695605874061584,
+            0.450761079788208,
+            0.46193453669548035,
+            0.4355730712413788,
+            0.48555421829223633,
+            0.4510447084903717,
+            0.45048534870147705,
+            0.5209856033325195,
+            0.46861112117767334,
+            0.4475070536136627,
+            0.451153963804245,
+            0.4558177888393402,
+            0.4573250412940979
+          ],
+          "val_acc": [
+            0.8135593220338984,
+            0.7627118644067796,
+            0.8135593220338984,
+            0.8135593220338984,
+            0.864406779661017,
+            0.7966101694915254,
+            0.864406779661017,
+            0.7796610169491526,
+            0.8305084745762712,
+            0.8305084745762712,
+            0.8135593220338984,
+            0.8305084745762712,
+            0.8813559322033898,
+            0.847457627118644,
+            0.7966101694915254,
+            0.8305084745762712,
+            0.8305084745762712,
+            0.8305084745762712,
+            0.847457627118644,
+            0.847457627118644
+          ],
+          "val_f1": [
+            0.8091414348063284,
+            0.7582963170605486,
+            0.8268028141489154,
+            0.8314230698697965,
+            0.8649122807017544,
+            0.8222826086956522,
+            0.8791935378802684,
+            0.7915947862756373,
+            0.8340853698702325,
+            0.8378770112696241,
+            0.8233490720702997,
+            0.8391646015390635,
+            0.8855779427359491,
+            0.8470391501082039,
+            0.8163814020591514,
+            0.8378770112696241,
+            0.8340853698702325,
+            0.8340853698702325,
+            0.8470391501082039,
+            0.8470391501082039
+          ]
+        },
+        "Swin-T": {
+          "train_loss": [
+            1.1207182284598047,
+            0.8075766898273082,
+            0.7143871929315145,
+            0.5960451507389769,
+            0.5163319509350852,
+            0.45128797513715335,
+            0.4251955008685366,
+            0.43623705191558665,
+            0.38475453418292355,
+            0.33960117918721744,
+            0.3301158547401428,
+            0.34207926205035005,
+            0.29969035663854765,
+            0.271381603198105,
+            0.28271093730176433,
+            0.2804152943221817,
+            0.276506991924418,
+            0.27931370510813897,
+            0.2713080670838052,
+            0.2842863449889622
+          ],
+          "val_loss": [
+            0.6992937922477722,
+            0.9049447774887085,
+            0.42415526509284973,
+            0.48664864897727966,
+            0.45096689462661743,
+            0.532457172870636,
+            0.5160481333732605,
+            0.5670285820960999,
+            0.5910242795944214,
+            0.6770227551460266,
+            0.6512647867202759,
+            0.6684427261352539,
+            0.6585278511047363,
+            0.6815794110298157,
+            0.7229635715484619,
+            0.6598568558692932,
+            0.6695835590362549,
+            0.6977673172950745,
+            0.7008547782897949,
+            0.6978065967559814
+          ],
+          "val_acc": [
+            0.8135593220338984,
+            0.559322033898305,
+            0.864406779661017,
+            0.8135593220338984,
+            0.8305084745762712,
+            0.847457627118644,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.711864406779661,
+            0.7288135593220338,
+            0.7457627118644068,
+            0.7457627118644068,
+            0.7796610169491526,
+            0.7966101694915254,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.7796610169491526,
+            0.7966101694915254
+          ],
+          "val_f1": [
+            0.821832884097035,
+            0.5226254480286738,
+            0.8870400432900434,
+            0.8366735992941325,
+            0.8529692470837751,
+            0.8642857142857143,
+            0.7926232993197279,
+            0.8029900332225914,
+            0.7382839721254355,
+            0.7808510638297872,
+            0.7785973756394099,
+            0.774621212121212,
+            0.8062943262411347,
+            0.8294926004228329,
+            0.8182539682539682,
+            0.8145833333333332,
+            0.8082317073170732,
+            0.809593023255814,
+            0.809593023255814,
+            0.8206168831168832
+          ]
+        },
+        "ConvNeXt-tiny ordinal": {
+          "train_loss": [
+            0.4585679273368714,
+            0.24533639502212795,
+            0.19429594456926266,
+            0.14438955381177784,
+            0.11669741224930082,
+            0.08534434861904673,
+            0.07698221467016789,
+            0.05230643544415856,
+            0.050434475534417655,
+            0.039695124256979214,
+            0.035652003700980976,
+            0.025981113056509235,
+            0.023599314723121986,
+            0.02583221858018514,
+            0.019920724280150643,
+            0.017394332700035767,
+            0.012524867883782261,
+            0.021774971944869458,
+            0.01983590225413553,
+            0.014314793932778335
+          ],
+          "val_loss": [
+            0.8391689658164978,
+            0.6907071471214294,
+            0.49270448088645935,
+            0.4387514293193817,
+            0.4152011275291443,
+            0.44408532977104187,
+            0.578696608543396,
+            0.417772501707077,
+            0.4092296063899994,
+            0.3790832757949829,
+            0.4952757954597473,
+            0.42077112197875977,
+            0.35224127769470215,
+            0.37201666831970215,
+            0.5648038387298584,
+            0.4180501401424408,
+            0.41540253162384033,
+            0.4234311282634735,
+            0.4330635368824005,
+            0.433473140001297
+          ],
+          "val_acc": [
+            0.6271186440677966,
+            0.7627118644067796,
+            0.847457627118644,
+            0.8305084745762712,
+            0.847457627118644,
+            0.7796610169491526,
+            0.6949152542372882,
+            0.7796610169491526,
+            0.847457627118644,
+            0.8135593220338984,
+            0.7796610169491526,
+            0.8135593220338984,
+            0.847457627118644,
+            0.8305084745762712,
+            0.7457627118644068,
+            0.847457627118644,
+            0.7796610169491526,
+            0.847457627118644,
+            0.8305084745762712,
+            0.8305084745762712
+          ],
+          "val_f1": [
+            0.53938185443669,
+            0.7782218992248061,
+            0.8646276595744682,
+            0.8563812442937262,
+            0.8635835095137421,
+            0.809593023255814,
+            0.7447916666666666,
+            0.8037437948152234,
+            0.8610576923076922,
+            0.837820512820513,
+            0.8178839957035446,
+            0.8337059620596206,
+            0.8532119476268413,
+            0.8404605263157895,
+            0.7941176470588236,
+            0.8561046511627907,
+            0.8037437948152234,
+            0.8561046511627907,
+            0.8456521739130435,
+            0.8456521739130435
+          ]
+        }
+      },
+      "ablations": {
+        "input size 112px (ResNet18 frozen + LR)": 0.5763,
+        "input size 168px (ResNet18 frozen + LR)": 0.5254,
+        "input size 224px (ResNet18 frozen + LR)": 0.5085,
+        "input size 320px (ResNet18 frozen + LR)": 0.6102,
+        "ConvNeXt-tiny fine-tuned: loss=ce, augmentation=strong": 0.6271,
+        "ConvNeXt-tiny fine-tuned: loss=wce, augmentation=strong": 0.6102,
+        "ConvNeXt-tiny fine-tuned: loss=ordinal, augmentation=strong": 0.6102,
+        "ConvNeXt-tiny fine-tuned: loss=ce, augmentation=none": 0.6102
+      },
+      "figures": [
+        "img_t2_accuracy.png",
+        "img_t2_gain.png",
+        "img_t2_acc_vs_f1.png",
+        "img_t2_loss_curves.png",
+        "img_t2_confusion.png",
+        "img_t2_per_class_f1.png",
+        "img_t2_calibration.png",
+        "img_t2_cost_vs_accuracy.png",
+        "img_t2_hybrid.png",
+        "img_t2_ablations.png",
+        "img_t2_ordinal_score.png"
+      ],
+      "best_local_model": "ConvNeXt-tiny fine-tuned"
+    }
+  }
+}

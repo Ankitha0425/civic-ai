@@ -1,0 +1,3 @@
+ERROR: Could not install packages due to an OSError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Desktop\\civic -v3\\civicmind-platform\\ml\\.venv\\Lib\\site-packages\\sklearn\\ensemble\\_bootstrap.py'
+Check the permissions.
+

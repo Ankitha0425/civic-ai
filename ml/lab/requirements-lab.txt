@@ -1,0 +1,25 @@
+# Install torch + torchvision FIRST, matched to the machine's CUDA (https://pytorch.org/get-started/locally/), e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# Then:  pip install -r lab/requirements-lab.txt
+transformers>=4.50
+accelerate>=1.0
+peft>=0.12
+sentencepiece
+protobuf
+tiktoken
+scikit-learn>=1.5
+pandas
+numpy
+scipy
+pillow
+matplotlib
+httpx
+joblib
+shapely
+pydantic
+lightgbm
+xgboost
+catboost
+lifelines
+# only for small GPUs (--lora-4bit); skip if the GPU has >= 24 GB
+# bitsandbytes

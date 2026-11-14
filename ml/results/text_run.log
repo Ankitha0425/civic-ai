@@ -1,0 +1,19 @@
+label-leak filter removed 31 of 797 rows from 'other'/'unclear'
+total 766 | train 296 val 99 test_iid 99 test_ood(code-mixed) 272
+  tfidf_word_lr  iid acc 0.9697 | ood acc 0.9301
+  tfidf_char_lr  iid acc 0.9899 | ood acc 0.9743
+zero-shot LLM on 470 texts (0 cached)
+  llm 40/470
+  llm 80/470
+  llm 120/470
+  llm 160/470
+  llm 200/470
+  llm 240/470
+  llm 280/470
+  llm 320/470
+  llm 360/470
+  llm 400/470
+  llm 440/470
+  llm_zero_shot  iid acc 0.9697 | ood acc 0.9706
+  hybrid(tfidf_char_lr, tau=0.3) iid acc 1.0 (LLM 4%) | ood acc 0.9963 (LLM 7%)
+wrote C:\Desktop\civic -v3\civicmind-platform\ml\results\text_results.json

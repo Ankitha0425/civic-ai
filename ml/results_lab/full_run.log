@@ -1,0 +1,1264 @@
+
+================ environment ================
+python 3.12.3 | Windows-11-10.0.26300-SP0
+  torch         2.11.0+cu128
+  torchvision   0.26.0+cu128
+  transformers  5.23.0
+  accelerate    1.15.0
+W1114 13:58:34.151000 10756 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+  bitsandbytes  0.50.2
+  sklearn       1.9.1
+  pandas        2.3.3
+  numpy         2.5.4
+  PIL           13.0.0
+  httpx         0.28.1
+  joblib        1.6.0
+name, memory.total [MiB], memory.used [MiB], driver_version
+NVIDIA RTX A4000, 16376 MiB, 677 MiB, 596.71
+
+torch.cuda.is_available(): True
+  gpu0: NVIDIA RTX A4000, 16.0 GB, bf16=True
+suggestion: Qwen/Qwen2.5-VL-7B-Instruct with --load-4bit, or Qwen/Qwen2.5-VL-3B-Instruct
+disk free (GB): 353.1
+
+================ prepare real Bengaluru table ================
+already present
+
+================ open vision-language model fills the LLM caches (images, texts and the few-shot pothole-severity grading; cached items are skipped, a complete cache loads no model) ================
+W1114 13:58:42.095000 33220 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1114 13:58:44.299000 33220 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:01<14:35,  1.20s/it]Loading weights:   0%|          | 2/729 [00:02<13:52,  1.14s/it]Loading weights:   1%|          | 4/729 [00:02<05:41,  2.12it/s]Loading weights:   1%|          | 5/729 [00:02<04:19,  2.78it/s]Loading weights:   1%|          | 6/729 [00:02<03:23,  3.56it/s]Loading weights:   2%|▏         | 16/729 [00:02<00:46, 15.49it/s]Loading weights:   3%|▎         | 19/729 [00:03<00:47, 14.96it/s]Loading weights:   4%|▍         | 28/729 [00:03<00:28, 24.43it/s]Loading weights:   4%|▍         | 32/729 [00:03<00:31, 22.21it/s]Loading weights:   5%|▌         | 40/729 [00:03<00:24, 28.07it/s]Loading weights:   6%|▌         | 44/729 [00:03<00:30, 22.82it/s]Loading weights:   7%|▋         | 52/729 [00:04<00:23, 28.43it/s]Loading weights:   8%|▊         | 56/729 [00:04<00:28, 23.84it/s]Loading weights:   9%|▉         | 64/729 [00:04<00:23, 28.63it/s]Loading weights:   9%|▉         | 68/729 [00:04<00:27, 24.29it/s]Loading weights:  10%|█         | 76/729 [00:04<00:22, 29.17it/s]Loading weights:  11%|█         | 80/729 [00:05<00:27, 23.81it/s]Loading weights:  12%|█▏        | 88/729 [00:05<00:22, 28.47it/s]Loading weights:  13%|█▎        | 92/729 [00:05<00:26, 23.62it/s]Loading weights:  14%|█▎        | 100/729 [00:05<00:22, 28.22it/s]Loading weights:  14%|█▍        | 104/729 [00:06<00:26, 23.91it/s]Loading weights:  15%|█▌        | 112/729 [00:06<00:21, 28.34it/s]Loading weights:  16%|█▌        | 116/729 [00:06<00:26, 23.35it/s]Loading weights:  17%|█▋        | 124/729 [00:06<00:22, 27.47it/s]Loading weights:  17%|█▋        | 127/729 [00:07<00:27, 21.53it/s]Loading weights:  19%|█▊        | 136/729 [00:07<00:21, 27.16it/s]Loading weights:  19%|█▉        | 139/729 [00:07<00:27, 21.30it/s]Loading weights:  20%|██        | 148/729 [00:07<00:21, 27.06it/s]Loading weights:  21%|██        | 151/729 [00:08<00:26, 21.56it/s]Loading weights:  22%|██▏       | 160/729 [00:08<00:21, 26.44it/s]Loading weights:  22%|██▏       | 163/729 [00:08<00:27, 20.91it/s]Loading weights:  24%|██▎       | 172/729 [00:08<00:20, 26.67it/s]Loading weights:  24%|██▍       | 175/729 [00:09<00:26, 21.23it/s]Loading weights:  25%|██▌       | 184/729 [00:09<00:20, 26.78it/s]Loading weights:  26%|██▌       | 187/729 [00:09<00:25, 21.36it/s]Loading weights:  27%|██▋       | 196/729 [00:09<00:19, 27.11it/s]Loading weights:  27%|██▋       | 199/729 [00:10<00:24, 21.78it/s]Loading weights:  29%|██▊       | 208/729 [00:10<00:19, 26.48it/s]Loading weights:  29%|██▉       | 211/729 [00:10<00:25, 20.44it/s]Loading weights:  30%|███       | 220/729 [00:10<00:19, 26.05it/s]Loading weights:  31%|███       | 223/729 [00:11<00:24, 20.62it/s]Loading weights:  32%|███▏      | 232/729 [00:11<00:19, 25.88it/s]Loading weights:  32%|███▏      | 235/729 [00:11<00:23, 20.76it/s]Loading weights:  33%|███▎      | 244/729 [00:11<00:18, 26.24it/s]Loading weights:  34%|███▍      | 247/729 [00:12<00:23, 20.78it/s]Loading weights:  35%|███▌      | 256/729 [00:12<00:19, 24.76it/s]Loading weights:  36%|███▌      | 259/729 [00:12<00:25, 18.45it/s]Loading weights:  37%|███▋      | 268/729 [00:13<00:19, 23.79it/s]Loading weights:  37%|███▋      | 271/729 [00:13<00:23, 19.79it/s]Loading weights:  38%|███▊      | 280/729 [00:13<00:17, 25.64it/s]Loading weights:  39%|███▉      | 283/729 [00:13<00:21, 20.72it/s]Loading weights:  40%|████      | 292/729 [00:14<00:16, 26.29it/s]Loading weights:  40%|████      | 295/729 [00:14<00:20, 21.08it/s]Loading weights:  42%|████▏     | 304/729 [00:14<00:15, 26.87it/s]Loading weights:  42%|████▏     | 307/729 [00:14<00:20, 20.36it/s]Loading weights:  43%|████▎     | 316/729 [00:15<00:16, 25.79it/s]Loading weights:  44%|████▍     | 319/729 [00:15<00:19, 20.85it/s]Loading weights:  45%|████▍     | 328/729 [00:15<00:15, 26.60it/s]Loading weights:  45%|████▌     | 331/729 [00:15<00:18, 21.16it/s]Loading weights:  48%|████▊     | 349/729 [00:15<00:08, 43.68it/s]Loading weights:  52%|█████▏    | 377/729 [00:16<00:04, 83.52it/s]Loading weights:  55%|█████▌    | 403/729 [00:16<00:02, 116.63it/s]Loading weights:  59%|█████▉    | 429/729 [00:16<00:02, 147.12it/s]Loading weights:  62%|██████▏   | 455/729 [00:16<00:01, 172.06it/s]Loading weights:  66%|██████▌   | 481/729 [00:16<00:01, 191.71it/s]Loading weights:  70%|███████   | 511/729 [00:16<00:01, 212.82it/s]Loading weights:  74%|███████▎  | 537/729 [00:16<00:00, 221.10it/s]Loading weights:  77%|███████▋  | 561/729 [00:16<00:00, 209.25it/s]Loading weights:  80%|████████  | 584/729 [00:16<00:00, 201.57it/s]Loading weights:  83%|████████▎ | 606/729 [00:17<00:00, 197.10it/s]Loading weights:  86%|████████▋ | 629/729 [00:17<00:00, 204.06it/s]Loading weights:  90%|████████▉ | 655/729 [00:17<00:00, 216.51it/s]Loading weights:  93%|█████████▎| 681/729 [00:17<00:00, 227.56it/s]Loading weights:  97%|█████████▋| 707/729 [00:17<00:00, 236.04it/s]Loading weights: 100%|██████████| 729/729 [00:17<00:00, 41.32it/s] 
+  images 240/657
+C:\Users\Dell\Desktop\civicmind-gpu-bundle-v3\ml\.venv\Lib\site-packages\bitsandbytes\backends\cuda\ops.py:957: UserWarning: inner dimension (3420) is not aligned for fast kernel with blocksize=64, falling back to slower implementation.
+  warn(
+  images 250/657
+  images 260/657
+  images 270/657
+  images 280/657
+  images 290/657
+  images 300/657
+  images 310/657
+  images 320/657
+  images 330/657
+  images 340/657
+  images 350/657
+  images 360/657
+  images 370/657
+  images 380/657
+  images 390/657
+  images 400/657
+  images 410/657
+  images 420/657
+  images 430/657
+  images 440/657
+  images 450/657
+  images 460/657
+  images 470/657
+  images 480/657
+  images 490/657
+  images 500/657
+  images 510/657
+  images 520/657
+  images 530/657
+  images 540/657
+  images 550/657
+  images 560/657
+  images 570/657
+  images 580/657
+  images 590/657
+  images 600/657
+  images 610/657
+  images 620/657
+  images 630/657
+  images 640/657
+  images 650/657
+  images 657/657
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:01<15:46,  1.30s/it]Loading weights:   0%|          | 2/729 [00:02<14:30,  1.20s/it]Loading weights:   1%|          | 4/729 [00:02<05:50,  2.07it/s]Loading weights:   1%|          | 5/729 [00:02<04:26,  2.71it/s]Loading weights:   1%|          | 6/729 [00:02<03:30,  3.43it/s]Loading weights:   2%|▏         | 16/729 [00:02<00:48, 14.83it/s]Loading weights:   3%|▎         | 19/729 [00:03<00:49, 14.21it/s]Loading weights:   4%|▍         | 28/729 [00:03<00:30, 23.01it/s]Loading weights:   4%|▍         | 32/729 [00:03<00:33, 20.96it/s]Loading weights:   5%|▌         | 40/729 [00:03<00:26, 26.37it/s]Loading weights:   6%|▌         | 44/729 [00:04<00:30, 22.16it/s]Loading weights:   7%|▋         | 52/729 [00:04<00:24, 27.41it/s]Loading weights:   8%|▊         | 56/729 [00:04<00:29, 22.78it/s]Loading weights:   9%|▉         | 64/729 [00:04<00:24, 27.12it/s]Loading weights:   9%|▉         | 67/729 [00:05<00:30, 21.56it/s]Loading weights:  10%|█         | 76/729 [00:05<00:23, 27.37it/s]Loading weights:  11%|█         | 79/729 [00:05<00:30, 21.65it/s]Loading weights:  12%|█▏        | 88/729 [00:05<00:23, 27.65it/s]Loading weights:  13%|█▎        | 92/729 [00:05<00:27, 22.94it/s]Loading weights:  14%|█▎        | 100/729 [00:06<00:23, 26.88it/s]Loading weights:  14%|█▍        | 103/729 [00:06<00:29, 21.48it/s]Loading weights:  15%|█▌        | 112/729 [00:06<00:24, 25.50it/s]Loading weights:  16%|█▌        | 115/729 [00:07<00:30, 20.08it/s]Loading weights:  17%|█▋        | 124/729 [00:07<00:23, 25.79it/s]Loading weights:  17%|█▋        | 127/729 [00:07<00:28, 20.89it/s]Loading weights:  19%|█▊        | 136/729 [00:07<00:22, 26.69it/s]Loading weights:  19%|█▉        | 139/729 [00:08<00:27, 21.42it/s]Loading weights:  20%|██        | 148/729 [00:08<00:21, 27.02it/s]Loading weights:  21%|██        | 151/729 [00:08<00:26, 21.57it/s]Loading weights:  22%|██▏       | 160/729 [00:08<00:21, 26.50it/s]Loading weights:  22%|██▏       | 163/729 [00:09<00:28, 19.57it/s]Loading weights:  24%|██▎       | 172/729 [00:09<00:22, 25.22it/s]Loading weights:  24%|██▍       | 175/729 [00:09<00:26, 20.54it/s]Loading weights:  25%|██▌       | 184/729 [00:09<00:20, 26.46it/s]Loading weights:  26%|██▌       | 187/729 [00:10<00:25, 21.37it/s]Loading weights:  27%|██▋       | 196/729 [00:10<00:19, 27.06it/s]Loading weights:  27%|██▋       | 199/729 [00:10<00:24, 21.65it/s]Loading weights:  29%|██▊       | 208/729 [00:10<00:18, 27.49it/s]Loading weights:  29%|██▉       | 212/729 [00:11<00:23, 21.58it/s]Loading weights:  30%|███       | 220/729 [00:11<00:21, 23.96it/s]Loading weights:  31%|███       | 223/729 [00:11<00:25, 19.52it/s]Loading weights:  32%|███▏      | 232/729 [00:11<00:19, 25.41it/s]Loading weights:  32%|███▏      | 235/729 [00:12<00:23, 20.62it/s]Loading weights:  33%|███▎      | 244/729 [00:12<00:18, 26.18it/s]Loading weights:  34%|███▍      | 247/729 [00:12<00:22, 21.01it/s]Loading weights:  35%|███▌      | 256/729 [00:12<00:17, 26.37it/s]Loading weights:  36%|███▌      | 259/729 [00:13<00:22, 21.31it/s]Loading weights:  37%|███▋      | 268/729 [00:13<00:18, 25.54it/s]Loading weights:  37%|███▋      | 271/729 [00:13<00:24, 19.01it/s]Loading weights:  38%|███▊      | 280/729 [00:13<00:18, 24.25it/s]Loading weights:  39%|███▉      | 283/729 [00:14<00:22, 20.02it/s]Loading weights:  40%|████      | 292/729 [00:14<00:16, 25.72it/s]Loading weights:  40%|████      | 295/729 [00:14<00:20, 20.87it/s]Loading weights:  42%|████▏     | 304/729 [00:14<00:15, 26.68it/s]Loading weights:  42%|████▏     | 307/729 [00:15<00:19, 21.44it/s]Loading weights:  43%|████▎     | 316/729 [00:15<00:15, 27.03it/s]Loading weights:  44%|████▍     | 319/729 [00:15<00:19, 20.51it/s]Loading weights:  45%|████▍     | 328/729 [00:16<00:15, 25.37it/s]Loading weights:  45%|████▌     | 331/729 [00:16<00:19, 20.86it/s]Loading weights:  48%|████▊     | 349/729 [00:16<00:08, 43.16it/s]Loading weights:  52%|█████▏    | 381/729 [00:16<00:03, 88.17it/s]Loading weights:  56%|█████▌    | 409/729 [00:16<00:02, 123.19it/s]Loading weights:  60%|██████    | 439/729 [00:16<00:01, 158.19it/s]Loading weights:  64%|██████▍   | 465/729 [00:16<00:01, 180.71it/s]Loading weights:  67%|██████▋   | 489/729 [00:16<00:01, 192.07it/s]Loading weights:  70%|███████   | 513/729 [00:17<00:01, 202.03it/s]Loading weights:  74%|███████▎  | 537/729 [00:17<00:00, 209.65it/s]Loading weights:  77%|███████▋  | 561/729 [00:17<00:00, 214.04it/s]Loading weights:  80%|████████  | 584/729 [00:17<00:00, 217.77it/s]Loading weights:  84%|████████▎ | 609/729 [00:17<00:00, 224.16it/s]Loading weights:  87%|████████▋ | 635/729 [00:17<00:00, 231.82it/s]Loading weights:  91%|█████████ | 661/729 [00:17<00:00, 235.36it/s]Loading weights:  94%|█████████▍| 685/729 [00:17<00:00, 225.29it/s]Loading weights:  97%|█████████▋| 708/729 [00:17<00:00, 212.65it/s]Loading weights: 100%|██████████| 729/729 [00:18<00:00, 40.22it/s] 
+  severity few-shot 10/118
+  severity few-shot 20/118
+  severity few-shot 30/118
+  severity few-shot 40/118
+  severity few-shot 50/118
+  severity few-shot 60/118
+  severity few-shot 70/118
+  severity few-shot 80/118
+  severity few-shot 90/118
+  severity few-shot 100/118
+  severity few-shot 110/118
+  severity few-shot 118/118
+done -> C:\Users\Dell\Desktop\civicmind-gpu-bundle-v3\ml\results_lab {'seed': 42, 'backend': 'hf', 'torch': '2.11.0+cu128', 'gpu': 'NVIDIA RTX A4000', 'gpu_mem_gb': 16.0, 'image_model': 'Qwen/Qwen2.5-VL-7B-Instruct', 'image_short_side': 512, 'image_wall_s': 915.0, 'fewshot_examples': [('severe', 'hf/Arpitraj01__Pothole_classification/datasets/train/severe/IMG_0911.jpeg'), ('severe', 'hf/Arpitraj01__Pothole_classification/datasets/train/severe/IMG_1040.jpeg'), ('medium', 'hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_1080.jpeg'), ('low', 'hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0993.jpeg'), ('medium', 'hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_0842.jpeg'), ('low', 'hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0992.jpeg'), ('none', 'hf/Arpitraj01__Pothole_classification/datasets/train/none/IMG_1249.jpeg'), ('none', 'hf/Arpitraj01__Pothole_classification/datasets/val/none/IMG_1283.jpeg')], 'fewshot_wall_s': 314.3}
+
+================ text suite ================
+text suite on NVIDIA RTX A4000 | train 296 val 99 in-style test 99 code-mixed test 272
+
+== Stage A: classic ML on TF-IDF ==
+  word | logreg                          iid 0.970 | code-mixed 0.930 | F1(ood) 0.928
+  word | ridge (linear regression on one-hot) iid 0.970 | code-mixed 0.938 | F1(ood) 0.936
+  word | linear SVM                      iid 0.970 | code-mixed 0.934 | F1(ood) 0.933
+  word | complement NB                   iid 0.970 | code-mixed 0.963 | F1(ood) 0.963
+  word | SGD (log loss)                  iid 0.970 | code-mixed 0.934 | F1(ood) 0.932
+  word | random forest                   iid 0.889 | code-mixed 0.860 | F1(ood) 0.857
+  char | logreg                          iid 0.990 | code-mixed 0.974 | F1(ood) 0.973
+  char | ridge (linear regression on one-hot) iid 1.000 | code-mixed 0.989 | F1(ood) 0.988
+  char | linear SVM                      iid 1.000 | code-mixed 0.974 | F1(ood) 0.973
+  char | complement NB                   iid 0.990 | code-mixed 0.963 | F1(ood) 0.961
+  char | SGD (log loss)                  iid 0.990 | code-mixed 0.974 | F1(ood) 0.973
+  learning curves ...
+  SGD epoch curve ...
+
+== Stage B: frozen sentence embeddings + logistic regression ==
+W1114 14:19:30.356000 32820 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 39/199 [00:00<00:00, 368.01it/s]Loading weights:  44%|████▍     | 88/199 [00:00<00:00, 423.64it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 892.76it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  19%|█▊        | 37/199 [00:00<00:00, 361.31it/s]Loading weights:  41%|████      | 81/199 [00:00<00:00, 395.45it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 945.45it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 47/199 [00:00<00:00, 468.03it/s]Loading weights:  47%|████▋     | 94/199 [00:00<00:00, 444.30it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 905.59it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 47/199 [00:00<00:00, 438.98it/s]Loading weights:  48%|████▊     | 96/199 [00:00<00:00, 463.57it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 930.82it/s]
+  LaBSE embeddings + logreg              iid 0.980 | code-mixed 0.757 | F1(ood) 0.750
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  21%|██        | 41/199 [00:00<00:00, 392.24it/s]Loading weights:  41%|████      | 81/199 [00:00<00:00, 358.12it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 882.00it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 55/199 [00:00<00:00, 540.67it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1007.28it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 54/199 [00:00<00:00, 516.53it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1074.12it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 39/199 [00:00<00:00, 387.59it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1075.29it/s]
+  multilingual-E5 embeddings + logreg    iid 0.970 | code-mixed 0.938 | F1(ood) 0.930
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3718.40it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3618.77it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3638.68it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3659.45it/s]
+  MiniLM-multilingual embeddings + logreg iid 0.960 | code-mixed 0.919 | F1(ood) 0.915
+
+== Stage C: fine-tuned transformers ==
+W1114 14:20:12.080000 32820 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 68/100 [00:00<00:00, 674.07it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 991.28it/s]
+[transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert-base-multilingual-cased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+classifier.weight       | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [distilbert-base-multilingual-cased seed0] epoch 1/20 train 1.946 val 1.898 acc 0.303
+    [distilbert-base-multilingual-cased seed0] epoch 2/20 train 1.781 val 1.534 acc 0.596
+    [distilbert-base-multilingual-cased seed0] epoch 3/20 train 1.253 val 0.896 acc 0.869
+    [distilbert-base-multilingual-cased seed0] epoch 4/20 train 0.601 val 0.321 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 5/20 train 0.215 val 0.140 acc 0.970
+    [distilbert-base-multilingual-cased seed0] epoch 6/20 train 0.087 val 0.066 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 7/20 train 0.031 val 0.034 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 8/20 train 0.016 val 0.031 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 9/20 train 0.011 val 0.028 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 10/20 train 0.009 val 0.029 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 11/20 train 0.007 val 0.027 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 12/20 train 0.006 val 0.027 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 13/20 train 0.006 val 0.025 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 14/20 train 0.005 val 0.024 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 15/20 train 0.005 val 0.024 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 16/20 train 0.005 val 0.025 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 17/20 train 0.004 val 0.026 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 18/20 train 0.004 val 0.026 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 19/20 train 0.004 val 0.026 acc 0.990
+    [distilbert-base-multilingual-cased seed0] epoch 20/20 train 0.004 val 0.026 acc 0.990
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 1023.03it/s]
+[transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert-base-multilingual-cased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+classifier.weight       | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [distilbert-base-multilingual-cased seed1] epoch 1/20 train 1.941 val 1.901 acc 0.182
+    [distilbert-base-multilingual-cased seed1] epoch 2/20 train 1.791 val 1.573 acc 0.606
+    [distilbert-base-multilingual-cased seed1] epoch 3/20 train 1.295 val 0.945 acc 0.838
+    [distilbert-base-multilingual-cased seed1] epoch 4/20 train 0.610 val 0.399 acc 0.949
+    [distilbert-base-multilingual-cased seed1] epoch 5/20 train 0.223 val 0.187 acc 0.929
+    [distilbert-base-multilingual-cased seed1] epoch 6/20 train 0.094 val 0.112 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 7/20 train 0.031 val 0.074 acc 0.970
+    [distilbert-base-multilingual-cased seed1] epoch 8/20 train 0.016 val 0.038 acc 0.990
+    [distilbert-base-multilingual-cased seed1] epoch 9/20 train 0.011 val 0.055 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 10/20 train 0.009 val 0.051 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 11/20 train 0.007 val 0.048 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 12/20 train 0.006 val 0.044 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 13/20 train 0.006 val 0.042 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 14/20 train 0.005 val 0.043 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 15/20 train 0.005 val 0.042 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 16/20 train 0.004 val 0.044 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 17/20 train 0.004 val 0.043 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 18/20 train 0.004 val 0.042 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 19/20 train 0.004 val 0.041 acc 0.980
+    [distilbert-base-multilingual-cased seed1] epoch 20/20 train 0.004 val 0.042 acc 0.980
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 1222.90it/s]
+[transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert-base-multilingual-cased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+classifier.weight       | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [distilbert-base-multilingual-cased seed2] epoch 1/20 train 1.939 val 1.893 acc 0.253
+    [distilbert-base-multilingual-cased seed2] epoch 2/20 train 1.780 val 1.552 acc 0.525
+    [distilbert-base-multilingual-cased seed2] epoch 3/20 train 1.255 val 0.883 acc 0.848
+    [distilbert-base-multilingual-cased seed2] epoch 4/20 train 0.567 val 0.302 acc 0.970
+    [distilbert-base-multilingual-cased seed2] epoch 5/20 train 0.170 val 0.147 acc 0.980
+    [distilbert-base-multilingual-cased seed2] epoch 6/20 train 0.091 val 0.078 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 7/20 train 0.031 val 0.064 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 8/20 train 0.016 val 0.100 acc 0.980
+    [distilbert-base-multilingual-cased seed2] epoch 9/20 train 0.011 val 0.076 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 10/20 train 0.008 val 0.074 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 11/20 train 0.007 val 0.073 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 12/20 train 0.006 val 0.070 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 13/20 train 0.005 val 0.068 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 14/20 train 0.005 val 0.067 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 15/20 train 0.004 val 0.067 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 16/20 train 0.004 val 0.066 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 17/20 train 0.004 val 0.066 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 18/20 train 0.004 val 0.066 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 19/20 train 0.004 val 0.066 acc 0.990
+    [distilbert-base-multilingual-cased seed2] epoch 20/20 train 0.004 val 0.065 acc 0.990
+  DistilBERT-multilingual (fine-tuned)   iid 0.980 | code-mixed 0.629 | F1(ood) 0.634
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 44/197 [00:00<00:00, 438.75it/s]Loading weights:  45%|████▍     | 88/197 [00:00<00:00, 408.56it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 855.88it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.bias                | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [xlm-roberta-base seed0] epoch 1/20 train 1.956 val 1.946 acc 0.162
+    [xlm-roberta-base seed0] epoch 2/20 train 1.925 val 1.762 acc 0.404
+    [xlm-roberta-base seed0] epoch 3/20 train 1.629 val 1.095 acc 0.727
+    [xlm-roberta-base seed0] epoch 4/20 train 1.047 val 0.563 acc 0.869
+    [xlm-roberta-base seed0] epoch 5/20 train 0.496 val 0.279 acc 0.960
+    [xlm-roberta-base seed0] epoch 6/20 train 0.307 val 0.148 acc 0.970
+    [xlm-roberta-base seed0] epoch 7/20 train 0.163 val 0.100 acc 0.980
+    [xlm-roberta-base seed0] epoch 8/20 train 0.065 val 0.092 acc 0.980
+    [xlm-roberta-base seed0] epoch 9/20 train 0.032 val 0.040 acc 0.980
+    [xlm-roberta-base seed0] epoch 10/20 train 0.035 val 0.073 acc 0.970
+    [xlm-roberta-base seed0] epoch 11/20 train 0.010 val 0.097 acc 0.970
+    [xlm-roberta-base seed0] epoch 12/20 train 0.009 val 0.102 acc 0.970
+    [xlm-roberta-base seed0] epoch 13/20 train 0.007 val 0.103 acc 0.970
+    [xlm-roberta-base seed0] epoch 14/20 train 0.006 val 0.110 acc 0.970
+    [xlm-roberta-base seed0] epoch 15/20 train 0.005 val 0.102 acc 0.980
+    [xlm-roberta-base seed0] epoch 16/20 train 0.005 val 0.100 acc 0.980
+    [xlm-roberta-base seed0] epoch 17/20 train 0.004 val 0.099 acc 0.980
+    [xlm-roberta-base seed0] epoch 18/20 train 0.004 val 0.100 acc 0.980
+    [xlm-roberta-base seed0] epoch 19/20 train 0.005 val 0.101 acc 0.980
+    [xlm-roberta-base seed0] epoch 20/20 train 0.013 val 0.103 acc 0.980
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 67/197 [00:00<00:00, 660.96it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 990.43it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.bias                | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [xlm-roberta-base seed1] epoch 1/20 train 1.950 val 1.939 acc 0.162
+    [xlm-roberta-base seed1] epoch 2/20 train 1.910 val 1.774 acc 0.515
+    [xlm-roberta-base seed1] epoch 3/20 train 1.621 val 1.142 acc 0.768
+    [xlm-roberta-base seed1] epoch 4/20 train 0.983 val 0.524 acc 0.909
+    [xlm-roberta-base seed1] epoch 5/20 train 0.526 val 0.260 acc 0.970
+    [xlm-roberta-base seed1] epoch 6/20 train 0.223 val 0.116 acc 0.980
+    [xlm-roberta-base seed1] epoch 7/20 train 0.105 val 0.046 acc 0.990
+    [xlm-roberta-base seed1] epoch 8/20 train 0.045 val 0.028 acc 0.990
+    [xlm-roberta-base seed1] epoch 9/20 train 0.021 val 0.100 acc 0.970
+    [xlm-roberta-base seed1] epoch 10/20 train 0.013 val 0.005 acc 1.000
+    [xlm-roberta-base seed1] epoch 11/20 train 0.008 val 0.004 acc 1.000
+    [xlm-roberta-base seed1] epoch 12/20 train 0.007 val 0.004 acc 1.000
+    [xlm-roberta-base seed1] epoch 13/20 train 0.006 val 0.004 acc 1.000
+    [xlm-roberta-base seed1] epoch 14/20 train 0.005 val 0.004 acc 1.000
+    [xlm-roberta-base seed1] epoch 15/20 train 0.005 val 0.004 acc 1.000
+    [xlm-roberta-base seed1] epoch 16/20 train 0.004 val 0.004 acc 1.000
+    [xlm-roberta-base seed1] epoch 17/20 train 0.004 val 0.004 acc 1.000
+    [xlm-roberta-base seed1] epoch 18/20 train 0.004 val 0.003 acc 1.000
+    [xlm-roberta-base seed1] epoch 19/20 train 0.004 val 0.003 acc 1.000
+    [xlm-roberta-base seed1] epoch 20/20 train 0.004 val 0.003 acc 1.000
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 50/197 [00:00<00:00, 477.00it/s]Loading weights:  50%|████▉     | 98/197 [00:00<00:00, 478.24it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 951.69it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.bias                | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [xlm-roberta-base seed2] epoch 1/20 train 1.956 val 1.892 acc 0.232
+    [xlm-roberta-base seed2] epoch 2/20 train 1.911 val 1.896 acc 0.202
+    [xlm-roberta-base seed2] epoch 3/20 train 1.713 val 1.265 acc 0.758
+    [xlm-roberta-base seed2] epoch 4/20 train 1.043 val 0.531 acc 0.889
+    [xlm-roberta-base seed2] epoch 5/20 train 0.516 val 0.189 acc 0.990
+    [xlm-roberta-base seed2] epoch 6/20 train 0.204 val 0.088 acc 0.990
+    [xlm-roberta-base seed2] epoch 7/20 train 0.103 val 0.067 acc 0.990
+    [xlm-roberta-base seed2] epoch 8/20 train 0.042 val 0.048 acc 0.990
+    [xlm-roberta-base seed2] epoch 9/20 train 0.020 val 0.030 acc 0.990
+    [xlm-roberta-base seed2] epoch 10/20 train 0.012 val 0.024 acc 0.990
+    [xlm-roberta-base seed2] epoch 11/20 train 0.008 val 0.047 acc 0.980
+    [xlm-roberta-base seed2] epoch 12/20 train 0.007 val 0.006 acc 1.000
+    [xlm-roberta-base seed2] epoch 13/20 train 0.006 val 0.003 acc 1.000
+    [xlm-roberta-base seed2] epoch 14/20 train 0.005 val 0.005 acc 1.000
+    [xlm-roberta-base seed2] epoch 15/20 train 0.005 val 0.005 acc 1.000
+    [xlm-roberta-base seed2] epoch 16/20 train 0.004 val 0.006 acc 1.000
+    [xlm-roberta-base seed2] epoch 17/20 train 0.004 val 0.004 acc 1.000
+    [xlm-roberta-base seed2] epoch 18/20 train 0.004 val 0.003 acc 1.000
+    [xlm-roberta-base seed2] epoch 19/20 train 0.004 val 0.003 acc 1.000
+    [xlm-roberta-base seed2] epoch 20/20 train 0.004 val 0.003 acc 1.000
+  XLM-R base (fine-tuned)                iid 0.980 | code-mixed 0.978 | F1(ood) 0.977
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 49644.11it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/muril-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [muril-base-cased seed0] epoch 1/20 train 1.945 val 1.945 acc 0.162
+    [muril-base-cased seed0] epoch 2/20 train 1.944 val 1.940 acc 0.384
+    [muril-base-cased seed0] epoch 3/20 train 1.929 val 1.906 acc 0.667
+    [muril-base-cased seed0] epoch 4/20 train 1.885 val 1.846 acc 0.747
+    [muril-base-cased seed0] epoch 5/20 train 1.824 val 1.784 acc 0.859
+    [muril-base-cased seed0] epoch 6/20 train 1.765 val 1.722 acc 0.929
+    [muril-base-cased seed0] epoch 7/20 train 1.708 val 1.665 acc 0.980
+    [muril-base-cased seed0] epoch 8/20 train 1.651 val 1.611 acc 0.980
+    [muril-base-cased seed0] epoch 9/20 train 1.601 val 1.562 acc 0.970
+    [muril-base-cased seed0] epoch 10/20 train 1.552 val 1.512 acc 0.990
+    [muril-base-cased seed0] epoch 11/20 train 1.505 val 1.467 acc 1.000
+    [muril-base-cased seed0] epoch 12/20 train 1.465 val 1.426 acc 1.000
+    [muril-base-cased seed0] epoch 13/20 train 1.429 val 1.391 acc 0.990
+    [muril-base-cased seed0] epoch 14/20 train 1.393 val 1.360 acc 0.990
+    [muril-base-cased seed0] epoch 15/20 train 1.368 val 1.336 acc 1.000
+    [muril-base-cased seed0] epoch 16/20 train 1.345 val 1.315 acc 1.000
+    [muril-base-cased seed0] epoch 17/20 train 1.325 val 1.299 acc 1.000
+    [muril-base-cased seed0] epoch 18/20 train 1.313 val 1.288 acc 1.000
+    [muril-base-cased seed0] epoch 19/20 train 1.303 val 1.281 acc 1.000
+    [muril-base-cased seed0] epoch 20/20 train 1.299 val 1.279 acc 0.990
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 42735.47it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/muril-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [muril-base-cased seed1] epoch 1/20 train 1.946 val 1.945 acc 0.152
+    [muril-base-cased seed1] epoch 2/20 train 1.944 val 1.942 acc 0.152
+    [muril-base-cased seed1] epoch 3/20 train 1.936 val 1.923 acc 0.202
+    [muril-base-cased seed1] epoch 4/20 train 1.910 val 1.887 acc 0.586
+    [muril-base-cased seed1] epoch 5/20 train 1.865 val 1.828 acc 0.828
+    [muril-base-cased seed1] epoch 6/20 train 1.801 val 1.758 acc 0.919
+    [muril-base-cased seed1] epoch 7/20 train 1.740 val 1.700 acc 0.960
+    [muril-base-cased seed1] epoch 8/20 train 1.684 val 1.643 acc 0.990
+    [muril-base-cased seed1] epoch 9/20 train 1.629 val 1.590 acc 0.990
+    [muril-base-cased seed1] epoch 10/20 train 1.580 val 1.542 acc 0.970
+    [muril-base-cased seed1] epoch 11/20 train 1.534 val 1.496 acc 0.990
+    [muril-base-cased seed1] epoch 12/20 train 1.490 val 1.455 acc 1.000
+    [muril-base-cased seed1] epoch 13/20 train 1.453 val 1.420 acc 0.980
+    [muril-base-cased seed1] epoch 14/20 train 1.420 val 1.388 acc 0.990
+    [muril-base-cased seed1] epoch 15/20 train 1.391 val 1.363 acc 1.000
+    [muril-base-cased seed1] epoch 16/20 train 1.369 val 1.341 acc 1.000
+    [muril-base-cased seed1] epoch 17/20 train 1.352 val 1.326 acc 1.000
+    [muril-base-cased seed1] epoch 18/20 train 1.337 val 1.315 acc 1.000
+    [muril-base-cased seed1] epoch 19/20 train 1.328 val 1.308 acc 1.000
+    [muril-base-cased seed1] epoch 20/20 train 1.323 val 1.306 acc 1.000
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 39795.29it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: google/muril-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [muril-base-cased seed2] epoch 1/20 train 1.946 val 1.945 acc 0.162
+    [muril-base-cased seed2] epoch 2/20 train 1.944 val 1.942 acc 0.162
+    [muril-base-cased seed2] epoch 3/20 train 1.934 val 1.916 acc 0.465
+    [muril-base-cased seed2] epoch 4/20 train 1.900 val 1.867 acc 0.727
+    [muril-base-cased seed2] epoch 5/20 train 1.843 val 1.797 acc 0.859
+    [muril-base-cased seed2] epoch 6/20 train 1.780 val 1.737 acc 0.960
+    [muril-base-cased seed2] epoch 7/20 train 1.721 val 1.681 acc 0.949
+    [muril-base-cased seed2] epoch 8/20 train 1.668 val 1.626 acc 0.970
+    [muril-base-cased seed2] epoch 9/20 train 1.613 val 1.573 acc 0.990
+    [muril-base-cased seed2] epoch 10/20 train 1.565 val 1.527 acc 0.980
+    [muril-base-cased seed2] epoch 11/20 train 1.517 val 1.479 acc 1.000
+    [muril-base-cased seed2] epoch 12/20 train 1.475 val 1.439 acc 1.000
+    [muril-base-cased seed2] epoch 13/20 train 1.438 val 1.405 acc 0.990
+    [muril-base-cased seed2] epoch 14/20 train 1.406 val 1.373 acc 1.000
+    [muril-base-cased seed2] epoch 15/20 train 1.376 val 1.347 acc 1.000
+    [muril-base-cased seed2] epoch 16/20 train 1.352 val 1.327 acc 1.000
+    [muril-base-cased seed2] epoch 17/20 train 1.337 val 1.311 acc 1.000
+    [muril-base-cased seed2] epoch 18/20 train 1.323 val 1.299 acc 1.000
+    [muril-base-cased seed2] epoch 19/20 train 1.313 val 1.292 acc 1.000
+    [muril-base-cased seed2] epoch 20/20 train 1.309 val 1.290 acc 1.000
+  MuRIL base (fine-tuned)                iid 1.000 | code-mixed 0.945 | F1(ood) 0.943
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 39800.99it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [IndicBERTv2-MLM-only seed0] epoch 1/20 train 1.966 val 1.938 acc 0.121
+    [IndicBERTv2-MLM-only seed0] epoch 2/20 train 1.917 val 1.830 acc 0.424
+    [IndicBERTv2-MLM-only seed0] epoch 3/20 train 1.535 val 1.067 acc 0.778
+    [IndicBERTv2-MLM-only seed0] epoch 4/20 train 0.835 val 0.521 acc 0.960
+    [IndicBERTv2-MLM-only seed0] epoch 5/20 train 0.388 val 0.242 acc 0.960
+    [IndicBERTv2-MLM-only seed0] epoch 6/20 train 0.159 val 0.136 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 7/20 train 0.056 val 0.072 acc 0.970
+    [IndicBERTv2-MLM-only seed0] epoch 8/20 train 0.034 val 0.048 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 9/20 train 0.015 val 0.057 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 10/20 train 0.011 val 0.043 acc 0.970
+    [IndicBERTv2-MLM-only seed0] epoch 11/20 train 0.009 val 0.038 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 12/20 train 0.008 val 0.039 acc 0.970
+    [IndicBERTv2-MLM-only seed0] epoch 13/20 train 0.007 val 0.048 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 14/20 train 0.006 val 0.048 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 15/20 train 0.006 val 0.047 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 16/20 train 0.006 val 0.043 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 17/20 train 0.005 val 0.046 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 18/20 train 0.005 val 0.046 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 19/20 train 0.005 val 0.045 acc 0.980
+    [IndicBERTv2-MLM-only seed0] epoch 20/20 train 0.005 val 0.047 acc 0.980
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 30645.71it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [IndicBERTv2-MLM-only seed1] epoch 1/20 train 1.952 val 1.932 acc 0.212
+    [IndicBERTv2-MLM-only seed1] epoch 2/20 train 1.893 val 1.767 acc 0.364
+    [IndicBERTv2-MLM-only seed1] epoch 3/20 train 1.551 val 1.158 acc 0.838
+    [IndicBERTv2-MLM-only seed1] epoch 4/20 train 0.882 val 0.538 acc 0.929
+    [IndicBERTv2-MLM-only seed1] epoch 5/20 train 0.395 val 0.274 acc 0.960
+    [IndicBERTv2-MLM-only seed1] epoch 6/20 train 0.178 val 0.121 acc 0.980
+    [IndicBERTv2-MLM-only seed1] epoch 7/20 train 0.077 val 0.150 acc 0.960
+    [IndicBERTv2-MLM-only seed1] epoch 8/20 train 0.042 val 0.062 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 9/20 train 0.019 val 0.029 acc 1.000
+    [IndicBERTv2-MLM-only seed1] epoch 10/20 train 0.013 val 0.022 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 11/20 train 0.010 val 0.036 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 12/20 train 0.009 val 0.034 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 13/20 train 0.008 val 0.026 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 14/20 train 0.007 val 0.022 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 15/20 train 0.006 val 0.022 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 16/20 train 0.006 val 0.024 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 17/20 train 0.006 val 0.022 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 18/20 train 0.006 val 0.022 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 19/20 train 0.005 val 0.021 acc 0.990
+    [IndicBERTv2-MLM-only seed1] epoch 20/20 train 0.005 val 0.021 acc 0.990
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 44176.27it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [IndicBERTv2-MLM-only seed2] epoch 1/20 train 1.954 val 1.935 acc 0.182
+    [IndicBERTv2-MLM-only seed2] epoch 2/20 train 1.898 val 1.742 acc 0.394
+    [IndicBERTv2-MLM-only seed2] epoch 3/20 train 1.481 val 1.128 acc 0.788
+    [IndicBERTv2-MLM-only seed2] epoch 4/20 train 0.819 val 0.510 acc 0.939
+    [IndicBERTv2-MLM-only seed2] epoch 5/20 train 0.355 val 0.249 acc 0.970
+    [IndicBERTv2-MLM-only seed2] epoch 6/20 train 0.146 val 0.095 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 7/20 train 0.055 val 0.080 acc 0.980
+    [IndicBERTv2-MLM-only seed2] epoch 8/20 train 0.024 val 0.039 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 9/20 train 0.015 val 0.036 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 10/20 train 0.011 val 0.030 acc 0.980
+    [IndicBERTv2-MLM-only seed2] epoch 11/20 train 0.009 val 0.025 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 12/20 train 0.008 val 0.024 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 13/20 train 0.007 val 0.023 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 14/20 train 0.006 val 0.022 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 15/20 train 0.006 val 0.022 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 16/20 train 0.006 val 0.021 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 17/20 train 0.005 val 0.021 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 18/20 train 0.005 val 0.020 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 19/20 train 0.005 val 0.020 acc 0.990
+    [IndicBERTv2-MLM-only seed2] epoch 20/20 train 0.005 val 0.020 acc 0.990
+  IndicBERT v2 (fine-tuned)              iid 0.990 | code-mixed 0.963 | F1(ood) 0.962
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:10, 18.07it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1121.40it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+mask_predictions.classifier.bias           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED | 
+lm_predictions.lm_head.bias                | UNEXPECTED | 
+mask_predictions.dense.weight              | UNEXPECTED | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight        | UNEXPECTED | 
+mask_predictions.dense.bias                | UNEXPECTED | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED | 
+mask_predictions.classifier.weight         | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+pooler.dense.weight                        | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [mdeberta-v3-base seed0] epoch 1/20 train 1.946 val 1.947 acc 0.091
+    [mdeberta-v3-base seed0] epoch 2/20 train 1.923 val 1.892 acc 0.202
+    [mdeberta-v3-base seed0] epoch 3/20 train 1.883 val 1.810 acc 0.343
+    [mdeberta-v3-base seed0] epoch 4/20 train 1.766 val 1.670 acc 0.596
+    [mdeberta-v3-base seed0] epoch 5/20 train 1.587 val 1.490 acc 0.646
+    [mdeberta-v3-base seed0] epoch 6/20 train 1.399 val 1.258 acc 0.768
+    [mdeberta-v3-base seed0] epoch 7/20 train 1.164 val 1.054 acc 0.818
+    [mdeberta-v3-base seed0] epoch 8/20 train 0.954 val 0.848 acc 0.848
+    [mdeberta-v3-base seed0] epoch 9/20 train 0.759 val 0.646 acc 0.889
+    [mdeberta-v3-base seed0] epoch 10/20 train 0.586 val 0.471 acc 0.960
+    [mdeberta-v3-base seed0] epoch 11/20 train 0.440 val 0.378 acc 0.960
+    [mdeberta-v3-base seed0] epoch 12/20 train 0.328 val 0.285 acc 0.970
+    [mdeberta-v3-base seed0] epoch 13/20 train 0.228 val 0.174 acc 0.990
+    [mdeberta-v3-base seed0] epoch 14/20 train 0.160 val 0.122 acc 0.990
+    [mdeberta-v3-base seed0] epoch 15/20 train 0.111 val 0.084 acc 1.000
+    [mdeberta-v3-base seed0] epoch 16/20 train 0.086 val 0.061 acc 1.000
+    [mdeberta-v3-base seed0] epoch 17/20 train 0.067 val 0.056 acc 1.000
+    [mdeberta-v3-base seed0] epoch 18/20 train 0.057 val 0.051 acc 1.000
+    [mdeberta-v3-base seed0] epoch 19/20 train 0.050 val 0.043 acc 1.000
+    [mdeberta-v3-base seed0] epoch 20/20 train 0.050 val 0.044 acc 1.000
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5497.19it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+mask_predictions.classifier.bias           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED | 
+lm_predictions.lm_head.bias                | UNEXPECTED | 
+mask_predictions.dense.weight              | UNEXPECTED | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight        | UNEXPECTED | 
+mask_predictions.dense.bias                | UNEXPECTED | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED | 
+mask_predictions.classifier.weight         | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+pooler.dense.weight                        | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [mdeberta-v3-base seed1] epoch 1/20 train 1.947 val 1.941 acc 0.212
+    [mdeberta-v3-base seed1] epoch 2/20 train 1.922 val 1.888 acc 0.273
+    [mdeberta-v3-base seed1] epoch 3/20 train 1.867 val 1.781 acc 0.242
+    [mdeberta-v3-base seed1] epoch 4/20 train 1.698 val 1.583 acc 0.556
+    [mdeberta-v3-base seed1] epoch 5/20 train 1.482 val 1.304 acc 0.727
+    [mdeberta-v3-base seed1] epoch 6/20 train 1.200 val 1.052 acc 0.758
+    [mdeberta-v3-base seed1] epoch 7/20 train 0.940 val 0.785 acc 0.859
+    [mdeberta-v3-base seed1] epoch 8/20 train 0.683 val 0.585 acc 0.909
+    [mdeberta-v3-base seed1] epoch 9/20 train 0.488 val 0.384 acc 0.980
+    [mdeberta-v3-base seed1] epoch 10/20 train 0.340 val 0.243 acc 0.980
+    [mdeberta-v3-base seed1] epoch 11/20 train 0.225 val 0.156 acc 0.990
+    [mdeberta-v3-base seed1] epoch 12/20 train 0.146 val 0.099 acc 0.990
+    [mdeberta-v3-base seed1] epoch 13/20 train 0.097 val 0.065 acc 0.990
+    [mdeberta-v3-base seed1] epoch 14/20 train 0.066 val 0.052 acc 0.990
+    [mdeberta-v3-base seed1] epoch 15/20 train 0.051 val 0.040 acc 0.990
+    [mdeberta-v3-base seed1] epoch 16/20 train 0.041 val 0.035 acc 0.990
+    [mdeberta-v3-base seed1] epoch 17/20 train 0.034 val 0.035 acc 0.990
+    [mdeberta-v3-base seed1] epoch 18/20 train 0.031 val 0.032 acc 0.990
+    [mdeberta-v3-base seed1] epoch 19/20 train 0.029 val 0.030 acc 0.990
+    [mdeberta-v3-base seed1] epoch 20/20 train 0.029 val 0.028 acc 0.990
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 5890.92it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/mdeberta-v3-base
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+mask_predictions.classifier.bias           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight    | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias          | UNEXPECTED | 
+lm_predictions.lm_head.bias                | UNEXPECTED | 
+mask_predictions.dense.weight              | UNEXPECTED | 
+mask_predictions.LayerNorm.weight          | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight        | UNEXPECTED | 
+mask_predictions.dense.bias                | UNEXPECTED | 
+mask_predictions.LayerNorm.bias            | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias      | UNEXPECTED | 
+deberta.embeddings.word_embeddings._weight | UNEXPECTED | 
+mask_predictions.classifier.weight         | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+pooler.dense.weight                        | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [mdeberta-v3-base seed2] epoch 1/20 train 1.941 val 1.940 acc 0.162
+    [mdeberta-v3-base seed2] epoch 2/20 train 1.934 val 1.905 acc 0.182
+    [mdeberta-v3-base seed2] epoch 3/20 train 1.874 val 1.791 acc 0.333
+    [mdeberta-v3-base seed2] epoch 4/20 train 1.733 val 1.617 acc 0.424
+    [mdeberta-v3-base seed2] epoch 5/20 train 1.508 val 1.328 acc 0.737
+    [mdeberta-v3-base seed2] epoch 6/20 train 1.231 val 1.008 acc 0.768
+    [mdeberta-v3-base seed2] epoch 7/20 train 0.949 val 0.742 acc 0.909
+    [mdeberta-v3-base seed2] epoch 8/20 train 0.688 val 0.545 acc 0.939
+    [mdeberta-v3-base seed2] epoch 9/20 train 0.486 val 0.376 acc 0.970
+    [mdeberta-v3-base seed2] epoch 10/20 train 0.330 val 0.230 acc 0.980
+    [mdeberta-v3-base seed2] epoch 11/20 train 0.194 val 0.139 acc 0.990
+    [mdeberta-v3-base seed2] epoch 12/20 train 0.120 val 0.096 acc 0.990
+    [mdeberta-v3-base seed2] epoch 13/20 train 0.075 val 0.077 acc 0.990
+    [mdeberta-v3-base seed2] epoch 14/20 train 0.052 val 0.067 acc 0.990
+    [mdeberta-v3-base seed2] epoch 15/20 train 0.042 val 0.053 acc 0.990
+    [mdeberta-v3-base seed2] epoch 16/20 train 0.034 val 0.056 acc 0.990
+    [mdeberta-v3-base seed2] epoch 17/20 train 0.031 val 0.053 acc 0.990
+    [mdeberta-v3-base seed2] epoch 18/20 train 0.027 val 0.051 acc 0.990
+    [mdeberta-v3-base seed2] epoch 19/20 train 0.025 val 0.049 acc 0.990
+    [mdeberta-v3-base seed2] epoch 20/20 train 0.025 val 0.047 acc 0.990
+  mDeBERTa-v3 base (fine-tuned)          iid 0.980 | code-mixed 0.857 | F1(ood) 0.854
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   4%|▍         | 15/338 [00:00<00:02, 113.23it/s]Loading weights:  10%|▉         | 33/338 [00:00<00:02, 130.73it/s]Loading weights:  14%|█▍        | 47/338 [00:00<00:02, 133.40it/s]Loading weights:  18%|█▊        | 61/338 [00:00<00:02, 117.74it/s]Loading weights:  22%|██▏       | 73/338 [00:00<00:03, 88.29it/s] Loading weights:  25%|██▍       | 84/338 [00:00<00:03, 84.59it/s]Loading weights:  30%|███       | 102/338 [00:00<00:02, 106.83it/s]Loading weights:  34%|███▎      | 114/338 [00:01<00:02, 105.80it/s]Loading weights:  38%|███▊      | 127/338 [00:01<00:02, 105.50it/s]Loading weights:  41%|████      | 139/338 [00:01<00:01, 107.53it/s]Loading weights:  45%|████▍     | 151/338 [00:01<00:01, 98.32it/s] Loading weights:  49%|████▉     | 165/338 [00:01<00:01, 103.09it/s]Loading weights:  52%|█████▏    | 176/338 [00:01<00:01, 103.79it/s]Loading weights:  55%|█████▌    | 187/338 [00:01<00:01, 88.84it/s] Loading weights:  58%|█████▊    | 197/338 [00:01<00:01, 87.93it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 170.74it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B-Instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [Qwen2.5-1.5B-Instruct seed0] epoch 1/3 train 3.048 val 0.797 acc 0.768
+    [Qwen2.5-1.5B-Instruct seed0] epoch 2/3 train 0.136 val 0.108 acc 0.970
+    [Qwen2.5-1.5B-Instruct seed0] epoch 3/3 train 0.020 val 0.053 acc 0.980
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/338 [00:00<00:04, 69.59it/s]Loading weights:   5%|▌         | 18/338 [00:00<00:03, 93.08it/s]Loading weights:  11%|█         | 36/338 [00:00<00:02, 131.20it/s]Loading weights:  17%|█▋        | 56/338 [00:00<00:01, 157.76it/s]Loading weights:  24%|██▍       | 81/338 [00:00<00:01, 187.94it/s]Loading weights:  30%|██▉       | 100/338 [00:00<00:01, 162.77it/s]Loading weights:  35%|███▍      | 117/338 [00:00<00:01, 134.15it/s]Loading weights:  39%|███▉      | 132/338 [00:00<00:01, 130.99it/s]Loading weights:  43%|████▎     | 146/338 [00:01<00:01, 130.61it/s]Loading weights:  47%|████▋     | 160/338 [00:01<00:01, 132.19it/s]Loading weights:  52%|█████▏    | 175/338 [00:01<00:01, 136.22it/s]Loading weights:  56%|█████▌    | 189/338 [00:01<00:01, 131.82it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 243.45it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B-Instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [Qwen2.5-1.5B-Instruct seed1] epoch 1/3 train 2.458 val 0.922 acc 0.697
+    [Qwen2.5-1.5B-Instruct seed1] epoch 2/3 train 0.181 val 0.206 acc 0.939
+    [Qwen2.5-1.5B-Instruct seed1] epoch 3/3 train 0.018 val 0.073 acc 0.980
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   6%|▌         | 21/338 [00:00<00:01, 205.98it/s]Loading weights:  12%|█▏        | 42/338 [00:00<00:02, 131.24it/s]Loading weights:  18%|█▊        | 62/338 [00:00<00:01, 153.78it/s]Loading weights:  23%|██▎       | 79/338 [00:00<00:01, 155.56it/s]Loading weights:  28%|██▊       | 96/338 [00:00<00:01, 158.07it/s]Loading weights:  33%|███▎      | 113/338 [00:00<00:01, 137.48it/s]Loading weights:  39%|███▉      | 131/338 [00:00<00:01, 147.81it/s]Loading weights:  43%|████▎     | 147/338 [00:01<00:01, 134.50it/s]Loading weights:  48%|████▊     | 162/338 [00:01<00:01, 135.63it/s]Loading weights:  52%|█████▏    | 177/338 [00:01<00:01, 135.85it/s]Loading weights:  57%|█████▋    | 192/338 [00:01<00:01, 130.04it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 234.63it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B-Instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    [Qwen2.5-1.5B-Instruct seed2] epoch 1/3 train 2.233 val 0.622 acc 0.848
+    [Qwen2.5-1.5B-Instruct seed2] epoch 2/3 train 0.148 val 0.019 acc 1.000
+    [Qwen2.5-1.5B-Instruct seed2] epoch 3/3 train 0.007 val 0.007 acc 1.000
+  LoRA Qwen2.5-1.5B-Instruct (LoRA)      iid 0.990 | code-mixed 0.879 | F1(ood) 0.874
+
+== Stage E: zero-shot LLM (470/470 texts cached) ==
+  LLM zero-shot                          iid 0.869 | code-mixed 0.868 | F1(ood) 0.798
+  hybrid | MiniLM-multilingual embeddings + logreg iid 0.960 (LLM 0%) | code-mixed 0.934 (LLM 2%)
+  hybrid | MuRIL base (fine-tuned)          iid 0.869 (LLM 100%) | code-mixed 0.868 (LLM 100%)
+  hybrid | mDeBERTa-v3 base (fine-tuned)    iid 0.980 (LLM 0%) | code-mixed 0.860 (LLM 0%)
+  hybrid | word | complement NB             iid 0.970 (LLM 4%) | code-mixed 0.967 (LLM 11%)
+
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle-v3\ml\results_lab\text_suite.json and 14 figures in C:\Users\Dell\Desktop\civicmind-gpu-bundle-v3\ml\results_lab\figs
+
+================ image suite ================
+image suite on NVIDIA RTX A4000 | {'photos': 2185, 'by_source': {'pune': 1400, 'hf_garbage': 400, 'hf_pothole': 385}, 't1_by_source': {'hf_garbage': {'garbage': 400}, 'hf_pothole': {'road_damage': 337, 'no_issue': 48}, 'pune': {'no_issue': 700, 'road_damage': 350, 'garbage': 350}}, 'pooled_splits': {'train': 1528, 'val': 335, 'test': 322}}
+
+=========== T1_pooled ===========
+{'train': {'road_damage': 478, 'garbage': 525, 'no_issue': 525}, 'val': {'road_damage': 105, 'garbage': 114, 'no_issue': 116}, 'test': {'road_damage': 104, 'garbage': 111, 'no_issue': 107}}
+
+-- frozen features + logistic regression --
+  ResNet18 frozen + LR                       test acc 0.916 | macro-F1 0.916 | macro-recall 0.917 | class-MAE 0.11
+  MobileNetV3-small frozen + LR              test acc 0.935 | macro-F1 0.935 | macro-recall 0.935 | class-MAE 0.08
+  EfficientNetV2-S frozen + LR               test acc 0.941 | macro-F1 0.941 | macro-recall 0.941 | class-MAE 0.09
+  ConvNeXt-tiny frozen + LR                  test acc 0.950 | macro-F1 0.950 | macro-recall 0.951 | class-MAE 0.07
+W1114 14:35:19.850000 30536 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 4502.97it/s]
+  DINOv2-small frozen + LR                   test acc 0.966 | macro-F1 0.966 | macro-recall 0.966 | class-MAE 0.05
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 48/223 [00:00<00:00, 473.72it/s]Loading weights:  47%|████▋     | 105/223 [00:00<00:00, 513.20it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1060.71it/s]
+  DINOv2-base frozen + LR                    test acc 0.963 | macro-F1 0.963 | macro-recall 0.963 | class-MAE 0.06
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 66330.23it/s]
+  CLIP ViT-B/32 frozen + LR                  test acc 0.978 | macro-F1 0.978 | macro-recall 0.979 | class-MAE 0.03
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  10%|▉         | 40/408 [00:00<00:00, 397.78it/s]Loading weights:  21%|██        | 86/408 [00:00<00:00, 422.63it/s]Loading weights:  33%|███▎      | 133/408 [00:00<00:00, 443.83it/s]Loading weights:  44%|████▎     | 178/408 [00:00<00:00, 436.47it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 983.06it/s]
+  SigLIP-base frozen + LR                    test acc 0.966 | macro-F1 0.966 | macro-recall 0.966 | class-MAE 0.05
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 49750.64it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 36180.52it/s]
+  CLIP ViT-B/32 zero-shot                    test acc 0.748 | macro-F1 0.713 | macro-recall 0.749 | class-MAE 0.38
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 65/408 [00:00<00:00, 582.66it/s]Loading weights:  30%|███       | 124/408 [00:00<00:00, 555.74it/s]Loading weights:  44%|████▍     | 180/408 [00:00<00:00, 491.83it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 1076.60it/s]
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 49/408 [00:00<00:00, 488.45it/s]Loading weights:  24%|██▍       | 98/408 [00:00<00:00, 480.49it/s]Loading weights:  36%|███▌      | 147/408 [00:00<00:00, 480.15it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 1111.07it/s]
+  SigLIP-base zero-shot                      test acc 0.845 | macro-F1 0.844 | macro-recall 0.847 | class-MAE 0.19
+
+-- fine-tuned --
+    [mobilenet_v3_small ce seed0] epoch 1/20 train 0.486 val 0.325 acc 0.893
+    [mobilenet_v3_small ce seed0] epoch 6/20 train 0.205 val 0.156 acc 0.961
+    [mobilenet_v3_small ce seed0] epoch 11/20 train 0.190 val 0.145 acc 0.961
+    [mobilenet_v3_small ce seed0] epoch 16/20 train 0.185 val 0.138 acc 0.967
+    [mobilenet_v3_small ce seed0] epoch 20/20 train 0.189 val 0.137 acc 0.967
+    [mobilenet_v3_small ce seed1] epoch 1/20 train 0.481 val 0.433 acc 0.845
+    [mobilenet_v3_small ce seed1] epoch 6/20 train 0.213 val 0.156 acc 0.955
+    [mobilenet_v3_small ce seed1] epoch 11/20 train 0.197 val 0.133 acc 0.970
+    [mobilenet_v3_small ce seed1] epoch 16/20 train 0.189 val 0.134 acc 0.970
+    [mobilenet_v3_small ce seed1] epoch 20/20 train 0.186 val 0.134 acc 0.970
+    [mobilenet_v3_small ce seed2] epoch 1/20 train 0.485 val 0.284 acc 0.904
+    [mobilenet_v3_small ce seed2] epoch 6/20 train 0.208 val 0.150 acc 0.970
+    [mobilenet_v3_small ce seed2] epoch 11/20 train 0.199 val 0.154 acc 0.961
+    [mobilenet_v3_small ce seed2] epoch 16/20 train 0.188 val 0.138 acc 0.967
+    [mobilenet_v3_small ce seed2] epoch 20/20 train 0.188 val 0.136 acc 0.967
+  MobileNetV3-small fine-tuned               test acc 0.957 | macro-F1 0.956 | macro-recall 0.957 | class-MAE 0.06
+    [resnet18 ce seed0] epoch 1/20 train 0.483 val 0.237 acc 0.937
+    [resnet18 ce seed0] epoch 6/20 train 0.205 val 0.134 acc 0.973
+    [resnet18 ce seed0] epoch 11/20 train 0.189 val 0.130 acc 0.973
+    [resnet18 ce seed0] epoch 16/20 train 0.182 val 0.126 acc 0.973
+    [resnet18 ce seed0] epoch 20/20 train 0.184 val 0.130 acc 0.973
+    [resnet18 ce seed1] epoch 1/20 train 0.442 val 0.316 acc 0.896
+    [resnet18 ce seed1] epoch 6/20 train 0.206 val 0.114 acc 0.979
+    [resnet18 ce seed1] epoch 11/20 train 0.188 val 0.128 acc 0.979
+    [resnet18 ce seed1] epoch 16/20 train 0.181 val 0.120 acc 0.976
+    [resnet18 ce seed1] epoch 20/20 train 0.183 val 0.121 acc 0.979
+    [resnet18 ce seed2] epoch 1/20 train 0.415 val 0.162 acc 0.967
+    [resnet18 ce seed2] epoch 6/20 train 0.204 val 0.153 acc 0.970
+    [resnet18 ce seed2] epoch 11/20 train 0.191 val 0.118 acc 0.979
+    [resnet18 ce seed2] epoch 16/20 train 0.182 val 0.117 acc 0.982
+    [resnet18 ce seed2] epoch 20/20 train 0.182 val 0.116 acc 0.982
+  ResNet18 fine-tuned                        test acc 0.960 | macro-F1 0.959 | macro-recall 0.960 | class-MAE 0.06
+    [efficientnet_v2_s ce seed0] epoch 1/20 train 0.496 val 0.140 acc 0.979
+    [efficientnet_v2_s ce seed0] epoch 6/20 train 0.191 val 0.095 acc 0.979
+    [efficientnet_v2_s ce seed0] epoch 11/20 train 0.181 val 0.100 acc 0.979
+    [efficientnet_v2_s ce seed0] epoch 16/20 train 0.181 val 0.097 acc 0.985
+    [efficientnet_v2_s ce seed0] epoch 20/20 train 0.177 val 0.102 acc 0.982
+    [efficientnet_v2_s ce seed1] epoch 1/20 train 0.469 val 0.186 acc 0.949
+    [efficientnet_v2_s ce seed1] epoch 6/20 train 0.198 val 0.117 acc 0.979
+    [efficientnet_v2_s ce seed1] epoch 11/20 train 0.182 val 0.105 acc 0.982
+    [efficientnet_v2_s ce seed1] epoch 16/20 train 0.176 val 0.100 acc 0.982
+    [efficientnet_v2_s ce seed1] epoch 20/20 train 0.177 val 0.102 acc 0.982
+    [efficientnet_v2_s ce seed2] epoch 1/20 train 0.476 val 0.170 acc 0.958
+    [efficientnet_v2_s ce seed2] epoch 6/20 train 0.189 val 0.107 acc 0.979
+    [efficientnet_v2_s ce seed2] epoch 11/20 train 0.180 val 0.090 acc 0.988
+    [efficientnet_v2_s ce seed2] epoch 16/20 train 0.177 val 0.092 acc 0.988
+    [efficientnet_v2_s ce seed2] epoch 20/20 train 0.177 val 0.091 acc 0.985
+  EfficientNetV2-S fine-tuned                test acc 0.966 | macro-F1 0.966 | macro-recall 0.966 | class-MAE 0.05
+    [convnext_tiny ce seed0] epoch 1/20 train 0.392 val 0.140 acc 0.970
+    [convnext_tiny ce seed0] epoch 6/20 train 0.180 val 0.098 acc 0.979
+    [convnext_tiny ce seed0] epoch 11/20 train 0.175 val 0.102 acc 0.976
+    [convnext_tiny ce seed0] epoch 16/20 train 0.175 val 0.102 acc 0.976
+    [convnext_tiny ce seed0] epoch 20/20 train 0.173 val 0.101 acc 0.976
+    [convnext_tiny ce seed1] epoch 1/20 train 0.392 val 0.142 acc 0.961
+    [convnext_tiny ce seed1] epoch 6/20 train 0.179 val 0.095 acc 0.973
+    [convnext_tiny ce seed1] epoch 11/20 train 0.174 val 0.093 acc 0.985
+    [convnext_tiny ce seed1] epoch 16/20 train 0.174 val 0.095 acc 0.979
+    [convnext_tiny ce seed1] epoch 20/20 train 0.174 val 0.095 acc 0.979
+    [convnext_tiny ce seed2] epoch 1/20 train 0.417 val 0.132 acc 0.973
+    [convnext_tiny ce seed2] epoch 6/20 train 0.180 val 0.101 acc 0.976
+    [convnext_tiny ce seed2] epoch 11/20 train 0.177 val 0.097 acc 0.979
+    [convnext_tiny ce seed2] epoch 16/20 train 0.175 val 0.097 acc 0.979
+    [convnext_tiny ce seed2] epoch 20/20 train 0.174 val 0.097 acc 0.979
+  ConvNeXt-tiny fine-tuned                   test acc 0.981 | macro-F1 0.981 | macro-recall 0.982 | class-MAE 0.03
+    [vit_b_16 ce seed0] epoch 1/20 train 0.364 val 0.145 acc 0.967
+    [vit_b_16 ce seed0] epoch 6/20 train 0.178 val 0.106 acc 0.979
+    [vit_b_16 ce seed0] epoch 11/20 train 0.173 val 0.104 acc 0.979
+    [vit_b_16 ce seed0] epoch 16/20 train 0.173 val 0.106 acc 0.979
+    [vit_b_16 ce seed0] epoch 20/20 train 0.173 val 0.103 acc 0.982
+    [vit_b_16 ce seed1] epoch 1/20 train 0.381 val 0.143 acc 0.967
+    [vit_b_16 ce seed1] epoch 6/20 train 0.187 val 0.115 acc 0.976
+    [vit_b_16 ce seed1] epoch 11/20 train 0.174 val 0.112 acc 0.979
+    [vit_b_16 ce seed1] epoch 16/20 train 0.174 val 0.107 acc 0.979
+    [vit_b_16 ce seed1] epoch 20/20 train 0.173 val 0.108 acc 0.979
+    [vit_b_16 ce seed2] epoch 1/20 train 0.391 val 0.152 acc 0.976
+    [vit_b_16 ce seed2] epoch 6/20 train 0.187 val 0.119 acc 0.967
+    [vit_b_16 ce seed2] epoch 11/20 train 0.175 val 0.113 acc 0.970
+    [vit_b_16 ce seed2] epoch 16/20 train 0.175 val 0.117 acc 0.976
+    [vit_b_16 ce seed2] epoch 20/20 train 0.172 val 0.112 acc 0.976
+  ViT-B/16 fine-tuned                        test acc 0.963 | macro-F1 0.963 | macro-recall 0.963 | class-MAE 0.05
+    [swin_t ce seed0] epoch 1/20 train 0.418 val 0.141 acc 0.967
+    [swin_t ce seed0] epoch 6/20 train 0.198 val 0.108 acc 0.973
+    [swin_t ce seed0] epoch 11/20 train 0.179 val 0.094 acc 0.979
+    [swin_t ce seed0] epoch 16/20 train 0.176 val 0.093 acc 0.982
+    [swin_t ce seed0] epoch 20/20 train 0.176 val 0.092 acc 0.982
+    [swin_t ce seed1] epoch 1/20 train 0.398 val 0.137 acc 0.976
+    [swin_t ce seed1] epoch 6/20 train 0.186 val 0.097 acc 0.982
+    [swin_t ce seed1] epoch 11/20 train 0.181 val 0.103 acc 0.976
+    [swin_t ce seed1] epoch 16/20 train 0.178 val 0.088 acc 0.985
+    [swin_t ce seed1] epoch 20/20 train 0.177 val 0.088 acc 0.985
+    [swin_t ce seed2] epoch 1/20 train 0.402 val 0.145 acc 0.964
+    [swin_t ce seed2] epoch 6/20 train 0.196 val 0.115 acc 0.970
+    [swin_t ce seed2] epoch 11/20 train 0.179 val 0.082 acc 0.988
+    [swin_t ce seed2] epoch 16/20 train 0.176 val 0.085 acc 0.988
+    [swin_t ce seed2] epoch 20/20 train 0.176 val 0.087 acc 0.985
+  Swin-T fine-tuned                          test acc 0.972 | macro-F1 0.972 | macro-recall 0.972 | class-MAE 0.04
+
+-- vision LLM (cache complete: True) --
+  Vision LLM zero-shot                       test acc 0.733 | macro-F1 0.731 | macro-recall 0.732 | class-MAE 0.43
+  hybrid | EfficientNetV2-S fine-tuned          acc 0.966 with 0% LLM calls
+  hybrid | CLIP ViT-B/32 frozen + LR            acc 0.978 with 0% LLM calls
+  hybrid | ViT-B/16 fine-tuned                  acc 0.963 with 1% LLM calls
+
+=========== T1_HF_to_Pune ===========
+{'train': {'road_damage': 286, 'garbage': 340, 'no_issue': 40}, 'val': {'road_damage': 51, 'garbage': 60, 'no_issue': 8}, 'test': {'road_damage': 350, 'garbage': 350, 'no_issue': 700}}
+
+-- frozen features + logistic regression --
+  ResNet18 frozen + LR                       test acc 0.382 | macro-F1 0.375 | macro-recall 0.509 | class-MAE 0.64
+  MobileNetV3-small frozen + LR              test acc 0.393 | macro-F1 0.386 | macro-recall 0.523 | class-MAE 0.63
+  EfficientNetV2-S frozen + LR               test acc 0.431 | macro-F1 0.415 | macro-recall 0.574 | class-MAE 0.62
+  ConvNeXt-tiny frozen + LR                  test acc 0.408 | macro-F1 0.399 | macro-recall 0.544 | class-MAE 0.62
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 4067.55it/s]
+  DINOv2-small frozen + LR                   test acc 0.454 | macro-F1 0.452 | macro-recall 0.605 | class-MAE 0.56
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 43/223 [00:00<00:00, 427.61it/s]Loading weights:  39%|███▉      | 88/223 [00:00<00:00, 423.44it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1054.22it/s]
+  DINOv2-base frozen + LR                    test acc 0.476 | macro-F1 0.471 | macro-recall 0.634 | class-MAE 0.54
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 46795.42it/s]
+  CLIP ViT-B/32 frozen + LR                  test acc 0.425 | macro-F1 0.426 | macro-recall 0.566 | class-MAE 0.58
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 64/408 [00:00<00:00, 627.04it/s]Loading weights:  31%|███       | 127/408 [00:00<00:00, 575.72it/s]Loading weights:  45%|████▌     | 185/408 [00:00<00:00, 555.31it/s]Loading weights:  59%|█████▉    | 241/408 [00:00<00:00, 529.57it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 918.82it/s]
+  SigLIP-base frozen + LR                    test acc 0.448 | macro-F1 0.449 | macro-recall 0.596 | class-MAE 0.57
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 33143.39it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 33161.16it/s]
+  CLIP ViT-B/32 zero-shot                    test acc 0.640 | macro-F1 0.640 | macro-recall 0.750 | class-MAE 0.55
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 47/408 [00:00<00:00, 467.96it/s]Loading weights:  24%|██▍       | 99/408 [00:00<00:00, 495.85it/s]Loading weights:  37%|███▋      | 149/408 [00:00<00:00, 474.54it/s]Loading weights:  48%|████▊     | 197/408 [00:00<00:00, 466.06it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 966.76it/s]
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 55/408 [00:00<00:00, 549.58it/s]Loading weights:  27%|██▋       | 110/408 [00:00<00:00, 476.24it/s]Loading weights:  39%|███▉      | 159/408 [00:00<00:00, 478.32it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 1126.94it/s]
+  SigLIP-base zero-shot                      test acc 0.839 | macro-F1 0.840 | macro-recall 0.840 | class-MAE 0.20
+
+-- fine-tuned --
+    [mobilenet_v3_small ce seed0] epoch 1/20 train 0.358 val 0.214 acc 0.941
+    [mobilenet_v3_small ce seed0] epoch 6/20 train 0.181 val 0.069 acc 1.000
+    [mobilenet_v3_small ce seed0] epoch 11/20 train 0.176 val 0.052 acc 1.000
+    [mobilenet_v3_small ce seed0] epoch 16/20 train 0.175 val 0.045 acc 1.000
+    [mobilenet_v3_small ce seed0] epoch 20/20 train 0.174 val 0.045 acc 1.000
+  MobileNetV3-small fine-tuned               test acc 0.400 | macro-F1 0.396 | macro-recall 0.533 | class-MAE 0.63
+    [resnet18 ce seed0] epoch 1/20 train 0.339 val 0.243 acc 0.866
+    [resnet18 ce seed0] epoch 6/20 train 0.181 val 0.043 acc 1.000
+    [resnet18 ce seed0] epoch 11/20 train 0.175 val 0.034 acc 1.000
+    [resnet18 ce seed0] epoch 16/20 train 0.174 val 0.042 acc 1.000
+    [resnet18 ce seed0] epoch 20/20 train 0.173 val 0.040 acc 1.000
+  ResNet18 fine-tuned                        test acc 0.400 | macro-F1 0.394 | macro-recall 0.533 | class-MAE 0.63
+    [efficientnet_v2_s ce seed0] epoch 1/20 train 0.385 val 0.051 acc 0.983
+    [efficientnet_v2_s ce seed0] epoch 6/20 train 0.183 val 0.037 acc 1.000
+    [efficientnet_v2_s ce seed0] epoch 11/20 train 0.176 val 0.034 acc 1.000
+    [efficientnet_v2_s ce seed0] epoch 16/20 train 0.174 val 0.035 acc 1.000
+    [efficientnet_v2_s ce seed0] epoch 20/20 train 0.176 val 0.035 acc 1.000
+  EfficientNetV2-S fine-tuned                test acc 0.389 | macro-F1 0.385 | macro-recall 0.519 | class-MAE 0.63
+    [convnext_tiny ce seed0] epoch 1/20 train 0.335 val 0.026 acc 1.000
+    [convnext_tiny ce seed0] epoch 6/20 train 0.171 val 0.035 acc 1.000
+    [convnext_tiny ce seed0] epoch 11/20 train 0.170 val 0.041 acc 0.992
+    [convnext_tiny ce seed0] epoch 16/20 train 0.170 val 0.033 acc 1.000
+    [convnext_tiny ce seed0] epoch 20/20 train 0.170 val 0.033 acc 1.000
+  ConvNeXt-tiny fine-tuned                   test acc 0.413 | macro-F1 0.410 | macro-recall 0.550 | class-MAE 0.60
+    [vit_b_16 ce seed0] epoch 1/20 train 0.279 val 0.054 acc 0.983
+    [vit_b_16 ce seed0] epoch 6/20 train 0.171 val 0.037 acc 1.000
+    [vit_b_16 ce seed0] epoch 11/20 train 0.170 val 0.037 acc 1.000
+    [vit_b_16 ce seed0] epoch 16/20 train 0.169 val 0.036 acc 1.000
+    [vit_b_16 ce seed0] epoch 20/20 train 0.169 val 0.036 acc 1.000
+  ViT-B/16 fine-tuned                        test acc 0.430 | macro-F1 0.426 | macro-recall 0.573 | class-MAE 0.59
+    [swin_t ce seed0] epoch 1/20 train 0.336 val 0.046 acc 1.000
+    [swin_t ce seed0] epoch 6/20 train 0.176 val 0.036 acc 1.000
+    [swin_t ce seed0] epoch 11/20 train 0.177 val 0.045 acc 0.992
+    [swin_t ce seed0] epoch 16/20 train 0.171 val 0.033 acc 1.000
+    [swin_t ce seed0] epoch 20/20 train 0.171 val 0.033 acc 1.000
+  Swin-T fine-tuned                          test acc 0.404 | macro-F1 0.400 | macro-recall 0.537 | class-MAE 0.62
+
+-- vision LLM (cache complete: False) --
+
+=========== T1_Pune_to_HF ===========
+{'train': {'road_damage': 296, 'garbage': 296, 'no_issue': 592}, 'val': {'road_damage': 54, 'garbage': 54, 'no_issue': 108}, 'test': {'road_damage': 337, 'garbage': 400, 'no_issue': 48}}
+
+-- frozen features + logistic regression --
+  ResNet18 frozen + LR                       test acc 0.516 | macro-F1 0.410 | macro-recall 0.387 | class-MAE 0.55
+  MobileNetV3-small frozen + LR              test acc 0.507 | macro-F1 0.384 | macro-recall 0.383 | class-MAE 0.56
+  EfficientNetV2-S frozen + LR               test acc 0.563 | macro-F1 0.468 | macro-recall 0.499 | class-MAE 0.49
+  ConvNeXt-tiny frozen + LR                  test acc 0.532 | macro-F1 0.422 | macro-recall 0.413 | class-MAE 0.53
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 4357.91it/s]
+  DINOv2-small frozen + LR                   test acc 0.583 | macro-F1 0.479 | macro-recall 0.506 | class-MAE 0.47
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 66/223 [00:00<00:00, 643.88it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1225.48it/s]
+  DINOv2-base frozen + LR                    test acc 0.546 | macro-F1 0.442 | macro-recall 0.434 | class-MAE 0.51
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 31165.20it/s]
+  CLIP ViT-B/32 frozen + LR                  test acc 0.508 | macro-F1 0.413 | macro-recall 0.401 | class-MAE 0.57
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 52/408 [00:00<00:00, 508.38it/s]Loading weights:  27%|██▋       | 109/408 [00:00<00:00, 542.53it/s]Loading weights:  40%|████      | 164/408 [00:00<00:00, 428.64it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 942.31it/s]
+  SigLIP-base frozen + LR                    test acc 0.524 | macro-F1 0.417 | macro-recall 0.394 | class-MAE 0.55
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 44261.78it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 34709.80it/s]
+  CLIP ViT-B/32 zero-shot                    test acc 0.890 | macro-F1 0.626 | macro-recall 0.641 | class-MAE 0.17
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 47/408 [00:00<00:00, 451.66it/s]Loading weights:  23%|██▎       | 94/408 [00:00<00:00, 448.22it/s]Loading weights:  34%|███▍      | 139/408 [00:00<00:00, 425.60it/s]Loading weights:  45%|████▍     | 182/408 [00:00<00:00, 426.81it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 955.21it/s]
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 52/408 [00:00<00:00, 511.99it/s]Loading weights:  29%|██▊       | 117/408 [00:00<00:00, 570.95it/s]Loading weights:  44%|████▎     | 178/408 [00:00<00:00, 582.71it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 1056.19it/s]
+  SigLIP-base zero-shot                      test acc 0.817 | macro-F1 0.596 | macro-recall 0.587 | class-MAE 0.24
+
+-- fine-tuned --
+    [mobilenet_v3_small ce seed0] epoch 1/20 train 0.442 val 0.233 acc 0.935
+    [mobilenet_v3_small ce seed0] epoch 6/20 train 0.207 val 0.161 acc 0.968
+    [mobilenet_v3_small ce seed0] epoch 11/20 train 0.189 val 0.137 acc 0.972
+    [mobilenet_v3_small ce seed0] epoch 16/20 train 0.189 val 0.140 acc 0.981
+    [mobilenet_v3_small ce seed0] epoch 20/20 train 0.187 val 0.137 acc 0.977
+  MobileNetV3-small fine-tuned               test acc 0.483 | macro-F1 0.368 | macro-recall 0.368 | class-MAE 0.58
+    [resnet18 ce seed0] epoch 1/20 train 0.451 val 0.323 acc 0.907
+    [resnet18 ce seed0] epoch 6/20 train 0.198 val 0.160 acc 0.958
+    [resnet18 ce seed0] epoch 11/20 train 0.187 val 0.156 acc 0.968
+    [resnet18 ce seed0] epoch 16/20 train 0.185 val 0.154 acc 0.972
+    [resnet18 ce seed0] epoch 20/20 train 0.185 val 0.153 acc 0.972
+  ResNet18 fine-tuned                        test acc 0.494 | macro-F1 0.383 | macro-recall 0.375 | class-MAE 0.57
+    [efficientnet_v2_s ce seed0] epoch 1/20 train 0.483 val 0.194 acc 0.958
+    [efficientnet_v2_s ce seed0] epoch 6/20 train 0.198 val 0.136 acc 0.972
+    [efficientnet_v2_s ce seed0] epoch 11/20 train 0.184 val 0.141 acc 0.958
+    [efficientnet_v2_s ce seed0] epoch 16/20 train 0.181 val 0.138 acc 0.972
+    [efficientnet_v2_s ce seed0] epoch 20/20 train 0.179 val 0.128 acc 0.972
+  EfficientNetV2-S fine-tuned                test acc 0.487 | macro-F1 0.383 | macro-recall 0.375 | class-MAE 0.58
+    [convnext_tiny ce seed0] epoch 1/20 train 0.381 val 0.196 acc 0.963
+    [convnext_tiny ce seed0] epoch 6/20 train 0.184 val 0.120 acc 0.968
+    [convnext_tiny ce seed0] epoch 11/20 train 0.177 val 0.119 acc 0.972
+    [convnext_tiny ce seed0] epoch 16/20 train 0.175 val 0.118 acc 0.977
+    [convnext_tiny ce seed0] epoch 20/20 train 0.175 val 0.118 acc 0.977
+  ConvNeXt-tiny fine-tuned                   test acc 0.506 | macro-F1 0.396 | macro-recall 0.383 | class-MAE 0.56
+    [vit_b_16 ce seed0] epoch 1/20 train 0.374 val 0.187 acc 0.963
+    [vit_b_16 ce seed0] epoch 6/20 train 0.181 val 0.106 acc 0.981
+    [vit_b_16 ce seed0] epoch 11/20 train 0.176 val 0.118 acc 0.972
+    [vit_b_16 ce seed0] epoch 16/20 train 0.175 val 0.118 acc 0.977
+    [vit_b_16 ce seed0] epoch 20/20 train 0.174 val 0.117 acc 0.977
+  ViT-B/16 fine-tuned                        test acc 0.524 | macro-F1 0.414 | macro-recall 0.395 | class-MAE 0.54
+    [swin_t ce seed0] epoch 1/20 train 0.389 val 0.180 acc 0.968
+    [swin_t ce seed0] epoch 6/20 train 0.191 val 0.109 acc 0.977
+    [swin_t ce seed0] epoch 11/20 train 0.179 val 0.121 acc 0.972
+    [swin_t ce seed0] epoch 16/20 train 0.177 val 0.120 acc 0.972
+    [swin_t ce seed0] epoch 20/20 train 0.178 val 0.122 acc 0.968
+  Swin-T fine-tuned                          test acc 0.499 | macro-F1 0.383 | macro-recall 0.379 | class-MAE 0.56
+
+-- vision LLM (cache complete: False) --
+
+=========== T2_pothole_severity ===========
+{'train': {'none': 35, 'low': 99, 'medium': 86, 'severe': 47}, 'val': {'none': 8, 'low': 23, 'medium': 19, 'severe': 9}, 'test': {'none': 5, 'low': 21, 'medium': 20, 'severe': 13}}
+
+-- frozen features + logistic regression --
+  ResNet18 frozen + LR                       test acc 0.508 | macro-F1 0.624 | macro-recall 0.604 | class-MAE 0.53 | within-1 0.966 | urgent recall 0.636
+  MobileNetV3-small frozen + LR              test acc 0.542 | macro-F1 0.590 | macro-recall 0.649 | class-MAE 0.49 | within-1 0.966 | urgent recall 0.697
+  EfficientNetV2-S frozen + LR               test acc 0.559 | macro-F1 0.642 | macro-recall 0.662 | class-MAE 0.46 | within-1 0.983 | urgent recall 0.727
+  ConvNeXt-tiny frozen + LR                  test acc 0.576 | macro-F1 0.676 | macro-recall 0.673 | class-MAE 0.42 | within-1 1.000 | urgent recall 0.667
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 4513.51it/s]
+  DINOv2-small frozen + LR                   test acc 0.458 | macro-F1 0.572 | macro-recall 0.575 | class-MAE 0.58 | within-1 0.966 | urgent recall 0.727
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 52/223 [00:00<00:00, 505.85it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1261.92it/s]
+  DINOv2-base frozen + LR                    test acc 0.491 | macro-F1 0.597 | macro-recall 0.592 | class-MAE 0.53 | within-1 0.983 | urgent recall 0.758
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 42286.22it/s]
+  CLIP ViT-B/32 frozen + LR                  test acc 0.559 | macro-F1 0.658 | macro-recall 0.662 | class-MAE 0.46 | within-1 0.983 | urgent recall 0.758
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  10%|█         | 42/408 [00:00<00:00, 409.08it/s]Loading weights:  21%|██▏       | 87/408 [00:00<00:00, 432.88it/s]Loading weights:  32%|███▏      | 131/408 [00:00<00:00, 415.14it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 1014.06it/s]
+  SigLIP-base frozen + LR                    test acc 0.508 | macro-F1 0.627 | macro-recall 0.632 | class-MAE 0.53 | within-1 0.966 | urgent recall 0.636
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 39761.17it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 48699.84it/s]
+  CLIP ViT-B/32 zero-shot                    test acc 0.390 | macro-F1 0.264 | macro-recall 0.314 | class-MAE 0.86 | within-1 0.746 | urgent recall 0.091
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  11%|█         | 44/408 [00:00<00:00, 434.70it/s]Loading weights:  23%|██▎       | 92/408 [00:00<00:00, 442.56it/s]Loading weights:  34%|███▎      | 137/408 [00:00<00:00, 406.55it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 1016.81it/s]
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 54/408 [00:00<00:00, 532.52it/s]Loading weights:  28%|██▊       | 113/408 [00:00<00:00, 558.66it/s]Loading weights:  43%|████▎     | 177/408 [00:00<00:00, 589.15it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 1081.16it/s]
+  SigLIP-base zero-shot                      test acc 0.407 | macro-F1 0.380 | macro-recall 0.375 | class-MAE 0.83 | within-1 0.763 | urgent recall 0.333
+
+-- fine-tuned --
+    [mobilenet_v3_small ce seed0] epoch 1/20 train 1.217 val 1.332 acc 0.407
+    [mobilenet_v3_small ce seed0] epoch 6/20 train 0.543 val 1.083 acc 0.610
+    [mobilenet_v3_small ce seed0] epoch 11/20 train 0.349 val 1.118 acc 0.644
+    [mobilenet_v3_small ce seed0] epoch 16/20 train 0.311 val 0.926 acc 0.661
+    [mobilenet_v3_small ce seed0] epoch 20/20 train 0.298 val 0.841 acc 0.627
+    [mobilenet_v3_small ce seed1] epoch 1/20 train 1.235 val 1.236 acc 0.373
+    [mobilenet_v3_small ce seed1] epoch 6/20 train 0.509 val 1.157 acc 0.576
+    [mobilenet_v3_small ce seed1] epoch 11/20 train 0.397 val 0.961 acc 0.661
+    [mobilenet_v3_small ce seed1] epoch 16/20 train 0.325 val 0.856 acc 0.661
+    [mobilenet_v3_small ce seed1] epoch 20/20 train 0.290 val 0.844 acc 0.678
+    [mobilenet_v3_small ce seed2] epoch 1/20 train 1.204 val 1.214 acc 0.525
+    [mobilenet_v3_small ce seed2] epoch 6/20 train 0.464 val 1.239 acc 0.542
+    [mobilenet_v3_small ce seed2] epoch 11/20 train 0.323 val 1.034 acc 0.576
+    [mobilenet_v3_small ce seed2] epoch 16/20 train 0.294 val 0.915 acc 0.644
+    [mobilenet_v3_small ce seed2] epoch 20/20 train 0.297 val 0.860 acc 0.695
+  MobileNetV3-small fine-tuned               test acc 0.559 | macro-F1 0.642 | macro-recall 0.631 | class-MAE 0.51 | within-1 0.932 | urgent recall 0.455
+    [resnet18 ce seed0] epoch 1/20 train 1.088 val 0.927 acc 0.576
+    [resnet18 ce seed0] epoch 6/20 train 0.366 val 0.706 acc 0.746
+    [resnet18 ce seed0] epoch 11/20 train 0.287 val 0.674 acc 0.729
+    [resnet18 ce seed0] epoch 16/20 train 0.248 val 0.772 acc 0.695
+    [resnet18 ce seed0] epoch 20/20 train 0.248 val 0.723 acc 0.746
+    [resnet18 ce seed1] epoch 1/20 train 1.066 val 0.766 acc 0.661
+    [resnet18 ce seed1] epoch 6/20 train 0.397 val 0.766 acc 0.729
+    [resnet18 ce seed1] epoch 11/20 train 0.292 val 0.946 acc 0.678
+    [resnet18 ce seed1] epoch 16/20 train 0.266 val 0.876 acc 0.712
+    [resnet18 ce seed1] epoch 20/20 train 0.249 val 0.862 acc 0.695
+    [resnet18 ce seed2] epoch 1/20 train 1.073 val 0.849 acc 0.559
+    [resnet18 ce seed2] epoch 6/20 train 0.344 val 0.715 acc 0.729
+    [resnet18 ce seed2] epoch 11/20 train 0.276 val 0.838 acc 0.627
+    [resnet18 ce seed2] epoch 16/20 train 0.256 val 0.821 acc 0.661
+    [resnet18 ce seed2] epoch 20/20 train 0.235 val 0.764 acc 0.678
+  ResNet18 fine-tuned                        test acc 0.491 | macro-F1 0.596 | macro-recall 0.613 | class-MAE 0.58 | within-1 0.932 | urgent recall 0.697
+    [efficientnet_v2_s ce seed0] epoch 1/20 train 1.223 val 1.111 acc 0.593
+    [efficientnet_v2_s ce seed0] epoch 6/20 train 0.395 val 0.768 acc 0.644
+    [efficientnet_v2_s ce seed0] epoch 11/20 train 0.269 val 0.731 acc 0.712
+    [efficientnet_v2_s ce seed0] epoch 16/20 train 0.265 val 1.231 acc 0.678
+    [efficientnet_v2_s ce seed0] epoch 20/20 train 0.253 val 0.982 acc 0.678
+    [efficientnet_v2_s ce seed1] epoch 1/20 train 1.244 val 1.173 acc 0.475
+    [efficientnet_v2_s ce seed1] epoch 6/20 train 0.383 val 0.742 acc 0.797
+    [efficientnet_v2_s ce seed1] epoch 11/20 train 0.318 val 0.741 acc 0.746
+    [efficientnet_v2_s ce seed1] epoch 16/20 train 0.264 val 0.792 acc 0.729
+    [efficientnet_v2_s ce seed1] epoch 20/20 train 0.252 val 0.708 acc 0.763
+    [efficientnet_v2_s ce seed2] epoch 1/20 train 1.276 val 1.168 acc 0.492
+    [efficientnet_v2_s ce seed2] epoch 6/20 train 0.359 val 0.699 acc 0.746
+    [efficientnet_v2_s ce seed2] epoch 11/20 train 0.280 val 0.797 acc 0.729
+    [efficientnet_v2_s ce seed2] epoch 16/20 train 0.254 val 0.657 acc 0.746
+    [efficientnet_v2_s ce seed2] epoch 20/20 train 0.244 val 0.648 acc 0.763
+  EfficientNetV2-S fine-tuned                test acc 0.593 | macro-F1 0.680 | macro-recall 0.677 | class-MAE 0.46 | within-1 0.949 | urgent recall 0.576
+    [convnext_tiny ce seed0] epoch 1/20 train 1.140 val 0.831 acc 0.627
+    [convnext_tiny ce seed0] epoch 6/20 train 0.345 val 0.473 acc 0.797
+    [convnext_tiny ce seed0] epoch 11/20 train 0.240 val 0.519 acc 0.797
+    [convnext_tiny ce seed0] epoch 16/20 train 0.231 val 0.549 acc 0.814
+    [convnext_tiny ce seed0] epoch 20/20 train 0.236 val 0.540 acc 0.780
+    [convnext_tiny ce seed1] epoch 1/20 train 1.073 val 0.767 acc 0.763
+    [convnext_tiny ce seed1] epoch 6/20 train 0.354 val 0.564 acc 0.797
+    [convnext_tiny ce seed1] epoch 11/20 train 0.240 val 0.611 acc 0.780
+    [convnext_tiny ce seed1] epoch 16/20 train 0.227 val 0.649 acc 0.763
+    [convnext_tiny ce seed1] epoch 20/20 train 0.225 val 0.638 acc 0.729
+    [convnext_tiny ce seed2] epoch 1/20 train 1.106 val 0.836 acc 0.610
+    [convnext_tiny ce seed2] epoch 6/20 train 0.345 val 0.621 acc 0.729
+    [convnext_tiny ce seed2] epoch 11/20 train 0.253 val 0.720 acc 0.746
+    [convnext_tiny ce seed2] epoch 16/20 train 0.231 val 0.699 acc 0.729
+    [convnext_tiny ce seed2] epoch 20/20 train 0.236 val 0.712 acc 0.729
+  ConvNeXt-tiny fine-tuned                   test acc 0.627 | macro-F1 0.713 | macro-recall 0.699 | class-MAE 0.37 | within-1 1.000 | urgent recall 0.849
+    [vit_b_16 ce seed0] epoch 1/20 train 1.181 val 0.656 acc 0.814
+    [vit_b_16 ce seed0] epoch 6/20 train 0.286 val 0.494 acc 0.797
+    [vit_b_16 ce seed0] epoch 11/20 train 0.240 val 0.435 acc 0.831
+    [vit_b_16 ce seed0] epoch 16/20 train 0.229 val 0.471 acc 0.831
+    [vit_b_16 ce seed0] epoch 20/20 train 0.212 val 0.456 acc 0.831
+    [vit_b_16 ce seed1] epoch 1/20 train 1.068 val 0.884 acc 0.610
+    [vit_b_16 ce seed1] epoch 6/20 train 0.339 val 0.461 acc 0.780
+    [vit_b_16 ce seed1] epoch 11/20 train 0.226 val 0.453 acc 0.797
+    [vit_b_16 ce seed1] epoch 16/20 train 0.221 val 0.458 acc 0.814
+    [vit_b_16 ce seed1] epoch 20/20 train 0.223 val 0.447 acc 0.831
+    [vit_b_16 ce seed2] epoch 1/20 train 1.043 val 0.702 acc 0.729
+    [vit_b_16 ce seed2] epoch 6/20 train 0.330 val 0.669 acc 0.729
+    [vit_b_16 ce seed2] epoch 11/20 train 0.248 val 0.601 acc 0.746
+    [vit_b_16 ce seed2] epoch 16/20 train 0.212 val 0.545 acc 0.780
+    [vit_b_16 ce seed2] epoch 20/20 train 0.222 val 0.560 acc 0.763
+  ViT-B/16 fine-tuned                        test acc 0.525 | macro-F1 0.624 | macro-recall 0.621 | class-MAE 0.47 | within-1 1.000 | urgent recall 0.636
+    [swin_t ce seed0] epoch 1/20 train 1.121 val 0.699 acc 0.814
+    [swin_t ce seed0] epoch 6/20 train 0.451 val 0.532 acc 0.847
+    [swin_t ce seed0] epoch 11/20 train 0.330 val 0.651 acc 0.746
+    [swin_t ce seed0] epoch 16/20 train 0.280 val 0.660 acc 0.780
+    [swin_t ce seed0] epoch 20/20 train 0.284 val 0.698 acc 0.797
+    [swin_t ce seed1] epoch 1/20 train 1.107 val 0.819 acc 0.610
+    [swin_t ce seed1] epoch 6/20 train 0.522 val 0.579 acc 0.729
+    [swin_t ce seed1] epoch 11/20 train 0.367 val 0.714 acc 0.746
+    [swin_t ce seed1] epoch 16/20 train 0.275 val 0.650 acc 0.763
+    [swin_t ce seed1] epoch 20/20 train 0.272 val 0.670 acc 0.797
+    [swin_t ce seed2] epoch 1/20 train 1.159 val 0.759 acc 0.661
+    [swin_t ce seed2] epoch 6/20 train 0.477 val 0.552 acc 0.780
+    [swin_t ce seed2] epoch 11/20 train 0.316 val 0.670 acc 0.729
+    [swin_t ce seed2] epoch 16/20 train 0.296 val 0.699 acc 0.797
+    [swin_t ce seed2] epoch 20/20 train 0.270 val 0.695 acc 0.763
+  Swin-T fine-tuned                          test acc 0.576 | macro-F1 0.671 | macro-recall 0.668 | class-MAE 0.44 | within-1 0.983 | urgent recall 0.788
+    [convnext_tiny ordinal seed0] epoch 1/20 train 0.459 val 0.839 acc 0.627
+    [convnext_tiny ordinal seed0] epoch 6/20 train 0.085 val 0.444 acc 0.780
+    [convnext_tiny ordinal seed0] epoch 11/20 train 0.036 val 0.495 acc 0.780
+    [convnext_tiny ordinal seed0] epoch 16/20 train 0.017 val 0.418 acc 0.847
+    [convnext_tiny ordinal seed0] epoch 20/20 train 0.014 val 0.433 acc 0.831
+    [convnext_tiny ordinal seed1] epoch 1/20 train 0.456 val 0.784 acc 0.644
+    [convnext_tiny ordinal seed1] epoch 6/20 train 0.102 val 0.435 acc 0.763
+    [convnext_tiny ordinal seed1] epoch 11/20 train 0.037 val 0.402 acc 0.847
+    [convnext_tiny ordinal seed1] epoch 16/20 train 0.016 val 0.412 acc 0.814
+    [convnext_tiny ordinal seed1] epoch 20/20 train 0.017 val 0.430 acc 0.814
+    [convnext_tiny ordinal seed2] epoch 1/20 train 0.489 val 0.779 acc 0.627
+    [convnext_tiny ordinal seed2] epoch 6/20 train 0.094 val 0.367 acc 0.881
+    [convnext_tiny ordinal seed2] epoch 11/20 train 0.037 val 0.495 acc 0.763
+    [convnext_tiny ordinal seed2] epoch 16/20 train 0.021 val 0.467 acc 0.847
+    [convnext_tiny ordinal seed2] epoch 20/20 train 0.016 val 0.473 acc 0.847
+  ConvNeXt-tiny ordinal fine-tuned           test acc 0.610 | macro-F1 0.706 | macro-recall 0.693 | class-MAE 0.39 | within-1 1.000 | urgent recall 0.818
+
+-- vision LLM (cache complete: True) --
+  Vision LLM zero-shot                       test acc 0.271 | macro-F1 0.186 | macro-recall 0.388 | class-MAE 0.95 | within-1 0.814 | urgent recall 0.667
+  hybrid | Swin-T fine-tuned                    acc 0.576 with 0% LLM calls
+  hybrid | ViT-B/16 fine-tuned                  acc 0.525 with 0% LLM calls
+  hybrid | ConvNeXt-tiny ordinal fine-tuned     acc 0.610 with 0% LLM calls
+
+-- vision LLM few-shot (cache complete: True) --
+  Vision LLM few-shot                        test acc 0.542 | macro-F1 0.535 | macro-recall 0.621 | class-MAE 0.56 | within-1 0.898 | urgent recall 0.667
+
+-- ablations on T2 --
+    [convnext_tiny ce seed0] epoch 1/20 train 1.140 val 0.831 acc 0.627
+    [convnext_tiny ce seed0] epoch 6/20 train 0.345 val 0.473 acc 0.797
+    [convnext_tiny ce seed0] epoch 11/20 train 0.240 val 0.519 acc 0.797
+    [convnext_tiny ce seed0] epoch 16/20 train 0.231 val 0.549 acc 0.814
+    [convnext_tiny ce seed0] epoch 20/20 train 0.236 val 0.540 acc 0.780
+    [convnext_tiny wce seed0] epoch 1/20 train 1.049 val 0.777 acc 0.780
+    [convnext_tiny wce seed0] epoch 6/20 train 0.182 val 0.409 acc 0.864
+    [convnext_tiny wce seed0] epoch 11/20 train 0.051 val 0.490 acc 0.814
+    [convnext_tiny wce seed0] epoch 16/20 train 0.029 val 0.501 acc 0.814
+    [convnext_tiny wce seed0] epoch 20/20 train 0.040 val 0.490 acc 0.814
+    [convnext_tiny ordinal seed0] epoch 1/20 train 0.459 val 0.839 acc 0.627
+    [convnext_tiny ordinal seed0] epoch 6/20 train 0.085 val 0.444 acc 0.780
+    [convnext_tiny ordinal seed0] epoch 11/20 train 0.036 val 0.495 acc 0.780
+    [convnext_tiny ordinal seed0] epoch 16/20 train 0.017 val 0.418 acc 0.847
+    [convnext_tiny ordinal seed0] epoch 20/20 train 0.014 val 0.433 acc 0.831
+    [convnext_tiny ce seed0] epoch 1/20 train 1.130 val 0.788 acc 0.661
+    [convnext_tiny ce seed0] epoch 6/20 train 0.238 val 0.535 acc 0.780
+    [convnext_tiny ce seed0] epoch 11/20 train 0.210 val 0.518 acc 0.847
+    [convnext_tiny ce seed0] epoch 16/20 train 0.207 val 0.532 acc 0.847
+    [convnext_tiny ce seed0] epoch 20/20 train 0.208 val 0.531 acc 0.847
+
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle-v3\ml\results_lab\image_suite.json
+
+================ tabular suite (NYC, Bengaluru forecasting, rejection) ================
+
+########## A. NYC 311 resolution time ##########
+rows: train 26121 val 6782 test 6810 (time split: Jan-Aug / Sep-Oct / Nov-Dec 2024)
+  linear regression          MAE 6.116 days | R2(log) 0.386 | 0.1s
+  ridge regression           MAE 6.133 days | R2(log) 0.386 | 0.0s
+  random forest              MAE 6.215 days | R2(log) 0.372 | 1.4s
+  sklearn HistGradientBoosting MAE 6.161 days | R2(log) 0.381 | 0.8s
+  LightGBM                   MAE 6.083 days | R2(log) 0.418 | best iter 166
+  XGBoost                    MAE 6.127 days | R2(log) 0.413
+  CatBoost                   MAE 6.142 days | R2(log) 0.409
+  deadline-miss | category rate (baseline)     AUC 0.800 | PR-AUC 0.393 | Brier 0.107
+  deadline-miss | logistic regression          AUC 0.848 | PR-AUC 0.448 | Brier 0.103
+  deadline-miss | sklearn HistGradientBoosting AUC 0.853 | PR-AUC 0.520 | Brier 0.104
+  deadline-miss | LightGBM                     AUC 0.848 | PR-AUC 0.484 | Brier 0.106
+  deadline-miss | XGBoost                      AUC 0.839 | PR-AUC 0.497 | Brier 0.108
+  deadline-miss | CatBoost                     AUC 0.854 | PR-AUC 0.536 | Brier 0.102
+  survival | Cox proportional hazards                                     C-index 0.697
+  survival | XGBoost AFT                                                  C-index 0.723
+  survival | LightGBM regression, censored rows kept as events (naive)    C-index 0.728
+  survival | category median (baseline)                                   C-index 0.675
+
+########## B. Bengaluru weekly complaint forecasting (real BBMP data) ##########
+series (ward x category, >=150 complaints): 576 | weeks: 279 | 2020-02-10 to 2025-06-09
+
+-- horizon 1 week(s): train 129600 val 15552 test 13248 rows --
+  last week (naive)                  MAE 3.176 | RMSE 5.635 | Poisson dev. 5.798
+  4-week average (naive)             MAE 2.770 | RMSE 4.938 | Poisson dev. 2.727
+  same week last year (seasonal naive) MAE 3.862 | RMSE 7.394 | Poisson dev. 10.667
+  linear regression                  MAE 2.661 | RMSE 4.836 | Poisson dev. 2.350
+  ridge regression                   MAE 2.661 | RMSE 4.836 | Poisson dev. 2.350
+  Poisson regression (GLM)           MAE 4.248 | RMSE 15.815 | Poisson dev. 4.664
+  sklearn HistGradientBoosting (Poisson) MAE 2.641 | RMSE 4.862 | Poisson dev. 2.316
+  LightGBM (Poisson)                 MAE 2.619 | RMSE 4.822 | Poisson dev. 2.354
+  XGBoost (Poisson)                  MAE 2.686 | RMSE 5.021 | Poisson dev. 2.514
+  CatBoost (Poisson)                 MAE 2.615 | RMSE 4.795 | Poisson dev. 2.306
+
+-- horizon 4 week(s): train 127872 val 15552 test 13248 rows --
+  last week (naive)                  MAE 3.431 | RMSE 6.048 | Poisson dev. 7.211
+  4-week average (naive)             MAE 2.987 | RMSE 5.349 | Poisson dev. 3.299
+  same week last year (seasonal naive) MAE 3.862 | RMSE 7.394 | Poisson dev. 10.667
+  linear regression                  MAE 2.835 | RMSE 5.340 | Poisson dev. 2.792
+  ridge regression                   MAE 2.835 | RMSE 5.340 | Poisson dev. 2.792
+  Poisson regression (GLM)           MAE 4.085 | RMSE 13.571 | Poisson dev. 4.923
+  sklearn HistGradientBoosting (Poisson) MAE 2.840 | RMSE 5.262 | Poisson dev. 2.687
+  LightGBM (Poisson)                 MAE 2.764 | RMSE 5.170 | Poisson dev. 2.714
+  XGBoost (Poisson)                  MAE 2.864 | RMSE 5.413 | Poisson dev. 2.901
+  CatBoost (Poisson)                 MAE 2.727 | RMSE 5.063 | Poisson dev. 2.626
+
+########## C. Bengaluru: which complaints end rejected or 'non relevant'? ##########
+rows: train 357419 val 65696 test 177329 | rejected share train 3.3% test 4.1%
+  sub-category rate (baseline)   ROC-AUC 0.916 | PR-AUC 0.337 | Brier 0.0337
+  logistic regression            ROC-AUC 0.907 | PR-AUC 0.321 | Brier 0.0341
+  LightGBM                       ROC-AUC 0.891 | PR-AUC 0.275 | Brier 0.0347
+  XGBoost                        ROC-AUC 0.894 | PR-AUC 0.281 | Brier 0.0346
+  CatBoost                       ROC-AUC 0.914 | PR-AUC 0.327 | Brier 0.0338
+wrote tabular_suite.json
+
+================ report ================
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle-v3\ml\results_lab\RESULTS_LAB.md and C:\Users\Dell\Desktop\civicmind-gpu-bundle-v3\ml\results_lab\figs\index.html (85 figures)
+
+ALL DONE. Copy ml/results_lab/ back (skip models/).

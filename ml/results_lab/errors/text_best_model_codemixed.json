@@ -1,0 +1,17 @@
+[
+ {
+  "item": "MC, the park in HSR Layout's 8th Main lacks maintenance; benches broken and grass overgrown.",
+  "true": "other",
+  "pred": "road"
+ },
+ {
+  "item": "HSR Layout 4th Phase park nalli benches broken, grass overgrown, maintenance need.",
+  "true": "other",
+  "pred": "road"
+ },
+ {
+  "item": "Namaste, Sarjapur Road se, koi official update nahi, please help me.",
+  "true": "unclear",
+  "pred": "road"
+ }
+]

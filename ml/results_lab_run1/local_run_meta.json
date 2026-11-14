@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "backend": "hf",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_mem_gb": 16.0
+}

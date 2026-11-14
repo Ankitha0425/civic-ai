@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "data": "NYC 311 2024 (real)",
+    "n_total": 39713,
+    "n_train": 26121,
+    "n_val": 6782,
+    "n_test": 6810,
+    "split": "time: train Jan-Aug, val Sep-Oct, test Nov-Dec",
+    "sla_days": 7
+  },
+  "baseline_global_median": {
+    "mae_days": 6.695,
+    "median_abs_error_days": 0.916,
+    "r2_log_hours": -0.0056
+  },
+  "baseline_category_median": {
+    "mae_days": 6.287,
+    "median_abs_error_days": 0.634,
+    "r2_log_hours": 0.2482
+  },
+  "gbm_regressor": {
+    "mae_days": 6.121,
+    "median_abs_error_days": 0.714,
+    "r2_log_hours": 0.4015,
+    "lr": 0.05,
+    "max_leaf_nodes": 15
+  },
+  "sla_breach": {
+    "train_base_rate": 0.1282,
+    "test_rate": 0.1564,
+    "auc_gbm": 0.8524,
+    "auc_category_rate_baseline": 0.8
+  },
+  "per_category_test": {
+    "drainage": {
+      "n": 1378,
+      "median_days_actual": 0.15,
+      "median_days_predicted": 0.14,
+      "breach_rate": 0.054
+    },
+    "garbage": {
+      "n": 1400,
+      "median_days_actual": 0.97,
+      "median_days_predicted": 0.88,
+      "breach_rate": 0.009
+    },
+    "road": {
+      "n": 1367,
+      "median_days_actual": 1.14,
+      "median_days_predicted": 1.21,
+      "breach_rate": 0.099
+    },
+    "streetlight": {
+      "n": 1364,
+      "median_days_actual": 6.81,
+      "median_days_predicted": 7.56,
+      "breach_rate": 0.48
+    },
+    "water_supply": {
+      "n": 1301,
+      "median_days_actual": 0.4,
+      "median_days_predicted": 0.65,
+      "breach_rate": 0.144
+    }
+  }
+}

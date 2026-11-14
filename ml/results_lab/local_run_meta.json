@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "backend": "hf",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_mem_gb": 16.0,
+  "image_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "image_short_side": 512,
+  "image_wall_s": 915.0,
+  "fewshot_examples": [
+    [
+      "severe",
+      "hf/Arpitraj01__Pothole_classification/datasets/train/severe/IMG_0911.jpeg"
+    ],
+    [
+      "severe",
+      "hf/Arpitraj01__Pothole_classification/datasets/train/severe/IMG_1040.jpeg"
+    ],
+    [
+      "medium",
+      "hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_1080.jpeg"
+    ],
+    [
+      "low",
+      "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0993.jpeg"
+    ],
+    [
+      "medium",
+      "hf/Arpitraj01__Pothole_classification/datasets/train/medium/IMG_0842.jpeg"
+    ],
+    [
+      "low",
+      "hf/Arpitraj01__Pothole_classification/datasets/train/low/IMG_0992.jpeg"
+    ],
+    [
+      "none",
+      "hf/Arpitraj01__Pothole_classification/datasets/train/none/IMG_1249.jpeg"
+    ],
+    [
+      "none",
+      "hf/Arpitraj01__Pothole_classification/datasets/val/none/IMG_1283.jpeg"
+    ]
+  ],
+  "fewshot_wall_s": 314.3
+}

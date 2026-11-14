@@ -1,0 +1,34 @@
+39713 usable | train 26121 val 6782 test 6810 | SLA test rate 0.156
+reference check {'existing_gbm_mae_days': 6.121, 'refit_gbm_mae_days': 6.121, 'existing_auc_gbm': 0.8524, 'refit_auc_gbm': 0.8524, 'existing_auc_category_baseline': 0.8, 'refit_auc_category_baseline': 0.8}
+== lightgbm
+    lightgbm/reg {'lr': 0.05, 'leaves': 15} val -MAE -0.9796 best_iter 287 (0s)
+    lightgbm/reg {'lr': 0.05, 'leaves': 31} val -MAE -0.9783 best_iter 166 (0s)
+    lightgbm/reg {'lr': 0.1, 'leaves': 15} val -MAE -0.9815 best_iter 158 (0s)
+    lightgbm/reg {'lr': 0.1, 'leaves': 31} val -MAE -0.9882 best_iter 92 (0s)
+    lightgbm/reg seed 42: test {'mae_days': 6.083, 'median_abs_error_days': 0.717, 'r2_log_hours': 0.4176}
+    lightgbm/reg seed 43: test {'mae_days': 6.098, 'median_abs_error_days': 0.715, 'r2_log_hours': 0.4112}
+    lightgbm/reg seed 44: test {'mae_days': 6.097, 'median_abs_error_days': 0.715, 'r2_log_hours': 0.415}
+    lightgbm/sla {'lr': 0.05, 'leaves': 15} val AUC 0.8686 best_iter 97 (0s)
+    lightgbm/sla {'lr': 0.05, 'leaves': 31} val AUC 0.8643 best_iter 65 (0s)
+    lightgbm/sla {'lr': 0.1, 'leaves': 15} val AUC 0.8693 best_iter 54 (0s)
+    lightgbm/sla {'lr': 0.1, 'leaves': 31} val AUC 0.8634 best_iter 30 (0s)
+    lightgbm/sla seed 42: test {'n': 6810, 'auc': 0.8582, 'brier': 0.101, 'ece': 0.024, 'accuracy_at_0.5': 0.8493, 'macro_f1_at_0.5': 0.6737}
+    lightgbm/sla seed 43: test {'n': 6810, 'auc': 0.8573, 'brier': 0.101, 'ece': 0.0211, 'accuracy_at_0.5': 0.8485, 'macro_f1_at_0.5': 0.6752}
+    lightgbm/sla seed 44: test {'n': 6810, 'auc': 0.8563, 'brier': 0.1007, 'ece': 0.0187, 'accuracy_at_0.5': 0.8501, 'macro_f1_at_0.5': 0.6712}
+== catboost
+    catboost/reg {'lr': 0.05, 'depth': 6} val -MAE -0.9854 best_iter 554 (15s)
+    catboost/reg {'lr': 0.05, 'depth': 8} val -MAE -0.9861 best_iter 267 (11s)
+    catboost/reg {'lr': 0.1, 'depth': 6} val -MAE -0.9860 best_iter 174 (6s)
+    catboost/reg {'lr': 0.1, 'depth': 8} val -MAE -0.9840 best_iter 89 (6s)
+    catboost/reg seed 42: test {'mae_days': 6.137, 'median_abs_error_days': 0.736, 'r2_log_hours': 0.408}
+    catboost/reg seed 43: test {'mae_days': 6.163, 'median_abs_error_days': 0.747, 'r2_log_hours': 0.4062}
+    catboost/reg seed 44: test {'mae_days': 6.145, 'median_abs_error_days': 0.749, 'r2_log_hours': 0.4056}
+    catboost/sla {'lr': 0.05, 'depth': 6} val AUC 0.8725 best_iter 93 (9s)
+    catboost/sla {'lr': 0.05, 'depth': 8} val AUC 0.8721 best_iter 72 (10s)
+    catboost/sla {'lr': 0.1, 'depth': 6} val AUC 0.8710 best_iter 54 (8s)
+    catboost/sla {'lr': 0.1, 'depth': 8} val AUC 0.8711 best_iter 26 (8s)
+    catboost/sla seed 42: test {'n': 6810, 'auc': 0.8571, 'brier': 0.0991, 'ece': 0.0248, 'accuracy_at_0.5': 0.8489, 'macro_f1_at_0.5': 0.668}
+    catboost/sla seed 43: test {'n': 6810, 'auc': 0.8603, 'brier': 0.0983, 'ece': 0.0313, 'accuracy_at_0.5': 0.8477, 'macro_f1_at_0.5': 0.674}
+    catboost/sla seed 44: test {'n': 6810, 'auc': 0.8601, 'brier': 0.0983, 'ece': 0.0199, 'accuracy_at_0.5': 0.8473, 'macro_f1_at_0.5': 0.6717}
+wrote C:\Users\Dell\Desktop\civicmind-gpu-bundle\ml\results_gpu\resolution_advanced_results.json
+exit 0

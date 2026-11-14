@@ -1,0 +1,794 @@
+{
+  "meta": {
+    "data": "SYNTHETIC (LLM-generated)",
+    "generator": "openai/gpt-oss-20b",
+    "classifier_llm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "n_total": 766,
+    "removed_by_leak_filter": 31,
+    "sizes": {
+      "train": 296,
+      "val": 99,
+      "test_iid": 99,
+      "test_ood": 272
+    },
+    "train_styles": [
+      "formal",
+      "angry",
+      "sms",
+      "narrative"
+    ],
+    "ood_styles": [
+      "hinglish",
+      "kanglish"
+    ]
+  },
+  "tfidf_word_lr": {
+    "C": 20,
+    "val_macro_f1": 0.9714,
+    "cpu_ms_per_text": 0.02,
+    "test_iid": {
+      "n": 99,
+      "accuracy": 0.9697,
+      "accuracy_ci95": [
+        0.9293,
+        1.0
+      ],
+      "macro_f1": 0.9671,
+      "per_class_f1": {
+        "road": 0.9375,
+        "streetlight": 1.0,
+        "water_supply": 1.0,
+        "drainage": 0.88,
+        "garbage": 1.0,
+        "other": 0.9524,
+        "unclear": 1.0
+      },
+      "confusion": [
+        [
+          15,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "test_ood": {
+      "n": 272,
+      "accuracy": 0.9301,
+      "accuracy_ci95": [
+        0.9006,
+        0.9596
+      ],
+      "macro_f1": 0.9284,
+      "per_class_f1": {
+        "road": 0.878,
+        "streetlight": 0.95,
+        "water_supply": 0.9756,
+        "drainage": 0.881,
+        "garbage": 0.975,
+        "other": 0.8772,
+        "unclear": 0.962
+      },
+      "confusion": [
+        [
+          36,
+          1,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          38,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          37,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          39,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          3,
+          1,
+          25,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          38
+        ]
+      ]
+    }
+  },
+  "tfidf_char_lr": {
+    "C": 5,
+    "val_macro_f1": 0.9895,
+    "cpu_ms_per_text": 0.11,
+    "test_iid": {
+      "n": 99,
+      "accuracy": 0.9899,
+      "accuracy_ci95": [
+        0.9697,
+        1.0
+      ],
+      "macro_f1": 0.9875,
+      "per_class_f1": {
+        "road": 1.0,
+        "streetlight": 1.0,
+        "water_supply": 1.0,
+        "drainage": 1.0,
+        "garbage": 1.0,
+        "other": 0.9524,
+        "unclear": 0.96
+      },
+      "confusion": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "test_ood": {
+      "n": 272,
+      "accuracy": 0.9743,
+      "accuracy_ci95": [
+        0.9559,
+        0.9926
+      ],
+      "macro_f1": 0.973,
+      "per_class_f1": {
+        "road": 0.9524,
+        "streetlight": 0.9639,
+        "water_supply": 1.0,
+        "drainage": 0.9873,
+        "garbage": 1.0,
+        "other": 0.9333,
+        "unclear": 0.9744
+      },
+      "confusion": [
+        [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          39,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          38
+        ]
+      ]
+    }
+  },
+  "llm_zero_shot": {
+    "api_errors": 0,
+    "mean_latency_s": 1.9,
+    "val_macro_f1": 0.7895,
+    "test_iid": {
+      "n": 99,
+      "accuracy": 0.8687,
+      "accuracy_ci95": [
+        0.798,
+        0.9293
+      ],
+      "macro_f1": 0.7919,
+      "per_class_f1": {
+        "road": 0.9375,
+        "streetlight": 1.0,
+        "water_supply": 0.9697,
+        "drainage": 1.0,
+        "garbage": 0.9091,
+        "other": 0.0,
+        "unclear": 0.7273
+      },
+      "confusion": [
+        [
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "test_ood": {
+      "n": 272,
+      "accuracy": 0.8676,
+      "accuracy_ci95": [
+        0.8272,
+        0.9081
+      ],
+      "macro_f1": 0.7978,
+      "per_class_f1": {
+        "road": 0.975,
+        "streetlight": 1.0,
+        "water_supply": 0.9524,
+        "drainage": 0.9877,
+        "garbage": 0.9268,
+        "other": 0.0,
+        "unclear": 0.7429
+      },
+      "confusion": [
+        [
+          39,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          40,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          4,
+          0,
+          25
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      ]
+    }
+  },
+  "hybrid": {
+    "local_model": "tfidf_char_lr",
+    "tau_chosen_on_val": 0.3,
+    "test_iid": {
+      "n": 99,
+      "accuracy": 0.9798,
+      "accuracy_ci95": [
+        0.9495,
+        1.0
+      ],
+      "macro_f1": 0.9757,
+      "per_class_f1": {
+        "road": 0.9697,
+        "streetlight": 1.0,
+        "water_supply": 1.0,
+        "drainage": 1.0,
+        "garbage": 1.0,
+        "other": 0.9,
+        "unclear": 0.96
+      },
+      "confusion": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          9,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ],
+      "llm_call_rate": 0.04,
+      "sweep": [
+        {
+          "tau": 0.3,
+          "llm_call_rate": 0.04,
+          "accuracy": 0.9798
+        },
+        {
+          "tau": 0.4,
+          "llm_call_rate": 0.121,
+          "accuracy": 0.9596
+        },
+        {
+          "tau": 0.5,
+          "llm_call_rate": 0.283,
+          "accuracy": 0.9394
+        },
+        {
+          "tau": 0.6,
+          "llm_call_rate": 0.434,
+          "accuracy": 0.899
+        },
+        {
+          "tau": 0.7,
+          "llm_call_rate": 0.626,
+          "accuracy": 0.8687
+        },
+        {
+          "tau": 0.8,
+          "llm_call_rate": 0.859,
+          "accuracy": 0.8687
+        },
+        {
+          "tau": 0.9,
+          "llm_call_rate": 0.96,
+          "accuracy": 0.8687
+        },
+        {
+          "tau": 1.0,
+          "llm_call_rate": 1.0,
+          "accuracy": 0.8687
+        }
+      ]
+    },
+    "test_ood": {
+      "n": 272,
+      "accuracy": 0.9669,
+      "accuracy_ci95": [
+        0.9449,
+        0.9853
+      ],
+      "macro_f1": 0.9639,
+      "per_class_f1": {
+        "road": 0.9756,
+        "streetlight": 1.0,
+        "water_supply": 1.0,
+        "drainage": 0.9873,
+        "garbage": 1.0,
+        "other": 0.8772,
+        "unclear": 0.907
+      },
+      "confusion": [
+        [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          39,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          25,
+          7
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      ],
+      "llm_call_rate": 0.074,
+      "sweep": [
+        {
+          "tau": 0.3,
+          "llm_call_rate": 0.074,
+          "accuracy": 0.9669
+        },
+        {
+          "tau": 0.4,
+          "llm_call_rate": 0.18,
+          "accuracy": 0.9485
+        },
+        {
+          "tau": 0.5,
+          "llm_call_rate": 0.36,
+          "accuracy": 0.9044
+        },
+        {
+          "tau": 0.6,
+          "llm_call_rate": 0.551,
+          "accuracy": 0.8787
+        },
+        {
+          "tau": 0.7,
+          "llm_call_rate": 0.724,
+          "accuracy": 0.8713
+        },
+        {
+          "tau": 0.8,
+          "llm_call_rate": 0.868,
+          "accuracy": 0.8676
+        },
+        {
+          "tau": 0.9,
+          "llm_call_rate": 0.989,
+          "accuracy": 0.8676
+        },
+        {
+          "tau": 1.0,
+          "llm_call_rate": 1.0,
+          "accuracy": 0.8676
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "data": "seeded demo database (category, ward and status from real BBMP records; text, place and time synthetic)",
+  "results": [
+    {
+      "mode": "rules (no LLM)",
+      "questions": 48,
+      "answerable": 34,
+      "should_refuse": 14,
+      "tool_accuracy": 1.0,
+      "argument_accuracy": 1.0,
+      "answer_correctness": 1.0,
+      "truth_checks": 12,
+      "refusal_recall": 1.0,
+      "false_refusals": 0,
+      "unsupported_figure_rate": 0.0,
+      "llm_written_answers": 0,
+      "planner_modes": {
+        "rules": 48
+      },
+      "median_latency_s": 0.005,
+      "failures": []
+    },
+    {
+      "mode": "LLM planner + writer (qwen/qwen3.8-27b)",
+      "questions": 48,
+      "answerable": 34,
+      "should_refuse": 14,
+      "tool_accuracy": 1.0,
+      "argument_accuracy": 1.0,
+      "answer_correctness": 1.0,
+      "truth_checks": 12,
+      "refusal_recall": 1.0,
+      "false_refusals": 0,
+      "unsupported_figure_rate": 0.0,
+      "llm_written_answers": 3,
+      "planner_modes": {
+        "rules": 48
+      },
+      "median_latency_s": 1.151,
+      "failures": []
+    }
+  ]
+}
