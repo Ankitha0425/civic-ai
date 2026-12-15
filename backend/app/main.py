@@ -13,6 +13,11 @@ def create_app() -> FastAPI:
             raise RuntimeError("ENV=production requires JWT_SECRET (at least 32 characters): a random secret per process logs everyone out on every restart")
         if settings.database_url.startswith("sqlite"):
             raise RuntimeError("ENV=production requires a Postgres DATABASE_URL: SQLite on an ephemeral disk loses all data on redeploy")
+        if settings.auto_create_tables:
+            raise RuntimeError(
+                "ENV=production requires AUTO_CREATE_TABLES=false. "
+                "Run database migrations with Alembic instead."
+            )
     app = FastAPI(title="CivicMind Platform", version="0.2.0")
     app.add_middleware(
         CORSMiddleware,

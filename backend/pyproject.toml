@@ -14,6 +14,8 @@ dependencies = [
   "pyjwt>=2.8",
   "psycopg[binary]>=3.2",
   "alembic>=1.13",
+  "google-auth>=2.63.5",
+  "requests>=2.34.2",
 ]
 
 [project.optional-dependencies]

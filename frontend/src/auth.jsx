@@ -19,6 +19,32 @@ export function AuthProvider({ children }) {
     async login(email, password) {
       return adopt(await api("/auth/login", { method: "POST", body: { email, password }, auth: false }));
     },
+    async googleLogin(credential) {
+  return adopt(
+    await api("/auth/google", {
+      method: "POST",
+      body: { credential },
+      auth: false,
+    })
+  );
+},
+    async requestPhoneOTP(phone) {
+      return await api("/auth/phone/request-otp", {
+        method: "POST",
+        body: { phone },
+        auth: false,
+      });
+    },
+
+    async verifyPhoneOTP(phone, otp) {
+      return adopt(
+        await api("/auth/phone/verify-otp", {
+          method: "POST",
+          body: { phone, otp },
+          auth: false,
+        })
+      );
+    },
     async register(fields) {
       return adopt(await api("/auth/register", { method: "POST", body: fields, auth: false }));
     },

@@ -29,6 +29,18 @@ def hash_password(password: str) -> str:
 
 _FAKE_HASH = hash_password("not-a-real-password")
 
+def create_password_reset_token() -> tuple[str, str]:
+    """Return the raw reset token and its SHA-256 hash."""
+    token = secrets.token_urlsafe(32)
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    return token, token_hash
+
+
+def hash_reset_token(token: str) -> str:
+    """Hash a reset token before looking it up in the database."""
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
 
 def verify_password(password: str, stored: str) -> bool:
     try:

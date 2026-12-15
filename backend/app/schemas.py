@@ -48,6 +48,47 @@ class RegisterIn(BaseModel):
 class LoginIn(BaseModel):
     email: str = Field(max_length=200)
     password: str = Field(max_length=128)
+class GoogleLoginIn(BaseModel):
+    credential: str = Field(min_length=20, max_length=5000)
+class PhoneOTPRequestIn(BaseModel):
+    phone: str = Field(min_length=10, max_length=13)
+
+    @field_validator("phone")
+    @classmethod
+    def _phone(cls, v: str) -> str:
+        digits = re.sub(r"[\s-]", "", v).removeprefix("+91")
+        if not re.fullmatch(r"[6-9]\d{9}", digits):
+            raise ValueError("enter a valid 10-digit Indian mobile number")
+        return digits
+
+
+class PhoneOTPVerifyIn(BaseModel):
+    phone: str = Field(min_length=10, max_length=13)
+    otp: str = Field(pattern=r"^\d{6}$")
+
+    @field_validator("phone")
+    @classmethod
+    def _phone(cls, v: str) -> str:
+        digits = re.sub(r"[\s-]", "", v).removeprefix("+91")
+        if not re.fullmatch(r"[6-9]\d{9}", digits):
+            raise ValueError("enter a valid 10-digit Indian mobile number")
+        return digits
+class ForgotPasswordIn(BaseModel):
+    email: str = Field(max_length=200)
+
+    @field_validator("email")
+    @classmethod
+    def _email(cls, v: str) -> str:
+        v = v.strip().lower()
+        if not _EMAIL.match(v):
+            raise ValueError("enter a valid email address")
+        return v
+
+
+class ResetPasswordIn(BaseModel):
+    token: str = Field(min_length=20, max_length=200)
+    new_password: str = Field(min_length=8, max_length=128)
+
 
 
 class UserOut(BaseModel):

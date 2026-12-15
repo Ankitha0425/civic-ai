@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 import os
 import shutil
 
@@ -13,10 +14,11 @@ os.environ.update(
 )
 
 from fastapi.testclient import TestClient
-
+from types import SimpleNamespace
+from app.config import Settings, get_settings
 from app import models
 from app.db import Base, SessionLocal, engine
-from app.main import app
+from app.main import app, create_app
 from app.security import hash_password
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 32
@@ -243,3 +245,196 @@ def test_only_commissioner_can_recategorise(client):
     r = client.patch(f"/api/v1/officer/complaints/{cid}/category", json={"category": "road"}, headers=boss)
     assert r.status_code == 200 and r.json()["category"] == "road"
     assert client.patch(f"/api/v1/officer/complaints/{cid}/category", json={"category": "nope"}, headers=boss).status_code == 422
+
+def test_forgot_password_existing_email_returns_token(client):
+    response = client.post(
+        "/api/v1/auth/forgot-password",
+        json={"email": "boss@x.test"},
+    )
+
+    assert response.status_code == 200
+    assert "development_reset_token" in response.json()
+
+
+def test_forgot_password_unknown_email(client):
+    response = client.post(
+        "/api/v1/auth/forgot-password",
+        json={"email": "unknown@x.test"},
+    )
+
+    assert response.status_code == 200
+    assert "development_reset_token" not in response.json()
+
+
+def test_password_reset_success_and_single_use(client):
+    response = client.post(
+        "/api/v1/auth/forgot-password",
+        json={"email": "boss@x.test"},
+    )
+    token = response.json()["development_reset_token"]
+
+    reset = client.post(
+        "/api/v1/auth/reset-password",
+        json={
+            "token": token,
+            "new_password": "new-secure-password-123",
+        },
+    )
+    assert reset.status_code == 200
+
+    # The new password works.
+    assert client.post(
+        "/api/v1/auth/login",
+        json={
+            "email": "boss@x.test",
+            "password": "new-secure-password-123",
+        },
+    ).status_code == 200
+
+    # The old password no longer works.
+    assert client.post(
+        "/api/v1/auth/login",
+        json={"email": "boss@x.test", "password": PW},
+    ).status_code == 401
+
+    # The same reset token cannot be reused.
+    repeated = client.post(
+        "/api/v1/auth/reset-password",
+        json={
+            "token": token,
+            "new_password": "another-secure-password-123",
+        },
+    )
+    assert repeated.status_code == 400
+
+
+def test_password_reset_rejects_expired_token(client):
+    response = client.post(
+        "/api/v1/auth/forgot-password",
+        json={"email": "boss@x.test"},
+    )
+    token = response.json()["development_reset_token"]
+
+    db = SessionLocal()
+    try:
+        record = db.query(models.PasswordResetToken).first()
+        record.expires_at = datetime.now(UTC) - timedelta(minutes=1)
+        db.commit()
+    finally:
+        db.close()
+
+    reset = client.post(
+        "/api/v1/auth/reset-password",
+        json={
+            "token": token,
+            "new_password": "new-secure-password-123",
+        },
+    )
+    assert reset.status_code == 400
+
+def test_phone_otp_resend_cooldown(client, monkeypatch):
+    register(client)
+
+    settings = Settings(
+        env="dev",
+        database_url="sqlite:///./test_civicmind.db",
+        connectotp_api_key="fake-test-key",
+    )
+    monkeypatch.setitem(
+        app.dependency_overrides,
+        get_settings,
+        lambda: settings,
+    )
+
+    calls = []
+    monkeypatch.setattr(
+        "app.routers.auth.requests.post",
+        lambda *args, **kwargs: (
+            calls.append(True) or SimpleNamespace(status_code=202)
+        ),
+    )
+
+    first = client.post(
+        "/api/v1/auth/phone/request-otp",
+        json={"phone": "9876543210"},
+    )
+    assert first.status_code == 200, first.text
+    db = SessionLocal()
+    try:
+        count = db.query(models.PhoneOTPRequest).filter(
+            models.PhoneOTPRequest.phone == "9876543210"
+        ).count()
+        assert count == 1
+    finally:
+        db.close()
+
+    second = client.post(
+        "/api/v1/auth/phone/request-otp",
+        json={"phone": "9876543210"},
+    )
+    assert second.status_code == 429, second.text
+    assert len(calls) == 1
+
+
+def test_phone_otp_hourly_limit(client, monkeypatch):
+    register(client)
+
+    settings = Settings(
+        env="dev",
+        database_url="sqlite:///./test_civicmind.db",
+        connectotp_api_key="fake-test-key",
+    )
+    monkeypatch.setitem(
+        app.dependency_overrides,
+        get_settings,
+        lambda: settings,
+    )
+
+    now = datetime.now(UTC)
+    db = SessionLocal()
+    try:
+        for minutes_ago in (2, 4, 6, 8):
+            db.add(
+                models.PhoneOTPRequest(
+                    phone="9876543210",
+                    created_at=now - timedelta(minutes=minutes_ago),
+                )
+            )
+        db.commit()
+    finally:
+        db.close()
+
+    calls = []
+    monkeypatch.setattr(
+        "app.routers.auth.requests.post",
+        lambda *args, **kwargs: (
+            calls.append(True) or SimpleNamespace(status_code=202)
+        ),
+    )
+
+    response = client.post(
+        "/api/v1/auth/phone/request-otp",
+        json={"phone": "9876543210"},
+    )
+
+    assert response.status_code == 429, response.text
+    assert "Hourly OTP request limit" in response.text
+    assert len(calls) == 0
+def test_production_rejects_auto_create_tables(monkeypatch):
+    settings = Settings(
+        env="production",
+        database_url="postgresql://test:test@localhost/test",
+        jwt_secret="test-secret-not-for-production-0123456789",
+        auto_create_tables=True,
+    )
+
+    monkeypatch.setattr(
+        "app.main.get_settings",
+        lambda: settings,
+    )
+
+    with pytest.raises(
+        RuntimeError,
+        match="AUTO_CREATE_TABLES=false",
+    ):
+        create_app()

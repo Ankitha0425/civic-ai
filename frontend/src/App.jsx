@@ -4,6 +4,8 @@ import { api } from "./api.js";
 import { homeFor, useAuth } from "./auth.jsx";
 import IssueDetail from "./pages/IssueDetail.jsx";
 import Login from "./pages/Login.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
 import MyIssues from "./pages/MyIssues.jsx";
 import NewIssue from "./pages/NewIssue.jsx";
 import OfficerHome from "./pages/OfficerHome.jsx";
@@ -87,6 +89,8 @@ export default function App() {
     <Routes>
       <Route element={<Shell />}>
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/officer/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route element={<Guard role="citizen" />}>

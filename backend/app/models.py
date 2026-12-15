@@ -28,6 +28,8 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     email: Mapped[str] = mapped_column(String(200), unique=True, index=True)
+    google_sub: Mapped[str | None] = mapped_column(
+    String(255), unique=True, nullable=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(300))
     full_name: Mapped[str] = mapped_column(String(100))
     phone: Mapped[str] = mapped_column(String(20), default="")
@@ -36,6 +38,54 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(20), default="citizen")  # citizen | officer | commissioner
     department: Mapped[str | None] = mapped_column(String(32), nullable=True)  # officers: a category
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+class PasswordResetToken(Base):
+    __tablename__ = "password_reset_tokens"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        index=True,
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+class PhoneOTP(Base):
+    __tablename__ = "phone_otps"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    phone: Mapped[str] = mapped_column(
+        String(20), index=True
+    )
+
+    otp_hash: Mapped[str] = mapped_column(String(64))
+
+    expires_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True)
+    )
+
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now
+    )
+
+
+class PhoneOTPRequest(Base):
+    __tablename__ = "phone_otp_requests"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    phone: Mapped[str] = mapped_column(
+        String(20), index=True
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, index=True
+    )
 
 
 class Complaint(Base):

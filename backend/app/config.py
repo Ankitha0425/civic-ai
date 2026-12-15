@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     claude_model: str = "claude-haiku-5-5"
     # Empty = random per process (dev only; tokens die on restart and break multi-replica deploys).
     jwt_secret: str = ""
+    google_client_id: str = ""
+    connectotp_api_key: str = ""
     jwt_hours: int = 12
     rate_limit_per_min: int = 20  # login/register attempts per IP per minute
     duplicate_radius_m: float = 50.0
