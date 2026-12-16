@@ -141,8 +141,14 @@ def request_phone_otp(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ):
-    if settings.env != "dev" or not settings.database_url.startswith("sqlite"):
-        raise HTTPException(403, "Test OTP is available only in local development")
+    if not (
+        (settings.env == "dev" and settings.database_url.startswith("sqlite"))
+        or (
+            settings.connectotp_mode == "live"
+            and bool(settings.connectotp_live_api_key)
+        )
+    ):
+        raise HTTPException(503, "Live phone OTP is not configured")
 
     phone = body.phone.replace(" ", "").replace("-", "").removeprefix("+91")
 
@@ -197,7 +203,14 @@ def request_phone_otp(
             )
 
 
-    if not settings.connectotp_api_key:
+    if settings.connectotp_mode == "live":
+        provider_api_key = settings.connectotp_live_api_key
+    elif settings.connectotp_mode == "test":
+        provider_api_key = settings.connectotp_api_key
+    else:
+        raise HTTPException(500, "Invalid ConnectOTP mode")
+
+    if not provider_api_key:
         raise HTTPException(500, "ConnectOTP API key is not configured")
 
 
@@ -207,7 +220,7 @@ def request_phone_otp(
         response = requests.post(
             "https://api.connectotp.com/v1/otp",
             headers={
-                "Authorization": f"Bearer {settings.connectotp_api_key}",
+                "Authorization": f"Bearer {provider_api_key}",
                 "Content-Type": "application/json",
             },
             json={
@@ -218,7 +231,6 @@ def request_phone_otp(
             timeout=10,
         )
     except requests.RequestException as exc:
-        print("ConnectOTP connection error:", type(exc).__name__, str(exc))
         raise HTTPException(502, "OTP service is temporarily unavailable") from None
 
     if response.status_code == 429:
@@ -250,7 +262,7 @@ def request_phone_otp(
     db.commit()
 
     return {
-        "message": "OTP request accepted. Check your ConnectOTP dashboard for the test code."
+        "message": "OTP sent successfully. Please check your phone."
     }
 
 
@@ -264,8 +276,14 @@ def verify_phone_otp(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ):
-    if settings.env != "dev" or not settings.database_url.startswith("sqlite"):
-        raise HTTPException(403, "Test OTP is available only in local development")
+    if not (
+        (settings.env == "dev" and settings.database_url.startswith("sqlite"))
+        or (
+            settings.connectotp_mode == "live"
+            and bool(settings.connectotp_live_api_key)
+        )
+    ):
+        raise HTTPException(503, "Live phone OTP is not configured")
 
     phone = body.phone.replace(" ", "").replace("-", "").removeprefix("+91")
 
@@ -341,7 +359,7 @@ def forgot_password(
         select(models.User).where(models.User.email == body.email)
     )
 
-    # Always return the same response for known and unknown emails.
+    # Keep the response identical for unknown accounts.
     if not user or not user.is_active:
         return {"message": message}
 
@@ -362,15 +380,69 @@ def forgot_password(
 
     db.add(reset_record)
     db.commit()
+    # Send the reset link through Resend when configured.
+    if settings.resend_api_key:
+        reset_url = (
+            f"{settings.frontend_url.rstrip('/')}"
+            f"/reset-password?token={raw_token}"
+        )
 
-    # Only expose the token for local development with SQLite.
+        try:
+            response = requests.post(
+                "https://api.resend.com/emails",
+                headers={
+                    "Authorization": f"Bearer {settings.resend_api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "from": settings.resend_from_email,
+                    "to": [user.email],
+                    "subject": "Reset your CivicMind password",
+                    "html": f"""
+                    <div style="font-family: Arial, sans-serif; max-width: 600px;">
+                        <h2>Password reset request</h2>
+                        <p>We received a request to reset your CivicMind password.</p>
+                        <p>
+                            <a href="{reset_url}"
+                               style="background:#2563eb;color:white;
+                               padding:12px 20px;text-decoration:none;
+                               border-radius:6px;">
+                                Reset my password
+                            </a>
+                        </p>
+                        <p>This link expires in 15 minutes and can only be used once.</p>
+                        <p>If you did not request this, ignore this email.</p>
+                    </div>
+                    """,
+                },
+                timeout=10,
+            )
+
+            if response.status_code not in (200, 201):
+                raise requests.RequestException("Email provider rejected request")
+
+        except requests.RequestException:
+            reset_record.used = True
+            db.commit()
+
+            if settings.env == "dev":
+                raise HTTPException(
+                    502,
+                    "Could not send the reset email. Please try again later.",
+                ) from None
+
+            return {"message": message}
+
+        return {"message": message}
+
+    # Local development: return the token for testing instead of sending email.
     if settings.env == "dev" and settings.database_url.startswith("sqlite"):
         return {
             "message": message,
             "development_reset_token": raw_token,
         }
-
     return {"message": message}
+
 
 @router.post("/reset-password", dependencies=[Depends(rate_limit)])
 def reset_password(

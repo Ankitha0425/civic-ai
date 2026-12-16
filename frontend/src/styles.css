@@ -98,3 +98,142 @@ table.plain td { border: 0; padding: 2px 12px 2px 0; }
 .answer.abstained { border-color: var(--med); } .answer .table-wrap { margin: 8px 0; max-height: 300px; overflow: auto; }
 .proposal { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); }
 @media (max-width: 600px) { .steps { font-size: .7rem; } h1 { font-size: 1.25rem; } }
+
+/* CivicMind authentication UI improvements */
+.auth-card {
+  max-width: 460px;
+  margin: 3rem auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h1 {
+  font-size: 1.8rem;
+  line-height: 1.3;
+  margin: 20px 0;
+  letter-spacing: -0.03em;
+}
+
+.auth-card label {
+  margin: 16px 0;
+  font-size: 0.94rem;
+}
+
+.auth-card input {
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 11px 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-card input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 120, 100, 0.12);
+}
+
+.auth-card .btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  font-weight: 700;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.auth-card .btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.auth-card .tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.auth-card .tabs a {
+  text-align: center;
+  border-radius: 9px;
+  padding: 10px;
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+
+.auth-card .tabs .active {
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    margin: 1rem auto;
+    padding: 20px;
+  }
+
+  .auth-card h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* CivicMind registration page */
+.auth-card.wide {
+  max-width: 700px;
+  padding: 32px;
+  margin: 2rem auto;
+}
+
+.auth-card.wide h1 {
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+}
+
+.auth-card.wide > .muted {
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.auth-card.wide .row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.auth-card.wide .row > label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.auth-card.wide input {
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+.auth-card.wide .btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.auth-card.wide form {
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .auth-card.wide {
+    padding: 20px;
+    margin: 1rem auto;
+  }
+
+  .auth-card.wide .row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .auth-card.wide .row > label {
+    width: 100%;
+  }
+}

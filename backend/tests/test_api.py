@@ -5,6 +5,7 @@ import shutil
 import pytest
 
 os.environ.update(
+    RESEND_API_KEY="",
     DATABASE_URL="sqlite:///./test_civicmind.db",
     UPLOAD_DIR="./test_uploads",
     CLASSIFIER="mock",

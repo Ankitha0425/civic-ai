@@ -27,7 +27,14 @@ class Settings(BaseSettings):
     # Empty = random per process (dev only; tokens die on restart and break multi-replica deploys).
     jwt_secret: str = ""
     google_client_id: str = ""
-    connectotp_api_key: str = ""
+    # ConnectOTP credentials
+    connectotp_api_key: str = ""  # Existing Test key
+    connectotp_live_api_key: str = ""  # Live key
+    connectotp_mode: str = "test"  # test | live
+    # Resend email configuration
+    resend_api_key: str = ""
+    resend_from_email: str = "onboarding@resend.dev"
+    frontend_url: str = "http://localhost:5174"
     jwt_hours: int = 12
     rate_limit_per_min: int = 20  # login/register attempts per IP per minute
     duplicate_radius_m: float = 50.0
