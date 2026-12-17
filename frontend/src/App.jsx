@@ -11,6 +11,7 @@ import NewIssue from "./pages/NewIssue.jsx";
 import OfficerHome from "./pages/OfficerHome.jsx";
 import Register from "./pages/Register.jsx";
 import { ago } from "./ui.jsx";
+import ChangePassword from "./pages/ChangePassword.jsx";
 
 function Bell() {
   const [items, setItems] = useState([]);
@@ -62,7 +63,14 @@ function Shell() {
       <header className="top">
         <Link to={user ? homeFor(user) : "/login"} className="brand">CivicMind</Link>
         <nav>
-          {user?.role === "citizen" && (<><Link to="/app">My issues</Link><Link to="/app/new">Report</Link><Bell /></>)}
+          {user?.role === "citizen" && (
+  <>
+    <Link to="/app">My issues</Link>
+    <Link to="/app/new">Report</Link>
+    <Link to="/app/change-password">Change password</Link>
+    <Bell />
+  </>
+)}
           {user && user.role !== "citizen" && <Link to="/officer">Dashboard</Link>}
           {user ? (
             <button className="btn" onClick={() => { logout(); nav("/login"); }}>Sign out ({user.full_name.split(" ")[0]})</button>
@@ -94,6 +102,8 @@ export default function App() {
         <Route path="/officer/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route element={<Guard role="citizen" />}>
+          <Route path="/app/change-password" element={<ChangePassword />} />
+          <Route path="/app" element={<MyIssues />} />
           <Route path="/app" element={<MyIssues />} />
           <Route path="/app/new" element={<NewIssue />} />
           <Route path="/app/issue/:id" element={<IssueDetail />} />

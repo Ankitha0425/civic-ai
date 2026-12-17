@@ -94,6 +94,34 @@ def test_login(client):
     assert client.post("/api/v1/auth/login", json={"email": "nobody@x.test", "password": PW}).status_code == 401
     me = client.get("/api/v1/auth/me", headers=login(client, "cit@x.test")).json()
     assert me["role"] == "citizen" and "password" not in str(me)
+def test_change_password(client):
+    citizen(client)
+
+    # Unauthenticated users cannot change passwords.
+    assert client.post(
+        "/api/v1/auth/change-password",
+        json={"new_password": "NewSecure123"},
+    ).status_code == 401
+
+    # Authenticated users can change their password.
+    headers = login(client, "cit@x.test")
+    response = client.post(
+        "/api/v1/auth/change-password",
+        json={"new_password": "NewSecure123"},
+        headers=headers,
+    )
+    assert response.status_code == 200
+
+    # New password works; old password no longer works.
+    assert client.post(
+        "/api/v1/auth/login",
+        json={"email": "cit@x.test", "password": "NewSecure123"},
+    ).status_code == 200
+
+    assert client.post(
+        "/api/v1/auth/login",
+        json={"email": "cit@x.test", "password": PW},
+    ).status_code == 401
 
 
 def test_endpoints_need_login_and_right_role(client):

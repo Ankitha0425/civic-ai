@@ -488,7 +488,19 @@ def reset_password(
 
     return {"message": "Password reset successful. Please log in."}
 
+@router.post("/change-password")
+def change_password(
+    body: schemas.ChangePasswordIn,
+    user: models.User = Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    if not user.is_active:
+        raise HTTPException(403, "Account is inactive")
 
+    user.password_hash = hash_password(body.new_password)
+    db.commit()
+
+    return {"message": "Password changed successfully. You can now use email and password to log in."}
 
 @router.get("/me", response_model=schemas.UserOut)
 def me(user: models.User = Depends(current_user)):
