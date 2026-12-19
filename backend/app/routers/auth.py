@@ -398,22 +398,11 @@ def forgot_password(
                     "from": settings.resend_from_email,
                     "to": [user.email],
                     "subject": "Reset your CivicMind password",
-                    "html": f"""
-                    <div style="font-family: Arial, sans-serif; max-width: 600px;">
-                        <h2>Password reset request</h2>
-                        <p>We received a request to reset your CivicMind password.</p>
-                        <p>
-                            <a href="{reset_url}"
-                               style="background:#2563eb;color:white;
-                               padding:12px 20px;text-decoration:none;
-                               border-radius:6px;">
-                                Reset my password
-                            </a>
-                        </p>
-                        <p>This link expires in 15 minutes and can only be used once.</p>
-                        <p>If you did not request this, ignore this email.</p>
-                    </div>
-                    """,
+                    "text": (
+                        "Reset your CivicMind password using this link:\n\n"
+                        f"{reset_url}\n\n"
+                        "This link expires in 15 minutes and can only be used once."
+                    ),
                 },
                 timeout=10,
             )
